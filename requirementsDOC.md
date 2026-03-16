@@ -63,7 +63,7 @@
     *   **IDE设置建议**：统一代码格式化风格（如IDEA的`Google Java Code Style`插件或.editorconfig文件）。
 * 类型	意思	例子
   [feat]	新增功能、新页面	[feat] 新增需求文档页面
-  [fix]	修复 bug、错误	[fix] 修复表格显示异常
+  [fix]	   修复 bug、错误	[fix] 修复表格显示异常
   [docs]	只改文档、注释	[docs] 更新 README 说明
   [style]	改格式、空格、换行	[style] 代码格式化
   [refactor]	重构代码（不改功能）	[refactor] 优化用户类结构
