@@ -1,13 +1,13 @@
-package com.example.p4;
+package cn.edu.swu.rbac;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class P4Application {
+public class Application {
 
 	public static void main(String[] args) {
-		SpringApplication.run(P4Application.class, args);
+		SpringApplication.run(Application.class, args);
 	}
 
 }

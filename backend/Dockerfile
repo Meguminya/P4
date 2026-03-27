@@ -2,13 +2,13 @@ FROM eclipse-temurin:17-jdk-alpine AS builder
 
 WORKDIR /app
 
-COPY demo/gradle gradle
-COPY demo/gradlew demo/gradlew.bat demo/
-COPY demo/build.gradle demo/settings.gradle ./
+COPY gradle gradle
+COPY gradlew gradlew.bat ./
+COPY build.gradle settings.gradle ./
 
 RUN chmod +x gradlew && ./gradlew dependencies --no-daemon || true
 
-COPY demo/src src
+COPY src src
 
 RUN ./gradlew bootJar --no-daemon
 

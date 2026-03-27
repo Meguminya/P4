@@ -1,10 +1,10 @@
-package com.example.p4;
+package cn.edu.swu.rbac;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class P4ApplicationTests {
+class UserTests {
 
 	@Test
 	void contextLoads() {
