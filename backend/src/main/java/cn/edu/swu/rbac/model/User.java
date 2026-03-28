@@ -8,12 +8,14 @@ import jakarta.validation.constraints.Size;
 import lombok.*;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 @Entity
 @Table(name = "users")
-@Data
+@Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -38,6 +40,7 @@ public class User {
     private String email;
 
     @Column(nullable = false)
+    @Builder.Default
     private Boolean enabled = true;
 
     @Column(name = "created_at")
@@ -61,9 +64,12 @@ public class User {
         updatedAt = java.time.LocalDateTime.now();
     }
 
-    public void addRole(Role role) {
-        roles.add(role);
-        role.getUsers().add(this);
+    public boolean addRole(Role role) {
+        boolean added = roles.add(role);
+        if (added) {
+            role.getUsers().add(this);
+        }
+        return added;
     }
 
     public void removeRole(Role role) {
