@@ -1,344 +1,450 @@
-# 第4周作业 - RBAC权限系统基础实现
+# 第5周作业：MyBatis数据访问层实现（填空式）
 
-## 📋 作业概述
+## 📌 作业说明
 
-本周作业要求你在自己的Gitee仓库中实现一个基于RBAC模型的用户-角色-权限管理系统的**基础数据层**。这是整个项目的"统一底盘"，后续所有组的项目都将在此基础上进行个性化扩展。
+这是一个**测试驱动学习（TDD）**的填空式作业。代码框架已经搭建完成，但核心的 SQL 语句和 XML 配置被替换成了 `TODO` 注释。你需要：
 
-**作业截止时间**：下周上课前
+1. 阅读 Mapper 接口中的 TODO 提示
+2. 根据提示补充缺失的注解和 SQL 语句
+3. 在 XML 文件中填写查询配置
+4. 运行单元测试验证你的实现
 
-**作业提交位置**：你的Gitee仓库的 `/backend` 目录下
+**作业截止时间**：下周上课前（具体时间由教师确定）
 
----
-
-## 🎯 作业目标
-
-通过本周作业，你将：
-- ✅ 掌握Spring Boot项目的基础配置
-- ✅ 理解并实现RBAC权限模型
-- ✅ 掌握H2内存数据库的使用
-- ✅ 熟练使用Lombok简化代码
-- ✅ 编写规范的单元测试
+**提交要求**：
+1. 将完成的代码提交到 Git 仓库的 `feature/mybatis-mapper` 分支
+2. 运行 `./gradlew test` 确保所有测试通过
+3. 创建 Merge Request 到 `dev` 分支
 
 ---
 
-## 📝 作业任务清单
+## 🎯 作业特点
 
-### 任务1：项目初始化（10分）
+### ✨ 什么是填空式作业？
 
-在你的Gitee仓库中创建 `/backend` 目录，并完成以下配置：
+与传统的"从零开始编写"不同，本作业采用**填空式**设计：
 
-1. **项目结构要求**：
-   ```
-   backend/
-   ├── src/
-   │   ├── main/
-   │   │   ├── java/cn/edu/swu/rbac/
-   │   │   │   ├── Application.java      # 主启动类
-   │   │   │   ├── model/                 # 实体类包
-   │   │   │   │   ├── User.java
-   │   │   │   │   ├── Role.java
-   │   │   │   │   └── Permission.java
-   │   │   │   └── enums/                 # 枚举类包
-   │   │   │       ├── PermissionAction.java
-   │   │   │       └── ResourceType.java
-   │   │   └── resources/
-   │   │       ├── application.yaml      # 配置文件
-   │   │       ├── schema.sql            # 表结构脚本
-   │   │       └── data.sql              # 初始化数据脚本
-   │   └── test/
-   │       └── java/cn/edu/swu/rbac/
-   │           └── model/
-   │               └── UserTests.java    # 测试类
-   └── build.gradle                       # 构建配置
-   ```
+- ✅ **保留框架**：所有的接口定义、方法签名、resultMap 都已写好
+- ✅ **TODO 提示**：每个需要填写的位置都有详细的提示和参考示例
+- ✅ **测试验证**：通过运行测试可以立即知道你的实现是否正确
+- ✅ **渐进学习**：从简单到复杂，循序渐进地完成
 
-2. **Gradle配置**：
-    - Spring Boot版本：3.4.3
-    - 依赖项：Spring Web、H2 Database、Lombok、Validation、MyBatis Framework、JUnit
+### 🧪 如何使用测试驱动学习？
 
-3. **主启动类**：
-    - 类名：`Application`（不要使用`BookstoreApplication`）
-    - 包名：`cn.edu.swu.rbac`
-    - 添加`@SpringBootApplication`注解
-
-### 任务2：数据库设计与配置（25分）
-
-1. **创建schema.sql**（10分）：
-    - `users`表：id、username、password、email、enabled、created_at、updated_at
-    - `roles`表：id、name、description、created_at、updated_at
-    - `permissions`表：id、name、description、resource、action、created_at、updated_at
-    - `user_role`关联表：user_id、role_id（联合主键+外键约束）
-    - `role_permission`关联表：role_id、permission_id（联合主键+外键约束）
-    - 所有表都需要创建合适的索引
-
-2. **创建data.sql**（10分）：
-    - 至少插入5个权限（user:create、user:read、user:update、user:delete等）
-    - 至少插入3个角色（ROLE_ADMIN、ROLE_USER、ROLE_GUEST）
-    - 为每个角色分配合适的权限
-    - 至少插入4个测试用户（admin、user、guest、disabled）
-    - 为用户分配角色
-
-3. **配置application.yaml**（5分）：
-    - 配置H2数据库（内存模式）
-    - 启用H2控制台
-    - 配置SQL自动初始化
-    - 配置MyBatis（驼峰命名转换、日志）
-
-### 任务3：实体类设计（35分）
-
-1. **User实体类**（15分）：
-    - 使用Lombok注解：`@Data`、`@Builder`、`@NoArgsConstructor`、`@AllArgsConstructor`
-    - 添加验证注解：`@NotBlank`、`@Email`、`@Size`
-    - 密码字段使用`@JsonIgnore`
-    - 实现`Set<Role> roles`多对多关系
-    - 实现业务方法：
-        - `addRole(Role role)` - 添加角色
-        - `removeRole(Role role)` - 移除角色
-        - `hasRole(String roleName)` - 检查是否拥有角色
-        - `getPermissions()` - 获取用户的所有权限（通过角色）
-        - `hasPermission(String permissionName)` - 检查是否拥有权限
-
-2. **Role实体类**（10分）：
-    - 使用Lombok注解
-    - 实现`Set<User> users`和`Set<Permission> permissions`多对多关系
-    - 实现业务方法：
-        - `addPermission(Permission permission)` - 添加权限
-        - `hasPermission(String permissionName)` - 检查是否拥有权限
-
-3. **Permission实体类**（10分）：
-    - 字段：id、name、description、resource、action
-    - 实现静态方法：`buildPermissionName(String resource, String action)`
-
-### 任务4：枚举类设计（10分）
-
-1. **PermissionAction枚举**：
-    - CREATE("create")
-    - READ("read")
-    - UPDATE("update")
-    - DELETE("delete")
-    - CONFIG("config")
-
-2. **ResourceType枚举**：
-    - USER("user")
-    - ROLE("role")
-    - PERMISSION("permission")
-    - SYSTEM("system")
-
-### 任务5：单元测试（20分）
-
-创建`UserTests.java`测试类，包含以下测试用例：
-
-1. **testUserBuilder**（5分）：
-    - 测试Lombok @Builder功能
-    - 验证对象创建是否正确
-
-2. **testUserRoleManagement**（10分）：
-    - 测试添加角色
-    - 测试重复添加同一角色（应该返回false）
-    - 测试`hasRole`方法
-
-3. **testGetPermissions**（5分）：
-    - 创建用户、角色、权限的关联关系
-    - 测试`getPermissions`方法是否正确获取所有权限
-    - 测试`hasPermission`方法
-
-**要求**：
-- 所有测试必须通过
-- 使用JUnit 5断言方法（`assertEquals`、`assertTrue`、`assertNotNull`等）
+1. **先看测试**：阅读测试用例，了解期望的行为
+2. **填写代码**：根据 TODO 提示填写 SQL 语句
+3. **运行测试**：`./gradlew test` 验证实现
+4. **修正错误**：如果测试失败，根据错误信息修正代码
+5. **重复以上步骤**：直到所有测试通过
 
 ---
 
-## ✅ 验收标准
+## 📝 任务清单
 
-### 必须满足（90分以上）
+### 阶段一：完成 RoleMapper（20分）
 
-- [ ] 项目目录结构符合要求，位于`/backend`目录下
-- [ ] application.yaml配置正确，应用可以正常启动
-- [ ] H2控制台可以访问（http://localhost:8080/h2-console）
-- [ ] 数据库表创建成功，所有表结构和索引正确
-- [ ] 初始化数据插入成功
-- [ ] 三个实体类设计完整，包含所有必填字段和业务方法
-- [ ] 两个枚举类设计正确
-- [ ] 所有单元测试通过
-- [ ] Git提交规范，提交信息清晰（至少3次提交）
+**文件位置**：
+- `src/main/java/cn/edu/swu/bookstore/mapper/RoleMapper.java`
+- `src/main/resources/mapper/RoleMapper.xml`
 
-### 加分项（+10分）
+**任务内容**：
 
-- [ ] 使用`@Builder.Default`为字段设置默认值
-- [ ] 为实体类添加详细的JavaDoc注释
-- [ ] 测试类中包含边界条件测试
-- [ ] 在H2控制台中执行多表关联查询（如：查询用户及其角色和权限）
+#### 1.1 填写注解（10分）
 
----
+在 `RoleMapper.java` 中，找到所有 `// TODO` 注释，添加对应的注解：
 
-## 📦 提交要求
+```java
+// TODO: 添加 @Insert 注解
+// TODO: 添加 @Options 注解
+int insert(Role role);
 
-### 1. Git提交规范
+// TODO: 添加 @Update 注解
+int updateById(Role role);
 
-每次提交必须遵循以下格式：
-```
-[type] brief description
+// TODO: 添加 @Delete 注解
+int deleteById(@Param("id") Long id);
 
-示例：
-[feat] 创建User实体类和Role实体类
-[feat] 配置H2数据库和初始化脚本
-[feat] 添加User实体类的单元测试
-[fix] 修复Role实体类的addPermission方法逻辑
+// TODO: 添加 @Select 注解
+Role selectById(@Param("id") Long id);
+
+// TODO: 添加 @Select 注解
+Role selectByName(@Param("name") String name);
+
+// TODO: 添加 @Select 注解
+List<Role> selectAll();
 ```
 
-**提交类型**：
-- `[feat]` - 新功能
-- `[fix]` - Bug修复
-- `[refactor]` - 重构
-- `[test]` - 测试
-- `[docs]` - 文档
+**提示**：
+- 每个方法上方都有详细的注释说明应该写什么 SQL
+- `insert` 方法需要 `@Options(useGeneratedKeys = true, keyProperty = "id")`
+- SQL 语句使用 `#{参数名}` 占位符
 
-### 2. 提交检查清单
+#### 1.2 填写 XML 查询（10分）
 
-- [ ] 代码已推送到Gitee远程仓库的`/backend`目录
-- [ ] 至少有3次符合规范的Git提交
-- [ ] 所有测试用例通过
-- [ ] README.md中添加了项目说明和运行指南
+在 `RoleMapper.xml` 中，找到 `<!-- TODO: 编写 SQL 查询语句 -->`，填写查询内容：
 
-### 3. README.md要求
+```xml
+<select id="selectByUser" resultMap="BaseResultMap">
+    <!-- TODO: 编写 SQL 查询语句 -->
+</select>
 
-在`/backend/README.md`中包含：
-- 项目简介
-- 技术栈（Spring Boot版本、依赖）
-- 运行步骤
-- H2控制台访问信息
-- 测试账户信息（用户名/密码）
+<select id="selectWithPermissions" resultMap="RoleWithPermissionsResultMap">
+    <!-- TODO: 编写 SQL 查询语句 -->
+</select>
+```
+
+**提示**：
+- 每个 TODO 上方都有详细的要求说明
+- resultMap 已经定义好，直接使用即可
+- 注意使用 `LEFT JOIN` 和列别名
 
 ---
 
-## 🧪 测试验证步骤
+### 阶段二：完成 PermissionMapper（15分）
 
-### 1. 启动应用
+**文件位置**：
+- `src/main/java/cn/edu/swu/bookstore/mapper/PermissionMapper.java`
+- `src/main/resources/mapper/PermissionMapper.xml`
+
+**任务内容**：
+
+#### 2.1 填写注解（5分）
+
+在 `PermissionMapper.java` 中填写 `@Insert` 和 `@Select` 注解。
+
+#### 2.2 填写 XML 查询（10分）
+
+在 `PermissionMapper.xml` 中填写：
+- `selectByUser`：三表关联查询（permissions → role_permission → roles → user_role）
+- `selectByRole`：两表关联查询（permissions → role_permission）
+
+---
+
+### 阶段三：完成 UserMapper 动态SQL（30分）
+
+**文件位置**：
+- `src/main/java/cn/edu/swu/bookstore/mapper/UserMapper.java`
+- `src/main/resources/mapper/UserMapper.xml`
+
+**任务内容**：
+
+#### 3.1 填写注解（5分）
+
+在 `UserMapper.java` 中填写 `@Select` 注解。
+
+#### 3.2 填写 XML 动态SQL（25分）
+
+在 `UserMapper.xml` 中填写：
+
+1. **selectWithRoles**（5分）
+   - LEFT JOIN user_role 和 roles 表
+   - 使用 `UserWithRolesResultMap` 映射结果
+
+2. **selectByCondition**（8分）
+   - 使用 `<where>` 和 `<if>` 标签
+   - 支持动态条件：username、email、enabled
+   - **不要使用 WHERE 1=1**
+
+3. **selectByPage**（8分）
+   - 结合 selectByCondition 的条件
+   - 使用 `<choose>` 标签实现动态排序
+   - 使用 LIMIT + OFFSET 实现分页
+
+4. **countUsers**（2分）
+   - 与 selectByPage 使用相同的 WHERE 条件
+
+5. **selectByIds**（2分）
+   - 使用 `<foreach>` 标签实现 IN 查询
+
+---
+
+### 阶段四：完成 UserRoleMapper（15分）
+
+**文件位置**：
+- `src/main/java/cn/edu/swu/bookstore/mapper/UserRoleMapper.java`
+- `src/main/resources/mapper/UserRoleMapper.xml`
+
+**任务内容**：
+
+#### 4.1 填写注解（10分）
+
+在 `UserRoleMapper.java` 中填写 `@Insert` 和 `@Delete` 注解。
+
+#### 4.2 填写 XML 操作（5分）
+
+在 `UserRoleMapper.xml` 中填写：
+- `batchInsert`：使用 `<foreach>` 批量插入
+- `deleteByUserAndRole`：删除特定关联
+
+---
+
+### 阶段五：验证测试（20分）
+
+**运行测试**：
 
 ```bash
-cd backend
+cd week_05/demo
+./gradlew test --tests "*MapperTest"
+```
+
+**测试文件**：
+- `src/test/java/cn/edu/swu/bookstore/mapper/RoleMapperTest.java`
+- `src/test/java/cn/edu/swu/bookstore/mapper/PermissionMapperTest.java`
+- `src/test/java/cn/edu/swu/bookstore/mapper/UserMapperDynamicTest.java`
+- `src/test/java/cn/edu/swu/bookstore/mapper/UserRoleMapperTest.java`
+
+**评分标准**：
+- ✅ 所有测试通过：20分
+- ⚠️ 部分测试失败：10-15分
+- ❌ 大部分测试失败：0-5分
+
+---
+
+## 🚀 快速开始
+
+### Step 1: 启动项目
+
+```bash
+cd week_05/demo
 ./gradlew bootRun
 ```
 
-**预期结果**：
-- 控制台显示"Executed SQL script from class path resource [schema.sql]"
-- 控制台显示"Executed SQL script from class path resource [data.sql]"
-- 应用成功启动，监听8080端口
+### Step 2: 查看测试
 
-### 2. 访问H2控制台
+打开一个测试文件，例如 `RoleMapperTest.java`：
 
-1. 浏览器打开：http://localhost:8080/h2-console
-2. 连接信息：
-    - JDBC URL: `jdbc:h2:mem:rbacdb`
-    - User Name: `sa`
-    - Password: `123456`
-3. 执行测试查询：
-
-```sql
--- 查看所有用户
-SELECT * FROM users;
-
--- 查看用户及其角色
-SELECT u.username, r.name as role_name
-FROM users u
-LEFT JOIN user_role ur ON u.id = ur.user_id
-LEFT JOIN roles r ON ur.role_id = r.id;
-
--- 查看admin用户的所有权限
-SELECT u.username, p.name as permission
-FROM users u
-JOIN user_role ur ON u.id = ur.user_id
-JOIN role_permission rp ON ur.role_id = rp.role_id
-JOIN permissions p ON rp.permission_id = p.id
-WHERE u.username = 'admin';
+```java
+@Test
+void testInsert() {
+    Role role = Role.builder()
+            .name("TEST_ROLE")
+            .description("测试角色")
+            .build();
+    int result = roleMapper.insert(role);
+    assertEquals(1, result, "插入应该返回1");
+    assertNotNull(role.getId(), "自增ID应该被赋值");
+}
 ```
 
-### 3. 运行测试
+这个测试告诉我们：
+- `insert` 方法应该返回 1（影响1行）
+- 插入后，role 对象的 id 应该被赋值（自增主键）
+
+### Step 3: 填写代码
+
+根据测试要求，填写 `RoleMapper.java` 中的 insert 方法：
+
+```java
+@Insert("INSERT INTO roles (name, description) VALUES (#{name}, #{description})")
+@Options(useGeneratedKeys = true, keyProperty = "id")
+int insert(Role role);
+```
+
+### Step 4: 运行测试
 
 ```bash
-./gradlew test
+./gradlew test --tests RoleMapperTest.testInsert
 ```
 
-**预期结果**：所有测试通过
+如果测试通过，继续下一个；如果失败，查看错误信息并修正。
 
 ---
 
-## 🐛 常见问题
+## 📚 学习资源
 
-### Q1: 应用启动失败，提示"找不到表"
+### 教材章节
 
-**A**: 检查`application.yaml`中的配置：
-```yaml
-spring:
-  sql:
-    init:
-      mode: always  # 必须设置为always
+- **第5章：MyBatis数据访问层**（`05-MyBatis数据访问层.md`）
+  - 5.3 创建Mapper接口
+  - 5.4 XML映射文件
+  - 5.5 动态SQL
+  - 5.6 分页查询
+  - 5.7 多表关联查询
+
+### 关键知识点
+
+#### 1. MyBatis 注解
+
+| 注解 | 说明 | 示例 |
+|------|------|------|
+| `@Select` | 查询 | `@Select("SELECT * FROM users WHERE id = #{id}")` |
+| `@Insert` | 插入 | `@Insert("INSERT INTO users (name) VALUES (#{name})")` |
+| `@Update` | 更新 | `@Update("UPDATE users SET name = #{name} WHERE id = #{id}")` |
+| `@Delete` | 删除 | `@Delete("DELETE FROM users WHERE id = #{id}")` |
+| `@Options` | 选项 | `@Options(useGeneratedKeys = true, keyProperty = "id")` |
+| `@Param` | 参数命名 | `@Param("userId") Long id` |
+
+#### 2. 动态SQL标签
+
+| 标签 | 说明 | 使用场景 |
+|------|------|----------|
+| `<if>` | 条件判断 | 动态 WHERE 条件 |
+| `<where>` | 自动处理WHERE | 避免WHERE 1=1 |
+| `<choose>` | 多选一 | 动态排序字段 |
+| `<foreach>` | 循环 | IN 查询、批量插入 |
+| `<collection>` | 集合映射 | 一对多关系 |
+
+#### 3. #{} vs ${}
+
+```java
+// ✅ 推荐：#{} - 预编译参数，防SQL注入
+@Select("SELECT * FROM users WHERE username = #{username}")
+User select(String username);
+
+// ⚠️ 谨慎：${} - 字符串替换，用于排序字段
+@Select("SELECT * FROM users ORDER BY ${orderBy}")
+List<User> selectAll(String orderBy);
 ```
 
-### Q2: Lombok注解不生效
+---
+
+## ✅ 提交检查清单
+
+### 代码完成度（80分）
+
+- [ ] **RoleMapper**（20分）
+  - [ ] 所有注解填写完成（10分）
+  - [ ] XML 查询填写完成（10分）
+
+- [ ] **PermissionMapper**（15分）
+  - [ ] 所有注解填写完成（5分）
+  - [ ] XML 查询填写完成（10分）
+
+- [ ] **UserMapper**（30分）
+  - [ ] 注解填写完成（5分）
+  - [ ] 动态SQL实现完成（25分）
+
+- [ ] **UserRoleMapper**（15分）
+  - [ ] 注解填写完成（10分）
+  - [ ] XML 操作填写完成（5分）
+
+### 测试验证（20分）
+
+- [ ] RoleMapperTest 所有测试通过
+- [ ] PermissionMapperTest 所有测试通过
+- [ ] UserMapperDynamicTest 所有测试通过
+- [ ] UserRoleMapperTest 所有测试通过
+
+### Git 提交规范
+
+- [ ] 创建了 `feature/mybatis-mapper` 分支
+- [ ] 提交信息格式：`[feat] 完成MyBatis Mapper填空作业 - 姓名`
+- [ ] 推送到远程仓库
+- [ ] 创建了 Merge Request 到 `dev` 分支
+
+---
+
+## 📊 评分标准
+
+| 评分项 | 分值 | 评分细则 |
+|--------|------|----------|
+| **RoleMapper** | 20分 | 注解10分 + XML查询10分 |
+| **PermissionMapper** | 15分 | 注解5分 + XML查询10分 |
+| **UserMapper** | 30分 | 注解5分 + 动态SQL25分 |
+| **UserRoleMapper** | 15分 | 注解10分 + XML操作5分 |
+| **测试验证** | 20分 | 全部通过20分，部分通过10-15分 |
+
+**总分**：100分
+
+**加分项**（可选，最多加10分）：
+- 提前完成且代码质量高（+5分）
+- 添加了额外的测试用例（+3分）
+- 编写了详细的学习笔记（+2分）
+
+---
+
+## ❓ 常见问题
+
+### Q1: 测试时报错 "Invalid bound statement"
+
+**A**: 这表示 MyBatis 找不到对应的 SQL 映射。检查：
+1. XML 文件中的 `id` 是否与接口方法名一致
+2. XML 文件的 `namespace` 是否正确
+3. XML 文件路径是否在 `resources/mapper/` 目录下
+
+### Q2: 参数绑定错误 "Parameter 'xxx' not found"
+
+**A**: 检查：
+1. 参数名是否使用 `#{}` 包裹
+2. 是否使用了 `@Param` 注解指定参数名
+3. XML 中的参数名是否与接口定义一致
+
+### Q3: 动态SQL不生效
 
 **A**:
-1. 确认IDE中安装了Lombok插件
-2. 确认`build.gradle`中添加了注解处理器：
-```gradle
-annotationProcessor 'org.projectlombok:lombok'
-```
+1. 检查 OGNL 表达式是否正确（`test="username != null"`）
+2. 检查是否使用了 `<where>` 标签
+3. 查看控制台的 SQL 日志，确认生成的 SQL 是否正确
 
-### Q3: 密码字段序列化到JSON
+### Q4: 测试数据库没有数据
 
-**A**: 确保在password字段上添加了`@JsonIgnore`：
-```java
-@JsonIgnore
-private String password;
+**A**:
+1. 确认 `src/main/resources/db/data.sql` 被执行
+2. 查看测试类是否有 `@Transactional` 注解（测试后回滚）
+3. 可以在测试中手动插入测试数据
+
+### Q5: 如何查看生成的SQL？
+
+**A**: 在 `application.yaml` 中配置：
+
+```yaml
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 ```
 
 ---
 
-## 📚 参考资源
+## 🎯 学习目标检查
 
-- 本周课程文档：
-    - [第2章：数据模型设计](./02-数据模型设计.md)
-    - [第3章：数据库设计与配置](./03-数据库设计与配置.md)
-    - [第4章：实体类设计](./04-实体类设计.md)
-- [H2数据库官方文档](https://www.h2database.com/html/main.html)
-- [Lombok特性指南](https://projectlombok.org/features/all)
-- [Spring Boot官方文档](https://spring.io/projects/spring-boot)
+完成本作业后，你应该能够：
 
----
-
-## 🎯 评分标准
-
-| 任务项 | 分值 | 评分细则 |
-|--------|------|----------|
-| 任务1：项目初始化 | 10分 | 结构规范(5分) + 配置正确(5分) |
-| 任务2：数据库设计与配置 | 25分 | 表结构(10分) + 初始数据(10分) + 配置(5分) |
-| 任务3：实体类设计 | 35分 | User类(15分) + Role类(10分) + Permission类(10分) |
-| 任务4：枚举类设计 | 10分 | 两个枚举类各5分 |
-| 任务5：单元测试 | 20分 | 测试覆盖全面(15分) + 测试通过(5分) |
-| 加分项 | +10分 | 代码质量、注释、边界测试 |
-| **总计** | **100+10分** | |
+- [ ] ✅ 理解 MyBatis 的核心概念和工作原理
+- [ ] ✅ 熟练使用 MyBatis 注解实现简单 CRUD
+- [ ] ✅ 编写 XML 映射文件处理复杂查询
+- [ ] ✅ 掌握动态 SQL 的使用（`<if>`, `<where>`, `<choose>`, `<foreach>`）
+- [ ] ✅ 处理一对多和多对多关系映射
+- [ ] ✅ 实现分页查询
+- [ ] ✅ 通过单元测试验证代码正确性
 
 ---
 
 ## 💡 学习建议
 
-1. **循序渐进**：按照任务顺序逐步完成，不要跳步
-2. **边做边测**：每完成一个任务就运行测试验证
-3. **善用H2控制台**：通过控制台查看数据是否正确插入
-4. **理解原理**：不仅要写出代码，还要理解RBAC模型的设计思想
-5. **多看文档**：遇到问题先查看本周的三个课程文档
+1. **循序渐进**：按阶段一→阶段二→阶段三→阶段四的顺序完成
+2. **边做边测**：每完成一个方法，立即运行对应的测试
+3. **阅读教材**：遇到不懂的地方，查看第5章的相关内容
+4. **查看日志**：观察控制台的 SQL 日志，理解 MyBatis 的工作原理
+5. **结对编程**：可以和同学一起完成，互相讨论和学习
+6. **及时提问**：遇到问题先查看"常见问题"，再向老师求助
 
 ---
 
-## 📌 下周预告
+## 🌟 作业模板
 
-完成本周作业后，下周我们将学习：
-- MyBatis数据访问层（Mapper接口和XML映射）
-- Service业务层设计
-- RESTful API接口开发
+代码模板已经包含在你的项目仓库中：
 
-确保本周的基础打牢固，下周的学习会更顺利！
+```
+week_05/demo/
+├── src/main/java/cn/edu/swu/bookstore/mapper/
+│   ├── RoleMapper.java          (包含TODO)
+│   ├── PermissionMapper.java    (包含TODO)
+│   ├── UserMapper.java          (包含TODO)
+│   └── UserRoleMapper.java      (包含TODO)
+├── src/main/resources/mapper/
+│   ├── RoleMapper.xml           (包含TODO)
+│   ├── PermissionMapper.xml     (包含TODO)
+│   ├── UserMapper.xml           (包含TODO)
+│   └── UserRoleMapper.xml       (包含TODO)
+└── src/test/java/cn/edu/swu/bookstore/mapper/
+    ├── RoleMapperTest.java      (完整)
+    ├── PermissionMapperTest.java(完整)
+    ├── UserMapperDynamicTest.java (完整)
+    └── UserRoleMapperTest.java  (完整)
+```
 
 ---
 
-**祝学习顺利！有问题及时在课程群中提问。** 🎉
+**祝你学习愉快！** 🎓
+
+**记住**：这不仅仅是一个作业，更是你掌握 MyBatis 数据访问层的必经之路。认真完成每一项任务，你将收获满满！

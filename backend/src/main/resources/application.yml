@@ -27,10 +27,15 @@ spring:
       path: /h2-console
 
 mybatis:
+  # Mapper XML文件位置
+  mapper-locations: classpath:mapper/*.xml
+  # 实体类别名包路径
+  type-aliases-package: cn.edu.swu.rbac.model
   configuration:
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 驼峰命名转换（下划线转驼峰）
     map-underscore-to-camel-case: true
-  type-aliases-package: cn.edu.swu.rbac.entity
+    # 启用MyBatis日志（SQL执行日志）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
 ---
 spring:
