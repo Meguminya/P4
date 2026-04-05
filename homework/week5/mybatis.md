@@ -3,6 +3,7 @@
 ## 📚 学习目标
 
 完成本章学习后，你将能够：
+
 - ✅ 理解MyBatis的核心概念和工作原理
 - ✅ 创建Mapper接口并使用注解实现CRUD
 - ✅ 编写XML映射文件处理复杂查询
@@ -39,13 +40,13 @@
 
 ### 5.1.2 MyBatis vs MyBatis-Plus
 
-| 特性 | MyBatis | MyBatis-Plus |
-|------|---------|--------------|
-| **基础CRUD** | 需要手写SQL | 自动提供 |
-| **代码量** | 较多 | 较少 |
-| **灵活性** | 完全控制SQL | 支持自定义SQL |
-| **学习曲线** | 适中 | 较平缓 |
-| **适用场景** | 复杂查询为主 | 快速开发 |
+| 特性         | MyBatis | MyBatis-Plus |
+| ---------- | ------- | ------------ |
+| **基础CRUD** | 需要手写SQL | 自动提供         |
+| **代码量**    | 较多      | 较少           |
+| **灵活性**    | 完全控制SQL | 支持自定义SQL     |
+| **学习曲线**   | 适中      | 较平缓          |
+| **适用场景**   | 复杂查询为主  | 快速开发         |
 
 **本项目选择**：使用原生MyBatis，便于学习SQL映射原理。
 
@@ -70,6 +71,7 @@ mybatis:
 ```
 
 **配置说明**：
+
 - `mapper-locations`: XML映射文件的位置
 - `type-aliases-package`: 实体类包路径，XML中可以使用简单类名
 - `map-underscore-to-camel-case`: 自动将数据库下划线命名转为驼峰命名
@@ -196,15 +198,15 @@ public interface UserMapper {
 
 ### 5.3.2 注解说明
 
-| 注解 | 说明 | 示例 |
-|------|------|------|
-| `@Mapper` | 标记为MyBatis接口 | `@Mapper` |
-| `@Select` | 查询注解 | `@Select("SELECT * FROM users")` |
-| `@Insert` | 插入注解 | `@Insert("INSERT INTO users...")` |
-| `@Update` | 更新注解 | `@Update("UPDATE users...")` |
-| `@Delete` | 删除注解 | `@Delete("DELETE FROM users...")` |
-| `@Param` | 参数命名 | `@Param("id") Long id` |
-| `@Options` | 配置选项 | `@Options(useGeneratedKeys = true)` |
+| 注解         | 说明           | 示例                                  |
+| ---------- | ------------ | ----------------------------------- |
+| `@Mapper`  | 标记为MyBatis接口 | `@Mapper`                           |
+| `@Select`  | 查询注解         | `@Select("SELECT * FROM users")`    |
+| `@Insert`  | 插入注解         | `@Insert("INSERT INTO users...")`   |
+| `@Update`  | 更新注解         | `@Update("UPDATE users...")`        |
+| `@Delete`  | 删除注解         | `@Delete("DELETE FROM users...")`   |
+| `@Param`   | 参数命名         | `@Param("id") Long id`              |
+| `@Options` | 配置选项         | `@Options(useGeneratedKeys = true)` |
 
 ### 5.3.3 #{} vs ${}
 
@@ -219,6 +221,7 @@ List<User> selectUsers(String orderBy);
 ```
 
 **使用场景**：
+
 - `#{}`: 99%的情况，WHERE条件、参数值
 - `${}`: 动态表名、动态列名、ORDER BY子句
 
@@ -307,6 +310,7 @@ namespace: 对应的Mapper接口全限定名
 ### 5.4.2 resultMap详解
 
 **基础映射**：
+
 ```xml
 <resultMap id="BaseResultMap" type="User">
     <id column="id" property="id"/>
@@ -316,6 +320,7 @@ namespace: 对应的Mapper接口全限定名
 ```
 
 **关联映射（一对一）**：
+
 ```xml
 <resultMap id="UserWithProfile" type="User">
     <!-- 基础属性 -->
@@ -330,6 +335,7 @@ namespace: 对应的Mapper接口全限定名
 ```
 
 **关联映射（一对多）**：
+
 ```xml
 <resultMap id="UserWithRoles" type="User">
     <id column="id" property="id"/>
@@ -368,6 +374,7 @@ namespace: 对应的Mapper接口全限定名
 ```
 
 **调用示例**：
+
 ```java
 // 只传username
 Map<String, Object> params = Map.of("username", "admin");
@@ -406,6 +413,7 @@ params = Map.of("username", "admin", "enabled", true);
 ```
 
 **<where>的优点**：
+
 - 自动添加WHERE关键字
 - 自动去除第一个AND/OR
 
@@ -454,6 +462,7 @@ params = Map.of("username", "admin", "enabled", true);
 ```
 
 **调用示例**：
+
 ```java
 // IN查询
 List<Long> ids = Arrays.asList(1L, 2L, 3L);
@@ -562,6 +571,7 @@ public ApiResponse<Map<String, Object>> getUsers(
 ```
 
 **请求示例**：
+
 ```http
 GET /api/users?page=0&size=10
 
@@ -626,6 +636,7 @@ GET /api/users?page=0&size=10
 ### 5.7.2 N+1查询问题
 
 **问题示例**：
+
 ```java
 // ❌ N+1问题
 List<User> users = userMapper.selectAll();
@@ -638,6 +649,7 @@ for (User user : users) {
 ```
 
 **解决方案1：使用JOIN一次查询**（推荐）
+
 ```xml
 <select id="selectAllWithRoles" resultMap="UserWithRolesResultMap">
     SELECT
@@ -651,6 +663,7 @@ for (User user : users) {
 ```
 
 **解决方案2：使用嵌套查询**
+
 ```xml
 <resultMap id="UserWithRoles" type="User">
     <id column="id" property="id"/>
@@ -869,19 +882,22 @@ class UserMapperTest {
 **A**: 检查以下几点：
 
 1. **@Mapper注解**
+
 ```java
 @Mapper  // 必须添加
 public interface UserMapper { }
 ```
 
-2. **包扫描配置**
+1. **包扫描配置**
+
 ```java
 @SpringBootApplication
 @MapperScan("cn.edu.swu.rbac.mapper")  // 添加Mapper扫描
 public class Application { }
 ```
 
-3. **XML文件namespace**
+1. **XML文件namespace**
+
 ```xml
 <!-- 必须与接口全限定名一致 -->
 <mapper namespace="cn.edu.swu.rbac.mapper.UserMapper">
@@ -892,6 +908,7 @@ public class Application { }
 **A**: 使用resultMap或开启驼峰转换
 
 **方案1：resultMap**
+
 ```xml
 <resultMap id="BaseResultMap" type="User">
     <result column="user_name" property="username"/>
@@ -900,6 +917,7 @@ public class Application { }
 ```
 
 **方案2：开启驼峰转换**
+
 ```yaml
 mybatis:
   configuration:
@@ -911,10 +929,10 @@ mybatis:
 **A**:
 
 | 特性 | #{param} | ${param} |
-|------|----------|-----------|
-| 类型 | 预编译参数 | 字符串替换 |
-| 安全 | ✅ 防SQL注入 | ❌ 有风险 |
-| 使用 | 99%场景 | 动态表名/列名 |
+| -- | -------- | -------- |
+| 类型 | 预编译参数    | 字符串替换    |
+| 安全 | ✅ 防SQL注入 | ❌ 有风险    |
+| 使用 | 99%场景    | 动态表名/列名  |
 
 ```java
 // ✅ 使用#{}（推荐）
@@ -943,6 +961,7 @@ PageInfo<User> pageInfo = new PageInfo<>(users);
 ## ✅ 5.11 验证清单
 
 完成本章后，你应该能够：
+
 - [ ] 创建Mapper接口并使用@Mapper注解
 - [ ] 使用注解方式实现简单CRUD
 - [ ] 编写XML映射文件处理复杂查询
@@ -961,6 +980,7 @@ PageInfo<User> pageInfo = new PageInfo<>(users);
 ## 🎯 5.13 小结
 
 本章我们学习了：
+
 1. ✅ MyBatis的核心概念
 2. ✅ Mapper接口的创建和注解使用
 3. ✅ XML映射文件的编写
