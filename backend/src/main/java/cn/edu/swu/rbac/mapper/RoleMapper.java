@@ -26,8 +26,6 @@ public interface RoleMapper {
 
     @Select("SELECT id, name, description, created_at, updated_at FROM roles")
     List<Role> selectAll();
-
     List<Role> selectByUser(@Param("userId") Long userId);
-
     List<Role> selectWithPermissions();
 }
