@@ -29,23 +29,4 @@
         </collection>
     </resultMap>
 
-    <!-- 查询用户的所有角色 -->
-    <select id="selectByUser" resultMap="BaseResultMap">
-        SELECT r.id, r.name, r.description, r.created_at, r.updated_at
-        FROM roles r
-        INNER JOIN user_role ur ON r.id = ur.role_id
-        WHERE ur.user_id = #{userId}
-    </select>
-
-    <!-- 查询所有角色及其权限 -->
-    <select id="selectWithPermissions" resultMap="RoleWithPermissionsResultMap">
-        SELECT r.id, r.name, r.description, r.created_at, r.updated_at,
-               p.id AS perm_id, p.name AS perm_name, p.description AS perm_description,
-               p.resource AS perm_resource, p.action AS perm_action,
-               p.created_at AS perm_created_at, p.updated_at AS perm_updated_at
-        FROM roles r
-        LEFT JOIN role_permission rp ON r.id = rp.role_id
-        LEFT JOIN permissions p ON rp.permission_id = p.id
-    </select>
-
 </mapper>

@@ -111,7 +111,7 @@ class RoleMapperTest {
     @Test
     void testSelectWithPermissions() {
         // ROLE_ADMIN应该有所有权限
-        Role role = roleMapper.selectWithPermissions(1L);
+        Role role = (Role) roleMapper.selectWithPermissions(1L);
         assertNotNull(role, "角色应该存在");
         assertNotNull(role.getPermissions(), "权限集合不能为null");
         assertFalse(role.getPermissions().isEmpty(), "ROLE_ADMIN应该有权限");

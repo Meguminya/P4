@@ -49,7 +49,7 @@ class UserMapperDynamicTest {
         assertNotNull(users, "用户列表不能为null");
         assertFalse(users.isEmpty(), "应该能找到启用的admin用户");
         assertTrue(users.stream().allMatch(u ->
-                        u.getUsername().contains("admin") && u.isEnabled()),
+                        u.getUsername().contains("admin") && u.getEnabled()),
                 "所有结果应该包含admin且启用");
     }
 

@@ -28,6 +28,7 @@ public interface UserMapper {
     @Select("SELECT * FROM users ORDER BY created_at DESC")
     List<User> selectAll();
 
+    @Select("SELECT u.id, u.username, u.password, u.email, u.enabled, u.created_at, u.updated_at, r.id AS role_id, r.name AS role_name, r.description AS role_description, r.created_at AS role_created_at, r.updated_at AS role_updated_at FROM users u LEFT JOIN user_role ur ON u.id = ur.user_id LEFT JOIN roles r ON ur.role_id = r.id WHERE u.id = #{id}")
     User selectWithRoles(@Param("id") Long id);
 
     List<User> selectByCondition(Map<String, Object> params);
@@ -35,4 +36,6 @@ public interface UserMapper {
     List<User> selectByPage(Map<String, Object> params);
 
     int countUsers(Map<String, Object> params);
+
+    List<User> selectByIds(@Param("ids") List<Long> ids);
 }

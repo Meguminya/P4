@@ -26,6 +26,10 @@ public interface RoleMapper {
 
     @Select("SELECT id, name, description, created_at, updated_at FROM roles")
     List<Role> selectAll();
+    
+    @Select("SELECT r.id, r.name, r.description, r.created_at, r.updated_at FROM roles r INNER JOIN user_role ur ON r.id = ur.role_id WHERE ur.user_id = #{userId}")
     List<Role> selectByUser(@Param("userId") Long userId);
-    List<Role> selectWithPermissions();
+
+    @Select("SELECT r.id, r.name, r.description, r.created_at, r.updated_at FROM roles r LEFT JOIN role_permission rp ON r.id = rp.role_id LEFT JOIN permissions p ON rp.permission_id = p.id WHERE r.id = #{id}")
+    List<Role> selectWithPermissions(@Param("id") Long id);
 }
