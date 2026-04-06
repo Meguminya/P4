@@ -6,6 +6,11 @@ INSERT INTO permissions (name, description, resource, action) VALUES ('role:crea
 INSERT INTO permissions (name, description, resource, action) VALUES ('role:read', '查看角色', '/api/roles', 'GET');
 INSERT INTO permissions (name, description, resource, action) VALUES ('role:update', '更新角色', '/api/roles', 'PUT');
 INSERT INTO permissions (name, description, resource, action) VALUES ('role:delete', '删除角色', '/api/roles', 'DELETE');
+INSERT INTO permissions (name, description, resource, action) VALUES ('system:config', '系统配置', '/api/system', 'CONFIG');
+INSERT INTO permissions (name, description, resource, action) VALUES ('system:logs', '系统日志', '/api/system', 'LOGS');
+INSERT INTO permissions (name, description, resource, action) VALUES ('system:monitor', '系统监控', '/api/system', 'MONITOR');
+INSERT INTO permissions (name, description, resource, action) VALUES ('report:generate', '生成报表', '/api/reports', 'POST');
+INSERT INTO permissions (name, description, resource, action) VALUES ('report:view', '查看报表', '/api/reports', 'GET');
 
 INSERT INTO roles (name, description) VALUES ('ROLE_ADMIN', '管理员角色，拥有所有权限');
 INSERT INTO roles (name, description) VALUES ('ROLE_USER', '普通用户角色，拥有基本权限');
@@ -19,6 +24,11 @@ INSERT INTO role_permission (role_id, permission_id) VALUES (1, 5);
 INSERT INTO role_permission (role_id, permission_id) VALUES (1, 6);
 INSERT INTO role_permission (role_id, permission_id) VALUES (1, 7);
 INSERT INTO role_permission (role_id, permission_id) VALUES (1, 8);
+INSERT INTO role_permission (role_id, permission_id) VALUES (1, 9);
+INSERT INTO role_permission (role_id, permission_id) VALUES (1, 10);
+INSERT INTO role_permission (role_id, permission_id) VALUES (1, 11);
+INSERT INTO role_permission (role_id, permission_id) VALUES (1, 12);
+INSERT INTO role_permission (role_id, permission_id) VALUES (1, 13);
 INSERT INTO role_permission (role_id, permission_id) VALUES (2, 2);
 INSERT INTO role_permission (role_id, permission_id) VALUES (2, 3);
 INSERT INTO role_permission (role_id, permission_id) VALUES (3, 2);
