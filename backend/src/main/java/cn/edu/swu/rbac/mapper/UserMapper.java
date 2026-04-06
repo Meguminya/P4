@@ -6,6 +6,7 @@ import org.apache.ibatis.annotations.*;
 import java.util.List;
 import java.util.Map;
 
+@Mapper
 public interface UserMapper {
 
     @Insert("INSERT INTO users (username, password, email, enabled) VALUES (#{username}, #{password}, #{email}, #{enabled})")

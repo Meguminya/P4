@@ -2,6 +2,7 @@ package cn.edu.swu.rbac.mapper;
 
 import org.apache.ibatis.annotations.*;
 
+@Mapper
 public interface RolePermissionMapper {
 
     @Insert("INSERT INTO role_permission (role_id, permission_id) VALUES (#{roleId}, #{permissionId})")

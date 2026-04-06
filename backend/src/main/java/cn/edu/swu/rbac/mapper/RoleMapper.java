@@ -5,6 +5,7 @@ import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
+@Mapper
 public interface RoleMapper {
 
     @Insert("INSERT INTO roles (name, description) VALUES (#{name}, #{description})")

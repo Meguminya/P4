@@ -2,6 +2,7 @@ package cn.edu.swu.rbac.mapper;
 
 import org.apache.ibatis.annotations.*;
 
+@Mapper
 public interface UserRoleMapper {
 
     @Insert("INSERT INTO user_role (user_id, role_id) VALUES (#{userId}, #{roleId})")
