@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.edu.swu.rbac.mapper.RoleMapper">
+
+    <!-- 基础结果映射 -->
+    <resultMap id="BaseResultMap" type="cn.edu.swu.rbac.model.Role">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="description" property="description"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <!-- 角色带权限的结果映射 -->
+    <resultMap id="RoleWithPermissionsResultMap" type="cn.edu.swu.rbac.model.Role">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="description" property="description"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <collection property="permissions" ofType="cn.edu.swu.rbac.model.Permission">
+            <id column="perm_id" property="id"/>
+            <result column="perm_name" property="name"/>
+            <result column="perm_description" property="description"/>
+            <result column="perm_resource" property="resource"/>
+            <result column="perm_action" property="action"/>
+            <result column="perm_created_at" property="createdAt"/>
+            <result column="perm_updated_at" property="updatedAt"/>
+        </collection>
+    </resultMap>
+
+</mapper>

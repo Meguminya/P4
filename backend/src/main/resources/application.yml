@@ -18,6 +18,10 @@ spring:
     driver-class-name: org.h2.Driver
     username: sa
     password:
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
   sql:
     init:
       mode: always

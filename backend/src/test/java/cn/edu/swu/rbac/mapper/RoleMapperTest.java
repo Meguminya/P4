@@ -111,12 +111,15 @@ class RoleMapperTest {
     @Test
     void testSelectWithPermissions() {
         // ROLE_ADMIN应该有所有权限
-        Role role = (Role) roleMapper.selectWithPermissions(1L);
-        assertNotNull(role, "角色应该存在");
+        List<Role> roles = roleMapper.selectWithPermissions(1L);
+        assertNotNull(roles, "角色列表不能为null");
+        assertFalse(roles.isEmpty(), "ROLE_ADMIN应该存在");
+
+        Role role = roles.get(0);
         assertNotNull(role.getPermissions(), "权限集合不能为null");
         assertFalse(role.getPermissions().isEmpty(), "ROLE_ADMIN应该有权限");
 
-        // 验证权限数量（根据data.sql，应该有14个权限）
+        // 验证权限数量（根据data.sql，应该有13个权限）
         assertTrue(role.getPermissions().size() >= 13,
                 "ROLE_ADMIN应该有至少13个权限");
     }

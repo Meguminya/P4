@@ -23,4 +23,7 @@ public interface PermissionMapper {
 
     @Select("SELECT p.id, p.name, p.description, p.resource, p.action, p.created_at, p.updated_at FROM permissions p INNER JOIN role_permission rp ON p.id = rp.permission_id WHERE rp.role_id = #{roleId}")
     List<Permission> selectByRole(@Param("roleId") Long roleId);
+
+    @Select("SELECT p.id, p.name, p.description, p.resource, p.action, p.created_at, p.updated_at FROM permissions p INNER JOIN role_permission rp ON p.id = rp.permission_id WHERE rp.role_id = #{roleId}")
+    List<Permission> selectByRoleId(@Param("roleId") Long roleId);
 }
