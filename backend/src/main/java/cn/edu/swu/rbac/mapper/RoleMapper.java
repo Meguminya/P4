@@ -26,7 +26,7 @@ public interface RoleMapper {
 
     @Select("SELECT id, name, description, created_at, updated_at FROM roles")
     List<Role> selectAll();
-
+    
     @Select("SELECT r.id, r.name, r.description, r.created_at, r.updated_at FROM roles r INNER JOIN user_role ur ON r.id = ur.role_id WHERE ur.user_id = #{userId}")
     List<Role> selectByUser(@Param("userId") Long userId);
 
