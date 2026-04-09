@@ -1,0 +1,14 @@
+package cn.edu.swu.rbac.auth.dto.request;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class UserRegisterRequest {
+    @NotBlank(message = "用户名不能为空")
+    @Size(min = 3, max = 50, message = "用户名长度应在3-50字符之间")
+    private String username;
+    @NotBlank(message = "密码不能为空")
+    @Size(min = 3, max = 100, message = "密码长度应在3-100字符之间")
+    private String password;
+}
+
