@@ -1,4 +1,9 @@
 package cn.edu.swu.rbac.auth.service;
 
-public class AuthService {
+import cn.edu.swu.rbac.auth.dto.request.UserRegisterRequest;
+
+public interface AuthService {
+
+    Long register(UserRegisterRequest registerRequest);
+
 }
