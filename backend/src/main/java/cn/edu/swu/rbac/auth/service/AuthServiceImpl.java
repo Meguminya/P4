@@ -6,15 +6,15 @@ import cn.edu.swu.rbac.mapper.UserMapper;
 import cn.edu.swu.rbac.mapper.UserRoleMapper;
 import cn.edu.swu.rbac.model.Role;
 import cn.edu.swu.rbac.model.User;
-import io.swagger.v3.oas.annotations.servers.Server;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
 import java.util.HashSet;
 
 @Slf4j//日志依赖
-@Server//告诉SpringBoot这是业务逻辑类
+@Service//告诉SpringBoot这是业务逻辑类
 @RequiredArgsConstructor//给final字段生成构造方法
 public class AuthServiceImpl implements AuthService {
 
