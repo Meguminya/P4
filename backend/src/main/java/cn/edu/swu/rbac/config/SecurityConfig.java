@@ -21,6 +21,8 @@ public class SecurityConfig {
         http
                 //关闭csrf
                 .csrf(csrf -> csrf.disable())
+                .headers(headers -> headers
+                        .frameOptions(frame -> frame.sameOrigin()))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/api/auth/**", //允许认证相关接口
