@@ -40,7 +40,7 @@ public class ApiResponse<T> {
                 .build();
     }
 
-    public static <T> ApiResponse<T> serveError(String message){
+    public static <T> ApiResponse<T> serverError(String message){
         return ApiResponse.<T> builder()
                 .success(false)
                 .code(500)
