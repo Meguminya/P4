@@ -49,4 +49,19 @@ public class UserController {
             return ApiResponse.badRequest(e.getMessage());
         }
     }
+    
+    @Operation(summary = "更新用户", description = "根据ID更新用户信息")
+    @PutMapping("/{id}")
+    public ApiResponse<Void> updateUser(
+            @PathVariable Long id,
+            @RequestParam(required = false) String username,
+            @RequestParam(required = false) String email,
+            @RequestParam(required = false) Boolean enabled) {
+        try {
+            userService.updateUser(id, username, email, enabled);
+            return ApiResponse.success("更新成功", null);
+        } catch (IllegalArgumentException e) {
+            return ApiResponse.badRequest(e.getMessage());
+        }
+    }
 }

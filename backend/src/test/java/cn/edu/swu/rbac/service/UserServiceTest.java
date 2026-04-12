@@ -238,4 +238,50 @@ class UserServiceTest {
         assertThrows(IllegalArgumentException.class,
                 () -> userService.deleteUser(userId));
     }
+    @Test
+    void testUpdateUser_Success() {
+        // Given - 更新已存在的用户
+        Long userId = 1L;
+        String newUsername = null;  // 不更新用户名
+        String newEmail = "newemail@swu.edu.cn";
+        Boolean newEnabled = true;
+        
+        // When & Then - 不应该抛出异常
+        assertDoesNotThrow(() -> userService.updateUser(userId, newUsername, newEmail, newEnabled));
+    }
+
+    @Test
+    void testUpdateUser_NotFound() {
+        // Given - 不存在的用户ID
+        Long userId = 9999L;
+        
+        // When & Then
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> userService.updateUser(userId, "newuser", "new@swu.edu.cn", true)
+        );
+        
+        assertEquals("用户不存在", exception.getMessage());
+    }
+
+    @Test
+    void testUpdateUser_NegativeId() {
+        // Given
+        Long userId = -1L;
+        
+        // When & Then
+        assertThrows(IllegalArgumentException.class,
+                () -> userService.updateUser(userId, "newuser", "new@swu.edu.cn", true));
+    }
+
+    @Test
+    void testUpdateUser_ZeroId() {
+        // Given
+        Long userId = 0L;
+        
+        // When & Then
+        assertThrows(IllegalArgumentException.class,
+                () -> userService.updateUser(userId, "newuser", "new@swu.edu.cn", true));
+    }
+        
 }

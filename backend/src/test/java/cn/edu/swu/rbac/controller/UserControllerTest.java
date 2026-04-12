@@ -247,4 +247,58 @@ class UserControllerTest {
         assertFalse(response.getSuccess());
         assertEquals(400, response.getCode());
     }
+    @Test
+    void testUpdateUser_Success() {
+        // Given
+        Long userId = 1L;
+        
+        // When
+        ApiResponse<Void> response = userController.updateUser(userId, null, "updated@swu.edu.cn", null);
+        
+        // Then
+        assertNotNull(response);
+        assertTrue(response.getSuccess());
+        assertEquals(200, response.getCode());
+        assertEquals("更新成功", response.getMessage());
+    }
+
+    @Test
+    void testUpdateUser_NotFound() {
+        // Given
+        Long userId = 9999L;
+        
+        // When
+        ApiResponse<Void> response = userController.updateUser(userId, "newuser", "new@swu.edu.cn", true);
+        
+        // Then
+        assertFalse(response.getSuccess());
+        assertEquals(400, response.getCode());
+        assertEquals("用户不存在", response.getMessage());
+    }
+
+    @Test
+    void testUpdateUser_NegativeId() {
+        // Given
+        Long userId = -1L;
+        
+        // When
+        ApiResponse<Void> response = userController.updateUser(userId, "newuser", "new@swu.edu.cn", true);
+        
+        // Then
+        assertFalse(response.getSuccess());
+        assertEquals(400, response.getCode());
+    }
+
+    @Test
+    void testUpdateUser_ZeroId() {
+        // Given
+        Long userId = 0L;
+        
+        // When
+        ApiResponse<Void> response = userController.updateUser(userId, "newuser", "new@swu.edu.cn", true);
+        
+        // Then
+        assertFalse(response.getSuccess());
+        assertEquals(400, response.getCode());
+    }
 }
