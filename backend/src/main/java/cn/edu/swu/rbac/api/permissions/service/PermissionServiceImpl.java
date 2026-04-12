@@ -1,6 +1,6 @@
-package cn.edu.swu.rbac.auth.service;
+package cn.edu.swu.rbac.api.permissions.service;
 
-import cn.edu.swu.rbac.auth.dto.response.PermissionResponse;
+import cn.edu.swu.rbac.api.permissions.dto.response.PermissionResponse;
 import cn.edu.swu.rbac.mapper.PermissionMapper;
 import cn.edu.swu.rbac.model.Permission;
 import lombok.RequiredArgsConstructor;

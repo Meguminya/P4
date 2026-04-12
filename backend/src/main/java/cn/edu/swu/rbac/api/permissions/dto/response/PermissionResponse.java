@@ -1,4 +1,4 @@
-package cn.edu.swu.rbac.auth.dto.response;
+package cn.edu.swu.rbac.api.permissions.dto.response;
 
 
 import lombok.AllArgsConstructor;

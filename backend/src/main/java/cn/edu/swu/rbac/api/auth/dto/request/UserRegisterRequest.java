@@ -1,4 +1,4 @@
-package cn.edu.swu.rbac.auth.dto.request;
+package cn.edu.swu.rbac.api.auth.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

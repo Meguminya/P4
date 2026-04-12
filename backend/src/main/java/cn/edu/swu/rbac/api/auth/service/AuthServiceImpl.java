@@ -1,6 +1,6 @@
-package cn.edu.swu.rbac.auth.service;
+package cn.edu.swu.rbac.api.auth.service;
 
-import cn.edu.swu.rbac.auth.dto.request.UserRegisterRequest;
+import cn.edu.swu.rbac.api.auth.dto.request.UserRegisterRequest;
 import cn.edu.swu.rbac.mapper.RoleMapper;
 import cn.edu.swu.rbac.mapper.UserMapper;
 import cn.edu.swu.rbac.mapper.UserRoleMapper;

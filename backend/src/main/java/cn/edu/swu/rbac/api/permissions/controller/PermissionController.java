@@ -1,8 +1,8 @@
-package cn.edu.swu.rbac.auth.controller;
+package cn.edu.swu.rbac.api.permissions.controller;
 
 
-import cn.edu.swu.rbac.auth.dto.response.PermissionResponse;
-import cn.edu.swu.rbac.auth.service.PermissionService;
+import cn.edu.swu.rbac.api.permissions.dto.response.PermissionResponse;
+import cn.edu.swu.rbac.api.permissions.service.PermissionService;
 import cn.edu.swu.rbac.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;

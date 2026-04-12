@@ -1,8 +1,8 @@
-package cn.edu.swu.rbac.auth.controller;
+package cn.edu.swu.rbac.api.auth.controller;
 
 
-import cn.edu.swu.rbac.auth.dto.request.UserRegisterRequest;
-import cn.edu.swu.rbac.auth.service.AuthService;
+import cn.edu.swu.rbac.api.auth.dto.request.UserRegisterRequest;
+import cn.edu.swu.rbac.api.auth.service.AuthService;
 import cn.edu.swu.rbac.common.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

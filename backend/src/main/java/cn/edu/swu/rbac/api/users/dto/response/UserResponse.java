@@ -1,6 +1,7 @@
-package cn.edu.swu.rbac.auth.dto.response;
+package cn.edu.swu.rbac.api.users.dto.response;
 
 
+import cn.edu.swu.rbac.api.roles.dto.response.RoleResponse;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
