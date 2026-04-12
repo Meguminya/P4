@@ -30,6 +30,10 @@ public class PermissionController {
     @GetMapping("/{id}")
     public ApiResponse<PermissionResponse> getPermissionById(
             @PathVariable Long id) {
-        return ApiResponse.success("查询成功", permissionService.getPermissionById(id));
+        try {
+            return ApiResponse.success("查询成功", permissionService.getPermissionById(id));
+        } catch (IllegalArgumentException e) {
+            return ApiResponse.badRequest(e.getMessage());
+        }
     }
 }
