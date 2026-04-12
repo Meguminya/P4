@@ -24,15 +24,22 @@ public class RoleController {
 
     @Operation(summary = "获取角色详情")
     @GetMapping("/{id}")
-        // Spring 会把 URL 中的 {id} 部分传给这个参数
     public ApiResponse<RoleResponse> getRoleById(@PathVariable Long id){
-        return ApiResponse.success("查询成功", roleService.getRoleById(id));
+        try {
+            return ApiResponse.success("查询成功", roleService.getRoleById(id));
+        } catch (IllegalArgumentException e) {
+            return ApiResponse.badRequest(e.getMessage());
+        }
     }
 
     @Operation(summary = "获取角色权限列表")
     @GetMapping("/{id}/permissions")
     public ApiResponse<List<PermissionResponse>> getRolePermissions(
             @PathVariable Long id){
-        return ApiResponse.success("查询成功", roleService.getRolePermissions(id));
+        try {
+            return ApiResponse.success("查询成功", roleService.getRolePermissions(id));
+        } catch (IllegalArgumentException e) {
+            return ApiResponse.badRequest(e.getMessage());
+        }
     }
 }
