@@ -21,7 +21,7 @@ public class PermissionServiceImpl implements PermissionService{
                 .resource(p.getResource())
                 .action(p.getAction())
                 .description(p.getDescription())
-                .createAt(p.getCreatedAt())
+                .createdAt(p.getCreatedAt())
                 .build();
     }
 

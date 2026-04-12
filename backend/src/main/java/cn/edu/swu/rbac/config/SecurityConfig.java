@@ -28,6 +28,8 @@ public class SecurityConfig {
                                 "/api/auth/**", //允许认证相关接口
                                         "/h2-console/**",
                                         "api/permissions/**",
+                                        "api/roles/**",
+                                        "api/users/**",
                                         "/error"
                         ).permitAll()
                         //其他请求需要认证
