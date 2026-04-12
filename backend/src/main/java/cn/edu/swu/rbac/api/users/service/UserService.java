@@ -8,5 +8,9 @@ public interface UserService {
             String username, String email, Boolean enable);
 
     UserResponse getUserById(Long id);
+    
     void deleteUser(Long id);
+    
+    // 添加用户更新接口
+    void updateUser(Long id, String username, String email, Boolean enabled);
 }

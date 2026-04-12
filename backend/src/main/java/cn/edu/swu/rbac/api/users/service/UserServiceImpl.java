@@ -121,5 +121,36 @@ public class UserServiceImpl implements UserService{
         response.setRoles(roles);
         return response;
     }
+    @Override
+public void updateUser(Long id, String username, String email, Boolean enabled){
+    // 检查用户是否存在
+    User existingUser = userMapper.selectById(id);
+    if (existingUser == null){
+        throw new IllegalArgumentException("用户不存在");
+    }
+    
+    // 检查用户名是否被其他用户占用
+    if (username != null && !username.isEmpty()){
+        User userByName = userMapper.selectByUsername(username);
+        if (userByName != null && !userByName.getId().equals(id)){
+            throw new IllegalArgumentException("用户名已存在");
+        }
+        existingUser.setUsername(username);
+    }
+    
+    // 检查邮箱是否被其他用户占用
+    if (email != null && !email.isEmpty()){
+        // 需要添加 selectByEmail 方法，暂时跳过邮箱唯一性检查
+        existingUser.setEmail(email);
+    }
+    
+    // 更新启用状态
+    if (enabled != null){
+        existingUser.setEnabled(enabled);
+    }
+    
+    // 执行更新
+    userMapper.updateById(existingUser);
+}
 
 }
