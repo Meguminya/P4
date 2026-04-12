@@ -12,6 +12,7 @@
     </resultMap>
 
     <!-- 角色带权限的结果映射 -->
+
     <resultMap id="RoleWithPermissionsResultMap" type="cn.edu.swu.rbac.model.Role">
         <id column="id" property="id"/>
         <result column="name" property="name"/>
@@ -28,5 +29,21 @@
             <result column="perm_updated_at" property="updatedAt"/>
         </collection>
     </resultMap>
+
+    <select id="selectWithPermissions" resultMap="RoleWithPermissionsResultMap">
+        SELECT 
+            r.id, r.name, r.description, r.created_at, r.updated_at,
+            p.id as perm_id, 
+            p.name as perm_name, 
+            p.description as perm_description,
+            p.resource as perm_resource, 
+            p.action as perm_action,
+            p.created_at as perm_created_at,
+            p.updated_at as perm_updated_at
+        FROM roles r
+        LEFT JOIN role_permission rp ON r.id = rp.role_id
+        LEFT JOIN permissions p ON rp.permission_id = p.id
+        WHERE r.id = #{id}
+    </select>
 
 </mapper>
