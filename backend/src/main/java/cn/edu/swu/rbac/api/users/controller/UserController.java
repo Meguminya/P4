@@ -31,13 +31,21 @@ public class UserController {
     @Operation(summary = "获取用户详情")
     @GetMapping("/{id}")
     public ApiResponse<UserResponse> getUserById(@PathVariable Long id) {
-        return ApiResponse.success("查询成功", userService.getUserById(id));
+        try {
+            return ApiResponse.success("查询成功", userService.getUserById(id));
+        } catch (IllegalArgumentException e) {
+            return ApiResponse.badRequest(e.getMessage());
+        }
     }
 
     @Operation(summary = "删除用户")
     @DeleteMapping("/{id}")
     public ApiResponse<Void> deleteUser(@PathVariable Long id) {
-        userService.deleteUser(id);
-        return ApiResponse.success("删除成功", null);
+        try {
+            userService.deleteUser(id);
+            return ApiResponse.success("删除成功", null);
+        } catch (IllegalArgumentException e) {
+            return ApiResponse.badRequest(e.getMessage());
+        }
     }
 }

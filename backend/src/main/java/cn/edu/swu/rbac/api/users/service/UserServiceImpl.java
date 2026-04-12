@@ -36,7 +36,7 @@ public class UserServiceImpl implements UserService{
         Map<String, Object> params = new HashMap<>();
 
         params.put("offset", page * size);
-        params.put("pageSize", page);
+        params.put("pageSize", size);
 
         if (username != null && !username.isEmpty()) params.put("username", username);
         if (email != null && !email.isEmpty()) params.put("email", email);
