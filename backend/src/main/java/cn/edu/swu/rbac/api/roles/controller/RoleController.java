@@ -24,7 +24,8 @@ public class RoleController {
 
     @Operation(summary = "获取角色详情")
     @GetMapping("/{id}")
-    public ApiResponse<RoleResponse> getRoleById(Long id){
+        // Spring 会把 URL 中的 {id} 部分传给这个参数
+    public ApiResponse<RoleResponse> getRoleById(@PathVariable Long id){
         return ApiResponse.success("查询成功", roleService.getRoleById(id));
     }
 
