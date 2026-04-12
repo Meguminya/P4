@@ -18,6 +18,6 @@ public class PermissionResponse {
     private String resource;
     private String action;
     private String description;
-    private LocalDateTime createAt;
+    private LocalDateTime createdAt;
 
 }

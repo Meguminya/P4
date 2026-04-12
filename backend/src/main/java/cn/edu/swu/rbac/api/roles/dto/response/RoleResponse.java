@@ -16,5 +16,5 @@ public class RoleResponse {
     private Long id;
     private String name;
     private String description;
-    private List<PermissionResponse> permission;
+    private List<PermissionResponse> permissions;
 }
