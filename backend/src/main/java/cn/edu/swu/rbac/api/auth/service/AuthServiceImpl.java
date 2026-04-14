@@ -1,5 +1,6 @@
 package cn.edu.swu.rbac.api.auth.service;
 
+import cn.edu.swu.rbac.api.auth.dto.request.UserLoginRequest;
 import cn.edu.swu.rbac.api.auth.dto.request.UserRegisterRequest;
 import cn.edu.swu.rbac.mapper.RoleMapper;
 import cn.edu.swu.rbac.mapper.UserMapper;
@@ -8,6 +9,10 @@ import cn.edu.swu.rbac.model.Role;
 import cn.edu.swu.rbac.model.User;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -22,6 +27,9 @@ public class AuthServiceImpl implements AuthService {
     private final UserMapper userMapper;
     private final UserRoleMapper userRoleMapper;
     private final PasswordEncoder passwordEncoder;
+
+    private final AuthenticationManager authenticationManager;
+    private final
 
     @Override
     public Long register(UserRegisterRequest registerRequest){
@@ -65,6 +73,31 @@ public class AuthServiceImpl implements AuthService {
         log.info("Default role ROLE_USER assign to", user.getUsername());
 
         return user.getId();
+    }
+
+    @Override
+    public String login(UserLoginRequest loginRequest){
+        log.info("User login attempt{}", loginRequest.getUsername());
+
+        //1.创建认证token
+        Authentication authenticationToken = new UsernamePasswordAuthenticationToken(
+                loginRequest.getUsername(),
+                loginRequest.getPassword()
+        );
+
+        //2.使用authenticationManager进行认证
+        // - 验证用户名是否存在
+        // - 验证密码是否正确
+        // - 加载用户的权限信息
+        // - 认证失败会抛出BadCredentialsException
+        Authentication authentication = authenticationManager.authenticate(authenticationToken);
+
+        //3.将认证信息设置到SecurityContextHolder中
+        // 这样后续的代码就可以访问当前用户的认证信息
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        //生成jwtToken
+
     }
 
 
