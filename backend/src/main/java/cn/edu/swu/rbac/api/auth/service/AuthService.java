@@ -6,4 +6,5 @@ public interface AuthService {
 
     Long register(UserRegisterRequest registerRequest);
 
+
 }
