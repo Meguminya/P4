@@ -1,6 +1,8 @@
 package cn.edu.swu.rbac.api.auth.controller;
 
+import cn.edu.swu.rbac.api.auth.dto.request.UserLoginRequest;
 import cn.edu.swu.rbac.api.auth.dto.request.UserRegisterRequest;
+import cn.edu.swu.rbac.api.auth.dto.response.UserLoginResponse;
 import cn.edu.swu.rbac.api.auth.service.AuthService;
 import cn.edu.swu.rbac.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -8,6 +10,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -55,6 +58,28 @@ public class AuthController {
             Long userID = authService.register(registerRequest);
             return ApiResponse.success("成功注册", Map.of("userID", userID));
         } catch (IllegalArgumentException e) {
+            return ApiResponse.badRequest(e.getMessage());
+        }
+    }
+
+    // 添加到 AuthController 类中
+    @Operation(summary = "用户登录", description = "验证用户凭据并返回JWT token")
+    @PostMapping("/login")
+    public ApiResponse<UserLoginResponse> login(@Valid @RequestBody UserLoginRequest request) {
+        try {
+            log.info("User login attempt: {}", request.getUsername());
+
+            // 调用 AuthService 的 login 方法 (如果你的 AuthService 还没写，请看下方提示)
+            String token = authService.login(request);
+
+            UserLoginResponse response = UserLoginResponse.builder()
+                    .token(token)
+                    .type("Bearer")
+                    .username(request.getUsername())
+                    .build();
+
+            return ApiResponse.success("登录成功", response);
+        } catch (Exception e) {
             return ApiResponse.badRequest(e.getMessage());
         }
     }

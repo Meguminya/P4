@@ -82,7 +82,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if(StringUtils.hasText(bearerToken)
                 && bearerToken.startsWith(jwtConfig.getPrefix() + " ")){
             //提取bearer令牌不分
-            return bearerToken.substring(jwtConfig.getHeader().length() + 1);
+            return bearerToken.substring(jwtConfig.getPrefix().length() + 1);
         }
         return null;
     }
