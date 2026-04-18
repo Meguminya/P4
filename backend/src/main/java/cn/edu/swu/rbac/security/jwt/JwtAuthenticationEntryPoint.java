@@ -1,6 +1,7 @@
 package cn.edu.swu.rbac.security.jwt;
 
 
+import cn.edu.swu.rbac.common.ApiResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,6 +20,7 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
+    private final ObjectMapper objectMapper;
 
     /**
      * 处理认证异常
@@ -44,14 +46,12 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
         response.setContentType("application/json;charset=UTF-8");
 
-        // 返回JSON格式的错误信息
-        String jsonResponse = "{" +
-                "\"success\": false," +
-                "\"code\": 401," +
-                "\"message\": \"未授权，请先登录\"," +
-                "\"error\": \"UNAUTHORIZED\"" +
-                "}";
+        // 构建统一的错误响应
+        ApiResponse<?> apiResponse = ApiResponse.error(
+                401,
+                "未授权，请先登录"
+        );
 
-        response.getWriter().write(jsonResponse);
+        response.getWriter().write(objectMapper.writeValueAsString(apiResponse));
     }
 }

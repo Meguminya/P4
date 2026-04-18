@@ -1,5 +1,7 @@
 package cn.edu.swu.rbac.security.jwt;
 
+import cn.edu.swu.rbac.common.ApiResponse;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -14,6 +16,8 @@ import java.io.IOException;
 @Component
 @Slf4j
 public class JwtAccessDeniedHandler implements AccessDeniedHandler {
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     /**
      * 处理访问拒绝异常
@@ -39,14 +43,12 @@ public class JwtAccessDeniedHandler implements AccessDeniedHandler {
         response.setStatus(HttpServletResponse.SC_FORBIDDEN);
         response.setContentType("application/json;charset=UTF-8");
 
-        // 返回JSON格式的错误信息
-        String jsonResponse = "{" +
-                "\"success\": false," +
-                "\"code\": 403," +
-                "\"message\": \"权限不足，无法访问此资源\"," +
-                "\"error\": \"ACCESS_DENIED\"" +
-                "}";
+        // 构建统一的错误响应
+        ApiResponse<?> apiResponse = ApiResponse.error(
+                403,
+                "权限不足，无法访问"
+        );
 
-        response.getWriter().write(jsonResponse);
+        response.getWriter().write(objectMapper.writeValueAsString(apiResponse));
     }
 }

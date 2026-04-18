@@ -37,14 +37,14 @@ public class CustomUserDetails implements UserDetails {
         //添加角色权限
         if (roles != null){
             Set<GrantedAuthority> roleAuthorities = roles.stream()
-                    .map(role -> new SimpleGrantedAuthority( role.getName()))
+                    .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName().replace("ROLE_", "")))
                     .collect(Collectors.toSet());
                     authorities.addAll(roleAuthorities);
         }
         //添加操作权限
         if (permissions != null){
             Set<GrantedAuthority> permissionAuthorities = permissions.stream()
-                    .map(permission -> new SimpleGrantedAuthority(permission.getName()))
+                    .map(permission -> new SimpleGrantedAuthority(permission.getResource() + ":" + permission.getAction()))
                     .collect(Collectors.toSet());
                     authorities.addAll(permissionAuthorities);
         }

@@ -1,9 +1,6 @@
 package cn.edu.swu.rbac.config;
 
-import cn.edu.swu.rbac.security.jwt.JwtAccessDeniedHandler;
-import cn.edu.swu.rbac.security.jwt.JwtAuthenticationEntryPoint;
 import cn.edu.swu.rbac.security.jwt.JwtAuthenticationFilter;
-import cn.edu.swu.rbac.security.service.CustomUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,9 +12,11 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import cn.edu.swu.rbac.security.jwt.JwtAuthenticationEntryPoint;
+import cn.edu.swu.rbac.security.jwt.JwtAccessDeniedHandler;
 
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -25,10 +24,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 public class SecurityConfig {
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
-    private final CustomUserDetailsService userDetailsService;
     private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
     private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
-    private final AuthenticationEntryPoint authenticationEntryPoint;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -58,6 +55,8 @@ public class SecurityConfig {
                                 // 移除这里原本放行的 api/permissions, api/roles, api/users
                                 // 其他请求需要认证
                         ).permitAll()
+                        // 管理员专用端点
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         //其他请求需要认证
                         .anyRequest().authenticated()
                 )
@@ -66,8 +65,8 @@ public class SecurityConfig {
                         // 无状态，不使用Session，适合API接口
                 )
                 .exceptionHandling(exception -> exception
-                        .authenticationEntryPoint(new JwtAuthenticationEntryPoint())
-                        .accessDeniedHandler(new JwtAccessDeniedHandler())
+                        .authenticationEntryPoint(jwtAuthenticationEntryPoint)
+                        .accessDeniedHandler(jwtAccessDeniedHandler)
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

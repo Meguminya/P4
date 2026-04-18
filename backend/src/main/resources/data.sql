@@ -19,10 +19,10 @@ INSERT INTO roles (name, description) VALUES ('ROLE_USER', '普通用户角色�
 INSERT INTO roles (name, description) VALUES ('ROLE_GUEST', '访客角色，只有只读权限');
 
 -- 再插入用户（无依赖）
-INSERT INTO users (username, password, email, enabled) VALUES ('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', 'admin@example.com', TRUE);
-INSERT INTO users (username, password, email, enabled) VALUES ('user', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', 'user@example.com', TRUE);
-INSERT INTO users (username, password, email, enabled) VALUES ('guest', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', 'guest@example.com', TRUE);
-INSERT INTO users (username, password, email, enabled) VALUES ('disabled', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', 'disabled@example.com', FALSE);
+INSERT INTO users (username, password, email, enabled) VALUES ('admin', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'admin@example.com', TRUE);
+INSERT INTO users (username, password, email, enabled) VALUES ('user', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'user@example.com', TRUE);
+INSERT INTO users (username, password, email, enabled) VALUES ('guest', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'guest@example.com', TRUE);
+INSERT INTO users (username, password, email, enabled) VALUES ('disabled', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'disabled@example.com', FALSE);
 
 -- 插入角色-权限关联（依赖 roles 和 permissions）
 INSERT INTO role_permission (role_id, permission_id) VALUES (1, 1);

@@ -79,6 +79,9 @@ public class AuthController {
                     .build();
 
             return ApiResponse.success("登录成功", response);
+        } catch (BadCredentialsException e) {
+            log.error("Login failed for user: {}", request.getUsername());
+            return ApiResponse.error(401, "用户名或密码错误");
         } catch (Exception e) {
             return ApiResponse.badRequest(e.getMessage());
         }
