@@ -3,7 +3,6 @@ package cn.edu.swu.rbac.security.jwt;
 
 import cn.edu.swu.rbac.config.JwtConfig;
 import jakarta.servlet.FilterChain;
-import jakarta.servlet.Servlet;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -50,7 +49,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
-                                    FilterChain filterChain)throws ServletException, IOException {
+                                    FilterChain filterChain) throws ServletException, IOException {
         try {
             //1.从http头部提取JWT令牌
             String jwt = extractJwtFromRequest(request);
@@ -81,7 +80,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         //检查令牌是否存在且是否符合bearer格式
         if(StringUtils.hasText(bearerToken)
                 && bearerToken.startsWith(jwtConfig.getPrefix() + " ")){
-            //提取bearer令牌不分
+            //提取bearer令牌部分
             return bearerToken.substring(jwtConfig.getPrefix().length() + 1);
         }
         return null;
