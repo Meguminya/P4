@@ -50,7 +50,9 @@ public class SecurityConfig {
                                 "/api/auth/**", //允许认证相关接口
                                         "/h2-console/**",
                                         "/swagger-ui/**",
+                                        "/swagger-ui.html",
                                         "/v3/api-docs/**",
+                                        "/webjars/**",
                                         "/error"
                                 // 移除这里原本放行的 api/permissions, api/roles, api/users
                                 // 其他请求需要认证
