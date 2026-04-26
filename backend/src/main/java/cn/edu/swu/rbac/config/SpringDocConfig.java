@@ -33,13 +33,13 @@ public class SpringDocConfig {
                                 .name("MIT")
                                 .url("https://opensource.org/licenses/MIT")))
                 .addSecurityItem(new SecurityRequirement()
-                        .addList("securitySchemeName"))
+                        .addList(securitySchemeName))
                 .components(new Components()
 
                         .addSecuritySchemes(securitySchemeName, new SecurityScheme()
                                 .name(securitySchemeName)
                                 .type(SecurityScheme.Type.HTTP)
-                                .scheme("bear")
+                                .scheme("bearer")
                                 .bearerFormat("JWT")
                                 .description("输入JWT Token,无需添加bearer前缀"))
 
