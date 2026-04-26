@@ -6,6 +6,8 @@ import cn.edu.swu.rbac.api.auth.dto.response.UserLoginResponse;
 import cn.edu.swu.rbac.api.auth.service.AuthService;
 import cn.edu.swu.rbac.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
+
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -64,6 +66,7 @@ public class AuthController {
 
     // 添加到 AuthController 类中
     @Operation(summary = "用户登录", description = "验证用户凭据并返回JWT token")
+
     @PostMapping("/login")
     public ApiResponse<UserLoginResponse> login(@Valid @RequestBody UserLoginRequest request) {
         try {
