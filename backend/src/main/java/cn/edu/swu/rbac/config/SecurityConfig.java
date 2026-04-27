@@ -53,6 +53,7 @@ public class SecurityConfig {
                                         "/swagger-ui.html",
                                         "/v3/api-docs/**",
                                         "/webjars/**",
+                                        "/index.html",
                                         "/error"
                                 // 移除这里原本放行的 api/permissions, api/roles, api/users
                                 // 其他请求需要认证

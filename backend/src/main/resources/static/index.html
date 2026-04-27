@@ -1,26 +1,417 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Demo 首页</title>
-    <style>
-        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Microsoft YaHei", sans-serif; margin: 24px; }
-        .card { max-width: 760px; padding: 16px 18px; border: 1px solid #e6e6e6; border-radius: 12px; }
-        h1 { margin: 0 0 8px; font-size: 22px; }
-        p { margin: 8px 0; color: #333; line-height: 1.6; }
-        code { background: #f6f6f6; padding: 2px 6px; border-radius: 6px; }
-        a { color: #1a73e8; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .meta { color: #666; font-size: 13px; }
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>健行无忧 - Task Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#ffb695",
+                        "on-primary-container": "#fcfaff",
+                        "inverse-surface": "#2d3133",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-container": "#eceef0",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#eefff2",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f7f9fb",
+                        "secondary": "#a23f00",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#001848",
+                        "inverse-primary": "#b2c5ff",
+                        "secondary-container": "#fc8041",
+                        "on-secondary-fixed": "#351000",
+                        "surface-variant": "#e0e3e5",
+                        "tertiary": "#006847",
+                        "on-error": "#ffffff",
+                        "primary-container": "#0069fe",
+                        "outline-variant": "#c2c6d8",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#00845a",
+                        "on-secondary-fixed-variant": "#7b2f00",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-container": "#662500",
+                        "on-primary-fixed-variant": "#0040a1",
+                        "secondary-fixed": "#ffdbcc",
+                        "inverse-on-surface": "#eff1f3",
+                        "outline": "#727787",
+                        "on-surface-variant": "#424655",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#002113",
+                        "surface-dim": "#d8dadc",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "surface-tint": "#0056d2",
+                        "on-surface": "#191c1e",
+                        "primary": "#0052cb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Lexend"],
+                        "label": ["Lexend"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #f7f9fb;
+            color: #191c1e;
+        }
+        h1, h2, h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
     </style>
 </head>
-<body>
-    <div class="card">
-        <h1>hello，Spring Boot 静态页test123test</h1>
-        <p>这个页面阿萨达12312321来阿萨达自 <code>src/main/resources/static/index.html</code>。</p>
-        <p class="meta">访问路径：<code>http://localhos12312t:8080/</code></p>
-
-    </div>
-</body>
-</html>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center px-6 py-3 w-full bg-slate-50/80 backdrop-blur-2xl">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-black text-blue-600 italic font-['Plus_Jakarta_Sans'] tracking-tight">行无忧</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-blue-700 font-bold font-['Plus_Jakarta_Sans']" href="#">Marketplace</a>
+<a class="text-slate-500 hover:bg-slate-200/50 transition-colors px-2 py-1 rounded-lg" href="#">Dashboard</a>
+<a class="text-slate-500 hover:bg-slate-200/50 transition-colors px-2 py-1 rounded-lg" href="#">Admin</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative group hidden sm:block">
+<input class="bg-surface-container-low border-none rounded-full px-5 py-2 w-64 focus:ring-2 focus:ring-primary text-sm font-body" placeholder="Search tasks..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-outline">search</span>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 transition-colors rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 transition-colors rounded-full">
+<span class="material-symbols-outlined">manage_accounts</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-8">
+<!-- Hero Section / Featured -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+<div class="lg:col-span-8 relative overflow-hidden rounded-xl h-[340px] group">
+<img alt="Featured Task" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Dynamic shot of a basketball coach instructing young players on an outdoor court at sunset with warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWWvYra2WSyTQt_0JvWoe_AFFPrR5ayKQlYINLK--E6Ys6F-R0zRyItENOLwfMr7ORNjudHYtyQX-44VzstQwWj6yLhzcYOBWhHCnwwkt_BWdeW9VV23m2bBxXzKxUYxzVImUM3SVAEFgqMSJdsbe4h5D8Vi1mfgnUlN66uYwUfxxgfl733KCSDmNBwFk0mD38LcwejvszNN1ynKndQGVhCIGE-I_ZGkohszZyMG_MS3z50bL-G87JWrNzPs1n3L0UcAQ0KDYF11Uf"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-on-surface/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 text-white">
+<span class="bg-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3 inline-block">Trending now</span>
+<h1 class="text-4xl font-extrabold mb-2 leading-tight">U12 Regional Basketball Tournament Coaching</h1>
+<p class="text-white/80 max-w-md font-light">Lead the future stars to victory. 10 sessions. Professional certification required.</p>
+<div class="mt-6 flex gap-4">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold hover:opacity-90 transition-opacity">View Details</button>
+<button class="bg-white/20 backdrop-blur-md text-white px-6 py-3 rounded-xl font-bold hover:bg-white/30 transition-all">Quick Apply</button>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Stats Micro-Card -->
+<div class="bg-tertiary-container p-6 rounded-xl text-on-tertiary-container relative overflow-hidden h-full flex flex-col justify-between">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-4xl opacity-50 mb-4" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+<h3 class="text-xl font-bold">Community Impact</h3>
+<p class="text-sm opacity-80 mt-1">Your contribution this month</p>
+</div>
+<div class="relative z-10">
+<div class="text-5xl font-black mb-1">128</div>
+<div class="text-xs font-bold uppercase tracking-wider">Service Points Earned</div>
+</div>
+<!-- Decorative background shapes -->
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-tertiary opacity-20 rounded-full"></div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl h-full border border-outline-variant/10">
+<h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">local_fire_department</span>
+                        Quick Stats
+                    </h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-sm text-on-surface-variant font-medium">Active Tasks</span>
+<span class="text-lg font-bold text-primary">1,240</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-on-surface-variant font-medium">Volunteers Online</span>
+<span class="text-lg font-bold text-tertiary">482</span>
+</div>
+<div class="pt-4 border-t border-outline-variant/20">
+<button class="w-full text-center py-2 text-sm font-bold text-primary hover:underline">Explore Leaderboard</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Search & Filter Bar -->
+<div class="flex flex-col md:flex-row items-center gap-4 mb-8">
+<div class="w-full md:w-auto flex overflow-x-auto no-scrollbar gap-2 pb-2 md:pb-0">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full text-sm font-bold whitespace-nowrap">All Tasks</button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap hover:bg-primary-fixed transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-base">sports_basketball</span> Basketball
+                </button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap hover:bg-primary-fixed transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-base">sports_soccer</span> Soccer
+                </button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap hover:bg-primary-fixed transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-base">self_improvement</span> Yoga
+                </button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap hover:bg-primary-fixed transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-base">elderly</span> Elderly Care
+                </button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap hover:bg-primary-fixed transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-base">more_horiz</span>
+</button>
+</div>
+<div class="ml-auto flex items-center gap-2 bg-surface-container-low p-1.5 rounded-xl border border-outline-variant/10">
+<button class="p-2 bg-surface-container-lowest shadow-sm rounded-lg text-primary">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="p-2 text-on-surface-variant">
+<span class="material-symbols-outlined">view_list</span>
+</button>
+</div>
+</div>
+<!-- Task Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Task Card 1 (Paid) -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col border border-outline-variant/5">
+<div class="h-48 overflow-hidden relative">
+<img alt="Yoga Task" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="High-end yoga studio interior with soft natural light and minimalist decor, morning atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7KUtt845bvP8Y3vUFjPTl12xXEW0yWAORbvPcRyU9LmHfioNyLKFKSo0riWoIZBhsUBJSOxmH_ikwP_cal_j5MLNx8svan-az0-Io0IrRU0Pgw26L_AROuuZgZ2K3ujcNlUSPU7fXDStDjjmTikKun3d0KjoF1MggVnkfBb9X_VODrSEvM9Tx_WWqRUfwvEbATyYLi5IXcRPdV-90Cv1mTqAk_r-aWhD3jUo3aJM2GdOFQqWLvRCnfi-KT04tIjBrjcdPxBwzZ2xY"/>
+<div class="absolute top-4 right-4 bg-primary-container/90 backdrop-blur-md px-3 py-1 rounded-lg text-on-primary-container text-xs font-bold">
+                        PAID TASK
+                    </div>
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors">Yoga for Corporate Wellness</h3>
+<div class="text-primary font-black text-lg">¥450<span class="text-xs text-on-surface-variant font-normal">/hr</span></div>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-6">Conduct a 60-minute Vinyasa flow session for a corporate group of 15 people. Equipment provided.</p>
+<div class="mt-auto space-y-3">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base">location_on</span>
+                            Tech Plaza, Tower C, Hangzhou
+                        </div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+                            Every Tue &amp; Thu, 08:30 AM
+                        </div>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="flex -space-x-2">
+<img alt="user" class="w-8 h-8 rounded-full border-2 border-white" data-alt="portrait of a young smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnQk_xMsoie-v5O6gChE0iViwVGFN7K8wZBG6B_xOJfPosOqhetcxIOeldZVjidKeulMntm6gXJ6Wt3-qBe9XKFHG9bq8dQTvUkUXs9TtR9Tg67CommsfebOZt5jRdaLzPq75XXfHtjjlMg3vKOjT5LOX7qeE8bSJUPF3nkD_GrBgNwyj-JTe9g0_wU_64v0JFblsYdK9p2oeeVt3PXNh4FZ2mXgZGrGltzyg6yw8MmUwosi7sYbtS6yz5CpWFAAC-VE9J7O0Y4NBt"/>
+<img alt="user" class="w-8 h-8 rounded-full border-2 border-white" data-alt="portrait of a smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADyAQ3MrVYEVpCqSdFDISYWg-230OWxMRoLeRuNWz24h1f-K4Es2AcwBxoETySnf3tUd0fLi0d4axyKAgo0-xHzB1Ol-CaN4lZsWmj56n6fUMXN1AuopOrqNMErfJyDlBlPp7D62mBosy725NM0ny2_e0Whxoib7TSia_hldydobT2W2Q1DS18AeXUyCpewojDyJaD1PsPVNQ4G9mGL3OS6QHPDWlS7nHBID2UBj81ndkasM5FGcx9okSqoB7xe-kUKLo-2yxAlYEp"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center text-[10px] font-bold">+4</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider">Apply Now</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card 2 (Public Welfare) -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col border border-outline-variant/5">
+<div class="h-48 overflow-hidden relative">
+<img alt="Elderly Task" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Group of elderly people in a park doing tai chi exercises during a bright morning, focus on the peaceful expressions" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDSSFqw5faQIeyTWZyi8EgmCgxCxgCG5TFwFiNVf8PqAuyDfXnYHfscsPwU8JTz-Me01bUPRDnQCMS1cnzbU7LVnxeryOOXZifFo96O1BkdmRnkQl3CZogsfkOOqT6JAQYkMD7vldmQ3jzmX8H3-1zRZQ-DxWi40s4l_8NVpnwpVZlcgzfFc4lclhihJfu4Fmk6UTHscWfWvAz5hQqt_rR80LNaKjRMvFsCrlRqYtFYvJg3LM9OKOZJuMoB2n2vmQ2ZZEPA7jyyNRi"/>
+<div class="absolute top-4 right-4 bg-tertiary-container/90 backdrop-blur-md px-3 py-1 rounded-lg text-on-tertiary-container text-xs font-bold">
+                        PUBLIC WELFARE
+                    </div>
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-on-surface group-hover:text-tertiary transition-colors">Evening Mobility for Seniors</h3>
+<div class="text-tertiary font-black text-lg">+120<span class="text-xs text-on-surface-variant font-normal"> pts</span></div>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-6">Assisting seniors with light stretching and mobility exercises in the community park. High impact task.</p>
+<div class="mt-auto space-y-3">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base">location_on</span>
+                            Maplewood Community Park
+                        </div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+                            Saturdays, 05:00 PM
+                        </div>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between">
+<span class="text-[10px] text-tertiary font-bold px-2 py-1 bg-tertiary-container/20 rounded">COMMUNITY HERO</span>
+<button class="bg-tertiary text-on-tertiary px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider">Volunteer</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card 3 (Paid) -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col border border-outline-variant/5">
+<div class="h-48 overflow-hidden relative">
+<img alt="Soccer Task" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Professional football field from a low angle with soccer balls in the foreground and blurred stadium seats" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVxOZJvD8CEswm6gbp4pd9pSd6loiltvX22F6f_W02rUZZnNbMIH8tjOKCAtsLZgpp0P_asgZsMjCp4n-xIJ1DxlNhVGj2Ei06SokRl-lpyYTZJ4UbOAl6hY8ad3SwfdkAuNlPs9LHdrAGAqTjMpBtHzfFrGjZmkA1K0PfehgWo2vpC-sTrn3VXW1oUULyIJxB5zzJwmLPsh9N2hrFj_-FKF7Ok8Yt3ACoAh-bEk_O2DHItiY4gR0wKNMzjM3GFleAZnhKE0Z4eEGw"/>
+<div class="absolute top-4 right-4 bg-primary-container/90 backdrop-blur-md px-3 py-1 rounded-lg text-on-primary-container text-xs font-bold">
+                        PAID TASK
+                    </div>
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors">Soccer Referee - Weekend League</h3>
+<div class="text-primary font-black text-lg">¥600<span class="text-xs text-on-surface-variant font-normal">/day</span></div>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-6">Refereeing local amateur weekend league matches. Must have Level 2 referee certificate.</p>
+<div class="mt-auto space-y-3">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base">location_on</span>
+                            Riverside Sports Complex
+                        </div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+                            Weekend shifts available
+                        </div>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-1 text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-xs text-error">trending_up</span> Urgent
+                            </div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider">Quick Apply</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card 4 (Public Welfare) -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col border border-outline-variant/5">
+<div class="h-48 overflow-hidden relative">
+<img alt="Environmental Task" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="People planting young trees in a sunny field with soft mountains in the background, community activity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXKTTeZJUmoXKchmsVS72On8Po1cD14B_sOPBu66znf_-XkQuLZzG27Io2228s25dsMgIMZ4ilqJbuiJrjQxi7sHRZe_GMP3jOzv_P17j-RV3Afz0_K_ddjTy_J03BFggjhvZrd4kwhZGRhxWMkHlAYejEgN3DpgUViZr9GYi5B-kaDl04MrM4J3mTRslfFXc5TmoSgG1szaCoRuX7k6LBwl8NBH63XgXpOiK_1IvHpCDLTseqcz0fz8k1PuzKGOqW3_PDoO-zanPR"/>
+<div class="absolute top-4 right-4 bg-tertiary-container/90 backdrop-blur-md px-3 py-1 rounded-lg text-on-tertiary-container text-xs font-bold">
+                        PUBLIC WELFARE
+                    </div>
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-on-surface group-hover:text-tertiary transition-colors">Urban Forest Reforestation</h3>
+<div class="text-tertiary font-black text-lg">+200<span class="text-xs text-on-surface-variant font-normal"> pts</span></div>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-6">Join our green initiative to plant 500 saplings in the new urban ecological zone. All tools provided.</p>
+<div class="mt-auto space-y-3">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base">location_on</span>
+                            North Canal Greenway
+                        </div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+                            This Sunday, 08:00 AM
+                        </div>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between">
+<span class="text-[10px] text-on-surface-variant font-medium">14 slots left</span>
+<button class="bg-tertiary text-on-tertiary px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider">Volunteer</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card 5 (Paid) -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col border border-outline-variant/5">
+<div class="h-48 overflow-hidden relative">
+<img alt="Personal Training" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Interior of a modern high-tech gym with professional exercise machines and dark sleek design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZXdCB0pK-C8eBuyO1VjC1QYNpz6dP2cY7MH9HOwvDyfYGD4tMZRqAivlfvXOLb6KnVbPE_3_cDdWBvshAhtjCxo5I_sFopS3-aAYfkv4J8c2inYWrzkci8Akpg2ViFYdof2lYMsYC2dyuGL6vAGHvJXrwEiCNWiSSF9o59Y4QvBlbVRhP17RrK7iTcIaAPQwD2gNFzqp2q1uSJ2ZEWNYY5Xb052Y9YLXQaxmteOBkXPWF-eWI19grBmIo6fpXqH2PnUZY1jJtk_iJ"/>
+<div class="absolute top-4 right-4 bg-primary-container/90 backdrop-blur-md px-3 py-1 rounded-lg text-on-primary-container text-xs font-bold">
+                        PAID TASK
+                    </div>
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors">Personal Training for Beginners</h3>
+<div class="text-primary font-black text-lg">¥300<span class="text-xs text-on-surface-variant font-normal">/session</span></div>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-6">Provide 1-on-1 basic strength training guidance for individuals new to fitness. ACE/NASM preferred.</p>
+<div class="mt-auto space-y-3">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base">location_on</span>
+                            Velocity Gym, West End
+                        </div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+                            Flexible Hours
+                        </div>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-yellow-500" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.9</span>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider">Apply Now</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card 6 (Public Welfare) -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col border border-outline-variant/5">
+<div class="h-48 overflow-hidden relative">
+<img alt="Kids Soccer" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Wide shot of a grass soccer field with a white soccer ball and goal posts in the background under clear blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq5sKKzLS73M9DrHvlb2X_dXoern45_bhYVBAaruv6znlZeBZhS5yYI89rEi_52uvd-0KZxn8_-5BploM0KPgXapIUA-ERjpQlcWDeBV5yvJVje9jhPzk_yznWt0ODKuOMuXnOb_uUIrvHJBA1zGcpnT7kp_MUAojVdiU5DysDpJQpjoDg3FTfPLnxvXrWMaKB7xKNy6NgEwoSptKSv66T4CYfh7i4Gvmk-KsJqK2r2uqHziEKL58lLGfq92q0aUgdNRkI-9iYXwb5"/>
+<div class="absolute top-4 right-4 bg-tertiary-container/90 backdrop-blur-md px-3 py-1 rounded-lg text-on-tertiary-container text-xs font-bold">
+                        PUBLIC WELFARE
+                    </div>
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-on-surface group-hover:text-tertiary transition-colors">Kids' Soccer Fun Day Facilitator</h3>
+<div class="text-tertiary font-black text-lg">+80<span class="text-xs text-on-surface-variant font-normal"> pts</span></div>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-6">Helping organize drills and small games for children aged 5-8. Passion for youth sports required.</p>
+<div class="mt-auto space-y-3">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base">location_on</span>
+                            Sunshine Youth Center
+                        </div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+                            Sunday, Oct 15, 10:00 AM
+                        </div>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between">
+<span class="text-[10px] text-on-surface-variant font-medium">Great for students</span>
+<button class="bg-tertiary text-on-tertiary px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider">Volunteer</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/90 backdrop-blur-3xl shadow-[0_-4px_24px_rgba(0,0,0,0.04)] rounded-t-3xl border-t border-slate-200/20">
+<a class="flex flex-col items-center justify-center bg-blue-50 text-blue-600 rounded-[1.5rem] px-5 py-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-['Lexend'] text-[10px] font-medium uppercase tracking-wider mt-1">Marketplace</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:text-blue-500 transition-colors" href="#">
+<span class="material-symbols-outlined">add_box</span>
+<span class="font-['Lexend'] text-[10px] font-medium uppercase tracking-wider mt-1">Post Task</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:text-blue-500 transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-['Lexend'] text-[10px] font-medium uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:text-blue-500 transition-colors" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-['Lexend'] text-[10px] font-medium uppercase tracking-wider mt-1">Admin</span>
+</a>
+</nav>
+<!-- FAB for quick action -->
+<button class="fixed right-6 bottom-28 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</body></html>
