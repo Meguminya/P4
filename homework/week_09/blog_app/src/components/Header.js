@@ -3,7 +3,7 @@ export class Header {
     return `
       <header class="header">
         <nav class="nav">
-          <div class="logo">My Blog</div>
+          <div class="logo">姬のBlog</div>
           <ul class="nav-links">
             <li><a href="#">首页</a></li>
             <li><a href="#">文章</a></li>
