@@ -9,6 +9,8 @@
 // ============================================================
 
 const STORAGE_KEY = 'blog_posts';
+const VERSION_KEY = 'blog_posts_version';
+const DATA_VERSION = '2';
 
 export const storage = {
 
@@ -19,11 +21,16 @@ export const storage = {
    */
   getPosts(defaultPosts) {
     try {
+      const version = localStorage.getItem(VERSION_KEY);
+      // 版本不匹配说明数据已更新，清空旧数据重新用默认值
+      if (version !== DATA_VERSION) {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.setItem(VERSION_KEY, DATA_VERSION);
+        return defaultPosts;
+      }
       const data = localStorage.getItem(STORAGE_KEY);
-      // 如果 LocalStorage 有数据就解析返回，否则用默认数据
       return data ? JSON.parse(data) : defaultPosts;
     } catch (e) {
-      // 存储不可用（如隐私模式）时静默降级为默认数据
       console.error('读取存储数据失败:', e);
       return defaultPosts;
     }

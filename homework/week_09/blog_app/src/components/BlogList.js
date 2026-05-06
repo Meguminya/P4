@@ -29,15 +29,15 @@ export class BlogList {
   render() {
     const filtered = this.getFilteredPosts();
     return `
-      <section class="blog-list">
-        <h2>最新文章</h2>
+      <section class="blog-list" id="blog-list">
+        <h2>我的项目</h2>
 
         ${this.renderFilters()}
 
         ${this.renderAddButton()}
         ${this.showAddForm ? this.renderPostForm() : ''}
 
-        <div class="result-count">共 ${filtered.length} 篇文章</div>
+        <div class="result-count">共 ${filtered.length} 个项目</div>
 
         ${filtered.length > 0
           ? `<div class="posts-grid">
@@ -51,7 +51,7 @@ export class BlogList {
 
   /** 渲染筛选栏：分类按钮 + 搜索框 */
   renderFilters() {
-    const categories = ['全部', 'JavaScript', 'CSS', '工具'];
+    const categories = ['全部', 'Web开发', '小程序', '游戏开发', '3D建模', '科研项目'];
     return `
       <div class="filters">
         <div class="filter-buttons">
@@ -65,7 +65,7 @@ export class BlogList {
         <input
           type="text"
           class="search-input"
-          placeholder="🔍 搜索文章标题..."
+          placeholder="🔍 搜索项目标题..."
           value="${this.searchQuery}"
         />
       </div>
@@ -81,16 +81,18 @@ export class BlogList {
 
     return `
       <div class="post-form">
-        <h3>${isEditing ? '编辑文章' : '新增文章'}</h3>
-        <input type="text" class="form-title" placeholder="文章标题" value="${post.title}" />
-        <textarea class="form-excerpt" placeholder="文章摘要">${post.excerpt}</textarea>
+        <h3>${isEditing ? '编辑项目' : '新增项目'}</h3>
+        <input type="text" class="form-title" placeholder="项目标题" value="${post.title}" />
+        <textarea class="form-excerpt" placeholder="项目简介">${post.excerpt}</textarea>
         <select class="form-category">
-          <option value="JavaScript" ${post.category === 'JavaScript' ? 'selected' : ''}>JavaScript</option>
-          <option value="CSS" ${post.category === 'CSS' ? 'selected' : ''}>CSS</option>
-          <option value="工具" ${post.category === '工具' ? 'selected' : ''}>工具</option>
+          <option value="Web开发" ${post.category === 'Web开发' ? 'selected' : ''}>Web开发</option>
+          <option value="小程序" ${post.category === '小程序' ? 'selected' : ''}>小程序</option>
+          <option value="游戏开发" ${post.category === '游戏开发' ? 'selected' : ''}>游戏开发</option>
+          <option value="3D建模" ${post.category === '3D建模' ? 'selected' : ''}>3D建模</option>
+          <option value="科研项目" ${post.category === '科研项目' ? 'selected' : ''}>科研项目</option>
         </select>
         <div class="form-actions">
-          <button class="btn-submit">${isEditing ? '保存修改' : '发布文章'}</button>
+          <button class="btn-submit">${isEditing ? '保存修改' : '发布项目'}</button>
           <button class="btn-cancel">取消</button>
         </div>
       </div>
@@ -102,7 +104,7 @@ export class BlogList {
     return `
       <div class="add-post-area">
         <button class="btn-add-post">
-          ${this.showAddForm ? '收起表单 ▲' : '+ 新增文章'}
+          ${this.showAddForm ? '收起表单 ▲' : '+ 新增项目'}
         </button>
       </div>
     `;
