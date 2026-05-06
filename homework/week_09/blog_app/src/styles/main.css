@@ -148,3 +148,211 @@ body {
   padding: 2rem;
   margin-top: 4rem;
 }
+/* ============================================================
+   追加样式：筛选栏 + 表单 + 操作按钮 + 空状态
+   放在原有 main.css 的 Footer 样式之后
+   ============================================================ */
+
+/* ---------- 7. 筛选栏 ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.25rem;
+  border: 2px solid #e0e0e0;
+  background: white;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+.filter-btn:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+/* 当前激活的筛选按钮 */
+.filter-btn.active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.6rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.search-input:focus {
+  border-color: #667eea;
+}
+
+/* ---------- 8. 新增/编辑文章区域 ---------- */
+.add-post-area {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.btn-add-post {
+  padding: 0.6rem 2rem;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.btn-add-post:hover {
+  transform: scale(1.03);
+}
+
+/* 文章表单 */
+.post-form {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.post-form h3 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.form-title,
+.form-excerpt,
+.form-category {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-title:focus,
+.form-excerpt:focus {
+  border-color: #667eea;
+}
+
+.form-excerpt {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-submit {
+  padding: 0.75rem 2rem;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: opacity 0.3s;
+}
+
+.btn-submit:hover {
+  opacity: 0.9;
+}
+
+.btn-cancel {
+  padding: 0.75rem 2rem;
+  background: #e0e0e0;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn-cancel:hover {
+  background: #ccc;
+}
+
+/* ---------- 9. 文章操作按钮 ---------- */
+.post-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 0.35rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: opacity 0.3s;
+}
+
+.btn-edit {
+  background: #e8f0fe;
+  color: #667eea;
+}
+
+.btn-edit:hover {
+  background: #d2e3fc;
+}
+
+.btn-delete {
+  background: #fce8e6;
+  color: #d93025;
+}
+
+.btn-delete:hover {
+  background: #f8d7da;
+}
+
+.btn-edit:hover,
+.btn-delete:hover {
+  opacity: 0.85;
+}
+
+/* ---------- 10. 筛选结果计数与空状态 ---------- */
+.result-count {
+  text-align: center;
+  color: #999;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 3rem;
+  color: #999;
+  font-size: 1.1rem;
+}
