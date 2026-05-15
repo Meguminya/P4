@@ -18,7 +18,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ./gradlew bootRun         # Start dev server (port 8080)
 ./gradlew test            # Run all tests
 # Single test class:
-./gradlew test --tests "cn.edu.swu.rbac.controller.UserControllerTest"
+./gradlew test --tests "cn.edu.swu.je.controller.UserControllerTest"
 # With MySQL profile:
 ./gradlew bootRun --args='--spring.profiles.active=mysql'
 ```
@@ -35,7 +35,7 @@ npm run lint              # ESLint
 
 ### Backend Package Structure
 ```
-cn.edu.swu.rbac
+cn.edu.swu.je
 ├── api/                  # Business modules (split by domain)
 │   ├── auth/             # Auth: login, register (public endpoints)
 │   ├── users/            # User CRUD

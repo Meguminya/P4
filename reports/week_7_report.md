@@ -349,7 +349,7 @@ public class CustomUserDetails implements UserDetails {
 **问题分析**：
 - `JwtAuthenticationFilter` 继承自 `OncePerRequestFilter`
 - `doFilterInternal` 方法是 `protected` 访问权限
-- 测试类在不同的包下（`cn.edu.swu.rbac.security` vs `cn.edu.swu.rbac.security.jwt`）
+- 测试类在不同的包下（`cn.edu.swu.je.security` vs `cn.edu.swu.je.security.jwt`）
 - 无法直接调用 `protected` 方法
 
 **解决过程**：

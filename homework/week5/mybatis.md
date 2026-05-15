@@ -62,7 +62,7 @@ mybatis:
   # Mapper XML文件位置
   mapper-locations: classpath:mapper/*.xml
   # 实体类别名包路径
-  type-aliases-package: cn.edu.swu.rbac.model
+  type-aliases-package: cn.edu.swu.je.model
   configuration:
     # 驼峰命名转换（下划线转驼峰）
     map-underscore-to-camel-case: true
@@ -103,10 +103,11 @@ src/main/
 创建 `src/main/java/cn/edu/swu/rbac/mapper/UserMapper.java`:
 
 ```java
-package cn.edu.swu.rbac.mapper;
+package cn.edu.swu.je.mapper;
 
-import cn.edu.swu.rbac.model.User;
+import cn.edu.swu.je.model.User;
 import org.apache.ibatis.annotations.*;
+
 import java.util.List;
 import java.util.Map;
 
@@ -239,13 +240,13 @@ List<User> selectUsers(String orderBy);
 <!--
 namespace: 对应的Mapper接口全限定名
 -->
-<mapper namespace="cn.edu.swu.rbac.mapper.UserMapper">
+<mapper namespace="cn.edu.swu.je.mapper.UserMapper">
 
     <!--
     resultMap: 结果映射
     教学点：定义数据库列到Java属性的映射关系
     -->
-    <resultMap id="BaseResultMap" type="cn.edu.swu.rbac.model.User">
+    <resultMap id="BaseResultMap" type="cn.edu.swu.je.model.User">
         <!-- id: 主键映射 -->
         <id column="id" property="id"/>
         <!-- result: 普通列映射 -->
@@ -261,14 +262,14 @@ namespace: 对应的Mapper接口全限定名
     UserWithRolesResultMap - 包含角色信息
     教学点：处理一对多关系（用户有多个角色）
     -->
-    <resultMap id="UserWithRolesResultMap" type="cn.edu.swu.rbac.model.User"
+    <resultMap id="UserWithRolesResultMap" type="cn.edu.swu.je.model.User"
                extends="BaseResultMap">
         <!--
         collection: 映射集合属性
         - property: Java实体类中的属性名
         - ofType: 集合元素的类型
         -->
-        <collection property="roles" ofType="cn.edu.swu.rbac.model.Role">
+        <collection property="roles" ofType="cn.edu.swu.je.model.Role">
             <id column="role_id" property="id"/>
             <result column="role_name" property="name"/>
             <result column="role_description" property="description"/>
@@ -286,18 +287,18 @@ namespace: 对应的Mapper接口全限定名
     -->
     <select id="selectWithRoles" resultMap="UserWithRolesResultMap">
         SELECT
-            u.id,
-            u.username,
-            u.password,
-            u.email,
-            u.enabled,
-            u.created_at,
-            u.updated_at,
-            r.id AS role_id,
-            r.name AS role_name,
-            r.description AS role_description,
-            r.created_at AS role_created_at,
-            r.updated_at AS role_updated_at
+        u.id,
+        u.username,
+        u.password,
+        u.email,
+        u.enabled,
+        u.created_at,
+        u.updated_at,
+        r.id AS role_id,
+        r.name AS role_name,
+        r.description AS role_description,
+        r.created_at AS role_created_at,
+        r.updated_at AS role_updated_at
         FROM users u
         LEFT JOIN user_role ur ON u.id = ur.user_id
         LEFT JOIN roles r ON ur.role_id = r.id
@@ -665,6 +666,7 @@ for (User user : users) {
 **解决方案2：使用嵌套查询**
 
 ```xml
+
 <resultMap id="UserWithRoles" type="User">
     <id column="id" property="id"/>
     <result column="username" property="username"/>
@@ -674,7 +676,7 @@ for (User user : users) {
     -->
     <collection property="roles"
                 column="id"
-                select="cn.edu.swu.rbac.mapper.RoleMapper.selectByUser"/>
+                select="cn.edu.swu.je.mapper.RoleMapper.selectByUser"/>
 </resultMap>
 ```
 
@@ -685,9 +687,9 @@ for (User user : users) {
 `src/main/java/cn/edu/swu/rbac/mapper/RoleMapper.java`:
 
 ```java
-package cn.edu.swu.rbac.mapper;
+package cn.edu.swu.je.mapper;
 
-import cn.edu.swu.rbac.model.Role;
+import cn.edu.swu.je.model.Role;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
@@ -731,9 +733,9 @@ public interface RoleMapper {
 `src/main/java/cn/edu/swu/rbac/mapper/PermissionMapper.java`:
 
 ```java
-package cn.edu.swu.rbac.mapper;
+package cn.edu.swu.je.mapper;
 
-import cn.edu.swu.rbac.model.Permission;
+import cn.edu.swu.je.model.Permission;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
@@ -769,7 +771,7 @@ public interface PermissionMapper {
 `src/main/java/cn/edu/swu/rbac/mapper/UserRoleMapper.java`:
 
 ```java
-package cn.edu.swu.rbac.mapper;
+package cn.edu.swu.je.mapper;
 
 import org.apache.ibatis.annotations.*;
 
@@ -892,7 +894,7 @@ public interface UserMapper { }
 
 ```java
 @SpringBootApplication
-@MapperScan("cn.edu.swu.rbac.mapper")  // 添加Mapper扫描
+@MapperScan("cn.edu.swu.je.mapper")  // 添加Mapper扫描
 public class Application { }
 ```
 
@@ -900,7 +902,7 @@ public class Application { }
 
 ```xml
 <!-- 必须与接口全限定名一致 -->
-<mapper namespace="cn.edu.swu.rbac.mapper.UserMapper">
+<mapper namespace="cn.edu.swu.je.mapper.UserMapper">
 ```
 
 ### Q2: 列名与属性名不匹配？
