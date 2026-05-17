@@ -109,10 +109,10 @@ jwt:
 
 > 将 `application.yml` 中的 `jwt` 配置映射为Java对象
 
-**文件路径**：`cn.edu.swu.rbac.config.JwtConfig`
+**文件路径**：`cn.edu.swu.je.config.JwtConfig`
 
 ```java
-package cn.edu.swu.rbac.config;
+package cn.edu.swu.je.config;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -152,12 +152,12 @@ jwt:                         ┌──────────────┐
 
 > 核心类，负责JWT令牌的生成、解析、验证
 
-**文件路径**：`cn.edu.swu.rbac.security.jwt.JwtTokenProvider`
+**文件路径**：`cn.edu.swu.je.security.jwt.JwtTokenProvider`
 
 ```java
-package cn.edu.swu.rbac.security.jwt;
+package cn.edu.swu.je.security.jwt;
 
-import cn.edu.swu.rbac.config.JwtConfig;
+import cn.edu.swu.je.config.JwtConfig;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
@@ -306,12 +306,12 @@ public class JwtTokenProvider {
 
 > 拦截每个请求，从请求头提取JWT并验证，将用户信息存入SecurityContext
 
-**文件路径**：`cn.edu.swu.rbac.security.jwt.JwtAuthenticationFilter`
+**文件路径**：`cn.edu.swu.je.security.jwt.JwtAuthenticationFilter`
 
 ```java
-package cn.edu.swu.rbac.security.jwt;
+package cn.edu.swu.je.security.jwt;
 
-import cn.edu.swu.rbac.config.JwtConfig;
+import cn.edu.swu.je.config.JwtConfig;
 import jakarta.servlet.FilterChain;        // 过滤器链：决定是否继续执行后续过滤器
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;   // HTTP请求对象
@@ -395,13 +395,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
 ### 6.1 CustomUserDetails
 
-**文件路径**：`cn.edu.swu.rbac.security.service.CustomUserDetails`
+**文件路径**：`cn.edu.swu.je.security.service.CustomUserDetails`
 
 ```java
-package cn.edu.swu.rbac.security.service;
+package cn.edu.swu.je.security.service;
 
-import cn.edu.swu.rbac.model.Permission;
-import cn.edu.swu.rbac.model.Role;
+import cn.edu.swu.je.model.Permission;
+import cn.edu.swu.je.model.Role;
 import lombok.Builder;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
@@ -467,15 +467,15 @@ public class CustomUserDetails implements UserDetails {
 
 ### 6.2 CustomUserDetailsService
 
-**文件路径**：`cn.edu.swu.rbac.security.service.CustomUserDetailsService`
+**文件路径**：`cn.edu.swu.je.security.service.CustomUserDetailsService`
 
 ```java
-package cn.edu.swu.rbac.security.service;
+package cn.edu.swu.je.security.service;
 
-import cn.edu.swu.rbac.mapper.PermissionMapper;
-import cn.edu.swu.rbac.mapper.UserMapper;
-import cn.edu.swu.rbac.model.Permission;
-import cn.edu.swu.rbac.model.User;
+import cn.edu.swu.je.mapper.PermissionMapper;
+import cn.edu.swu.je.mapper.UserMapper;
+import cn.edu.swu.je.model.Permission;
+import cn.edu.swu.je.model.User;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.userdetails.UserDetails;         // Spring Security：用户详情接口
@@ -542,10 +542,10 @@ public class CustomUserDetailsService implements UserDetailsService {
 
 ### 7.1 JwtAuthenticationEntryPoint - 401认证失败
 
-**文件路径**：`cn.edu.swu.rbac.security.jwt.JwtAuthenticationEntryPoint`
+**文件路径**：`cn.edu.swu.je.security.jwt.JwtAuthenticationEntryPoint`
 
 ```java
-package cn.edu.swu.rbac.security.jwt;
+package cn.edu.swu.je.security.jwt;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
@@ -566,8 +566,8 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
     // commence(开始/着手): 处理认证失败的情况
     @Override
     public void commence(HttpServletRequest request,
-                        HttpServletResponse response,
-                        AuthenticationException authException)
+                         HttpServletResponse response,
+                         AuthenticationException authException)
             throws IOException {
 
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
@@ -582,10 +582,10 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
 ### 7.2 JwtAccessDeniedHandler - 403权限不足
 
-**文件路径**：`cn.edu.swu.rbac.security.jwt.JwtAccessDeniedHandler`
+**文件路径**：`cn.edu.swu.je.security.jwt.JwtAccessDeniedHandler`
 
 ```java
-package cn.edu.swu.rbac.security.jwt;
+package cn.edu.swu.je.security.jwt;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
@@ -605,8 +605,8 @@ public class JwtAccessDeniedHandler implements AccessDeniedHandler {
 
     @Override
     public void handle(HttpServletRequest request,
-                      HttpServletResponse response,
-                      AccessDeniedException accessDeniedException)
+                       HttpServletResponse response,
+                       AccessDeniedException accessDeniedException)
             throws IOException {
 
         response.setStatus(HttpServletResponse.SC_FORBIDDEN);
@@ -632,13 +632,13 @@ public class JwtAccessDeniedHandler implements AccessDeniedHandler {
 
 > Spring Security核心配置，整合所有JWT组件
 
-**文件路径**：`cn.edu.swu.rbac.config.SecurityConfig`
+**文件路径**：`cn.edu.swu.je.config.SecurityConfig`
 
 ```java
-package cn.edu.swu.rbac.config;
+package cn.edu.swu.je.config;
 
-import cn.edu.swu.rbac.security.jwt.*;
-import cn.edu.swu.rbac.security.service.CustomUserDetailsService;
+import cn.edu.swu.je.security.jwt.*;
+import cn.edu.swu.je.security.service.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;              // Spring：标记为配置类
 import org.springframework.security.authentication.AuthenticationManager;
@@ -694,43 +694,43 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            // 禁用CSRF（跨站请求伪造防护）
-            // 使用JWT不需要CSRF保护，因为JWT不依赖Cookie
-            .csrf(csrf -> csrf.disable())
+                // 禁用CSRF（跨站请求伪造防护）
+                // 使用JWT不需要CSRF保护，因为JWT不依赖Cookie
+                .csrf(csrf -> csrf.disable())
 
-            // 配置会话管理为无状态(stateless=无状态)
-            // 不使用HttpSession，完全依赖JWT进行认证
-            .sessionManagement(session -> session
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-            )
+                // 配置会话管理为无状态(stateless=无状态)
+                // 不使用HttpSession，完全依赖JWT进行认证
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
 
-            // 配置异常处理
-            .exceptionHandling(exception -> exception
-                .authenticationEntryPoint(jwtAuthenticationEntryPoint)  // 401: 未认证
-                .accessDeniedHandler(jwtAccessDeniedHandler)           // 403: 权限不足
-            )
+                // 配置异常处理
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint(jwtAuthenticationEntryPoint)  // 401: 未认证
+                        .accessDeniedHandler(jwtAccessDeniedHandler)           // 403: 权限不足
+                )
 
-            // 配置授权规则
-            .authorizeHttpRequests(auth -> auth
-                // 公开端点：注册和登录，无需认证
-                .requestMatchers("/api/auth/**").permitAll()
-                // H2控制台公开访问
-                .requestMatchers("/h2-console/**").permitAll()
-                // Swagger UI公开访问
-                .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                // 其他所有请求需要认证
-                .anyRequest().authenticated()
-            )
+                // 配置授权规则
+                .authorizeHttpRequests(auth -> auth
+                        // 公开端点：注册和登录，无需认证
+                        .requestMatchers("/api/auth/**").permitAll()
+                        // H2控制台公开访问
+                        .requestMatchers("/h2-console/**").permitAll()
+                        // Swagger UI公开访问
+                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        // 其他所有请求需要认证
+                        .anyRequest().authenticated()
+                )
 
-            // 在UsernamePasswordAuthenticationFilter之前添加JWT过滤器
-            // 这样JWT验证会在Spring Security默认的表单登录之前执行
-            .addFilterBefore(jwtAuthenticationFilter,
-                           UsernamePasswordAuthenticationFilter.class)
+                // 在UsernamePasswordAuthenticationFilter之前添加JWT过滤器
+                // 这样JWT验证会在Spring Security默认的表单登录之前执行
+                .addFilterBefore(jwtAuthenticationFilter,
+                        UsernamePasswordAuthenticationFilter.class)
 
-            // H2控制台需要同源策略
-            .headers(headers -> headers
-                .frameOptions(frame -> frame.sameOrigin())
-            );
+                // H2控制台需要同源策略
+                .headers(headers -> headers
+                        .frameOptions(frame -> frame.sameOrigin())
+                );
 
         return http.build();
     }
@@ -743,13 +743,13 @@ public class SecurityConfig {
 
 ### 9.1 AuthService 接口添加login方法
 
-**文件路径**：`cn.edu.swu.rbac.api.auth.service.AuthService`
+**文件路径**：`cn.edu.swu.je.api.auth.service.AuthService`
 
 ```java
-package cn.edu.swu.rbac.api.auth.service;
+package cn.edu.swu.je.api.auth.service;
 
-import cn.edu.swu.rbac.api.auth.dto.request.UserLoginRequest;
-import cn.edu.swu.rbac.api.auth.dto.request.UserRegisterRequest;
+import cn.edu.swu.je.api.auth.dto.request.UserLoginRequest;
+import cn.edu.swu.je.api.auth.dto.request.UserRegisterRequest;
 
 public interface AuthService {
 
@@ -762,21 +762,21 @@ public interface AuthService {
 
 ### 9.2 AuthServiceImpl 实现登录逻辑
 
-**文件路径**：`cn.edu.swu.rbac.api.auth.service.AuthServiceImpl`
+**文件路径**：`cn.edu.swu.je.api.auth.service.AuthServiceImpl`
 
 在现有类中添加 `login` 方法，并注入 `AuthenticationManager` 和 `JwtTokenProvider`：
 
 ```java
-package cn.edu.swu.rbac.api.auth.service;
+package cn.edu.swu.je.api.auth.service;
 
-import cn.edu.swu.rbac.api.auth.dto.request.UserLoginRequest;
-import cn.edu.swu.rbac.api.auth.dto.request.UserRegisterRequest;
-import cn.edu.swu.rbac.mapper.RoleMapper;
-import cn.edu.swu.rbac.mapper.UserMapper;
-import cn.edu.swu.rbac.mapper.UserRoleMapper;
-import cn.edu.swu.rbac.model.Role;
-import cn.edu.swu.rbac.model.User;
-import cn.edu.swu.rbac.security.jwt.JwtTokenProvider;
+import cn.edu.swu.je.api.auth.dto.request.UserLoginRequest;
+import cn.edu.swu.je.api.auth.dto.request.UserRegisterRequest;
+import cn.edu.swu.je.mapper.RoleMapper;
+import cn.edu.swu.je.mapper.UserMapper;
+import cn.edu.swu.je.mapper.UserRoleMapper;
+import cn.edu.swu.je.model.Role;
+import cn.edu.swu.je.model.User;
+import cn.edu.swu.je.security.jwt.JwtTokenProvider;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;  // Spring Security：认证管理器
@@ -836,14 +836,15 @@ public class AuthServiceImpl implements AuthService {
 
 ### 9.3 AuthController 添加登录接口
 
-**文件路径**：`cn.edu.swu.rbac.api.auth.controller.AuthController`
+**文件路径**：`cn.edu.swu.je.api.auth.controller.AuthController`
 
 在现有类中添加 `login` 方法：
 
 ```java
 // ... 现有import ...
-import cn.edu.swu.rbac.api.auth.dto.request.UserLoginRequest;
-import cn.edu.swu.rbac.api.auth.dto.response.UserLoginResponse;
+
+import cn.edu.swu.je.api.auth.dto.request.UserLoginRequest;
+import cn.edu.swu.je.api.auth.dto.response.UserLoginResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;           // Swagger：响应描述
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;    // Swagger：安全需求
 
@@ -881,10 +882,10 @@ public class AuthController {
 
 ### 9.4 UserLoginResponse 添加Swagger注解
 
-**文件路径**：`cn.edu.swu.rbac.api.auth.dto.response.UserLoginResponse`
+**文件路径**：`cn.edu.swu.je.api.auth.dto.response.UserLoginResponse`
 
 ```java
-package cn.edu.swu.rbac.api.auth.dto.response;
+package cn.edu.swu.je.api.auth.dto.response;
 
 import io.swagger.v3.oas.annotations.media.Schema;  // Swagger：数据模型描述
 import lombok.AllArgsConstructor;
@@ -919,12 +920,12 @@ public class UserLoginResponse {
 ### 10.1 UserController
 
 ```java
-package cn.edu.swu.rbac.api.users.controller;
+package cn.edu.swu.je.api.users.controller;
 
-import cn.edu.swu.rbac.api.users.dto.response.PageResult;
-import cn.edu.swu.rbac.api.users.dto.response.UserResponse;
-import cn.edu.swu.rbac.api.users.service.UserService;
-import cn.edu.swu.rbac.common.ApiResponse;
+import cn.edu.swu.je.api.users.dto.response.PageResult;
+import cn.edu.swu.je.api.users.dto.response.UserResponse;
+import cn.edu.swu.je.api.users.service.UserService;
+import cn.edu.swu.je.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;       // Swagger：接口描述
 import io.swagger.v3.oas.annotations.Parameter;        // Swagger：参数描述
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -1004,12 +1005,12 @@ public class UserController {
 ### 10.2 RoleController
 
 ```java
-package cn.edu.swu.rbac.api.roles.controller;
+package cn.edu.swu.je.api.roles.controller;
 
-import cn.edu.swu.rbac.api.permissions.dto.response.PermissionResponse;
-import cn.edu.swu.rbac.api.roles.dto.response.RoleResponse;
-import cn.edu.swu.rbac.api.roles.service.RoleService;
-import cn.edu.swu.rbac.common.ApiResponse;
+import cn.edu.swu.je.api.permissions.dto.response.PermissionResponse;
+import cn.edu.swu.je.api.roles.dto.response.RoleResponse;
+import cn.edu.swu.je.api.roles.service.RoleService;
+import cn.edu.swu.je.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -1067,11 +1068,11 @@ public class RoleController {
 ### 10.3 PermissionController
 
 ```java
-package cn.edu.swu.rbac.api.permissions.controller;
+package cn.edu.swu.je.api.permissions.controller;
 
-import cn.edu.swu.rbac.api.permissions.dto.response.PermissionResponse;
-import cn.edu.swu.rbac.api.permissions.service.PermissionService;
-import cn.edu.swu.rbac.common.ApiResponse;
+import cn.edu.swu.je.api.permissions.dto.response.PermissionResponse;
+import cn.edu.swu.je.api.permissions.service.PermissionService;
+import cn.edu.swu.je.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -1116,10 +1117,10 @@ public class PermissionController {
 
 ### 10.4 Swagger配置类（使SecurityRequirement生效）
 
-**文件路径**：`cn.edu.swu.rbac.config.SwaggerConfig`
+**文件路径**：`cn.edu.swu.je.config.SwaggerConfig`
 
 ```java
-package cn.edu.swu.rbac.config;
+package cn.edu.swu.je.config;
 
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;       // Swagger：OpenAPI定义
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
@@ -1129,17 +1130,17 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @OpenAPIDefinition(  // OpenAPI基本信息定义
-    info = @Info(
-        title = "RBAC管理系统API",
-        version = "1.0",
-        description = "基于JWT认证的RBAC权限管理系统"
-    )
+        info = @Info(
+                title = "RBAC管理系统API",
+                version = "1.0",
+                description = "基于JWT认证的RBAC权限管理系统"
+        )
 )
 @SecurityScheme(  // 定义安全方案，与@SecurityRequirement(name="bearerAuth")对应
-    name = "bearerAuth",
-    type = SecuritySchemeType.HTTP,
-    bearerFormat = "JWT",
-    scheme = "bearer"
+        name = "bearerAuth",
+        type = SecuritySchemeType.HTTP,
+        bearerFormat = "JWT",
+        scheme = "bearer"
 )
 public class SwaggerConfig {
 }

@@ -87,7 +87,7 @@ dependencies {
 创建 `src/main/java/cn/edu/swu/rbac/config/SpringDocConfig.java`:
 
 ```java
-package cn.edu.swu.rbac.config;
+package cn.edu.swu.je.config;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
