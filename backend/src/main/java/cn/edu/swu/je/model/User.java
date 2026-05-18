@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.*;
+import cn.edu.swu.je.enums.UserCategory;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -23,6 +24,7 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    
 
     @NotBlank(message = "用户名不能为空")
     @Size(min = 3, max = 50, message = "用户名长度必须在3-50之间")
@@ -37,6 +39,16 @@ public class User {
     @Email(message = "邮箱格式不正确")
     @Size(max = 100, message = "邮箱长度不能超过100")
     private String email;
+
+    @Size(max = 20)
+    private String phone;
+
+    private String avatar; //头像
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "user_category")
+    @Builder.Default
+    private UserCategory category = UserCategory.USER;//为所有用户创建一个默认角色
 
     @Column(nullable = false)
     @Builder.Default
