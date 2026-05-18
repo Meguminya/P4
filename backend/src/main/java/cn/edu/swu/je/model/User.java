@@ -48,7 +48,7 @@ public class User {
     @Enumerated(EnumType.STRING)//用户默认角色为USER
     @Column(name = "user_category")
     @Builder.Default
-    private UserCategory category = UserCategory.USER;//为所有用户创建一个默认角色
+    private UserCategory category = UserCategory.TRAINEE;//为所有用户创建一个默认角色
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private CoachProfile coachProfile;

@@ -3,7 +3,7 @@ import lombok.Getter;
 
 public enum UserCategory {
     COACH("教练"),
-    USER("用户");
+    TRAINEE("学员");
 
     private final String description;
     
