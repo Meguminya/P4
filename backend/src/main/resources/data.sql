@@ -46,3 +46,10 @@ INSERT INTO user_role (user_id, role_id) VALUES (1, 1);
 INSERT INTO user_role (user_id, role_id) VALUES (2, 2);
 INSERT INTO user_role (user_id, role_id) VALUES (3, 3);
 INSERT INTO user_role (user_id, role_id) VALUES (4, 2);
+
+
+INSERT INTO coach_levels (name, points_threshold, commission_rate, benefits) VALUES
+('青铜', 0,   20.00, '基础等级，平台抽成20%'),
+('白银', 100, 15.00, '公益积分达100，平台抽成降至15%'),
+('黄金', 300, 12.00, '公益积分达300，平台抽成降至12%，优先曝光'),
+('钻石', 500, 10.00, '公益积分达500，平台抽成降至10%，首页推荐位');
