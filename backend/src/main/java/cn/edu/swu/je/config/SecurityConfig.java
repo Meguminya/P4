@@ -41,31 +41,25 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
         http
-                //关闭csrf
                 .csrf(csrf -> csrf.disable())
                 .headers(headers -> headers
-                        .frameOptions(frame -> frame.sameOrigin()))
+                        .frameOptions(frame -> frame.disable()))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/api/auth/**", //允许认证相关接口
-                                        "/h2-console/**",
-                                        "/swagger-ui/**",
-                                        "/swagger-ui.html",
-                                        "/v3/api-docs/**",
-                                        "/webjars/**",
-                                        "/index.html",
-                                        "/error"
-                                // 移除这里原本放行的 api/permissions, api/roles, api/users
-                                // 其他请求需要认证
+                                "/api/auth/**",
+                                "/h2-console/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**",
+                                "/webjars/**",
+                                "/index.html",
+                                "/error"
                         ).permitAll()
-                        // 管理员专用端点
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        //其他请求需要认证
                         .anyRequest().authenticated()
                 )
-                .sessionManagement(session ->session
+                .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-                        // 无状态，不使用Session，适合API接口
                 )
                 .exceptionHandling(exception -> exception
                         .authenticationEntryPoint(jwtAuthenticationEntryPoint)
