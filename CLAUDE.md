@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 健行无忧 — 运动指导与公益健身平台 (Spring Boot + Vue 3)
-- Backend: Spring Boot 3.4.3, Gradle, Java 17, Virtual Threads enabled
+- Backend: Spring Boot 4.0.3, Gradle, Java 21, Virtual Threads enabled
 - Frontend: Vue 3 (Composition API), Vue CLI 5, JavaScript (ES6+)
 - Database: H2 in-memory (dev) / MySQL (prod profile via `spring.profiles.active=mysql`)
 - Auth: JWT + Spring Security, BCrypt passwords
