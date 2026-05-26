@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.edu.swu.je.mapper.TaskMapper">
+
+    <!-- 数据库字段与Java对象的映射关系 -->
+    <resultMap id="TaskWithPublisherMap" type="cn.edu.swu.je.model.Task">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="category" property="category"/>
+        <result column="type" property="type"/>
+        <result column="budget" property="budget"/>
+        <result column="location" property="location"/>
+        <result column="scheduled_date" property="scheduledDate"/>
+        <result column="status" property="status"/>
+        <result column="version" property="version"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <!-- 关联发布者信息 -->
+        <association property="publisher" javaType="cn.edu.swu.je.model.User">
+            <id column="user_id" property="id"/>
+            <result column="username" property="username"/>
+            <result column="avatar" property="avatar"/>
+        </association>
+    </resultMap>
+
+    <!-- 多条件筛选任务（支持分类、类型、预算范围、状态，带分页） -->
+    <select id="selectByFilters" resultMap="TaskWithPublisherMap">
+        SELECT t.*, u.id AS user_id, u.username, u.avatar
+        FROM tasks t
+        LEFT JOIN users u ON t.publisher_id = u.id
+        <where>
+            <if test="status != null and status != ''">
+                AND t.status = #{status}
+            </if>
+            <if test="category != null and category != ''">
+                AND t.category = #{category}
+            </if>
+            <if test="type != null and type != ''">
+                AND t.type = #{type}
+            </if>
+            <if test="minBudget != null">
+                AND t.budget >= #{minBudget}
+            </if>
+            <if test="maxBudget != null">
+                AND t.budget &lt;= #{maxBudget}
+            </if>
+        </where>
+        ORDER BY t.created_at DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <!-- 筛选条件下的总记录数（用于分页） -->
+    <select id="countByFilters" resultType="int">
+        SELECT COUNT(*) FROM tasks t
+        <where>
+            <if test="status != null and status != ''">
+                AND t.status = #{status}
+            </if>
+            <if test="category != null and category != ''">
+                AND t.category = #{category}
+            </if>
+            <if test="type != null and type != ''">
+                AND t.type = #{type}
+            </if>
+            <if test="minBudget != null">
+                AND t.budget >= #{minBudget}
+            </if>
+            <if test="maxBudget != null">
+                AND t.budget &lt;= #{maxBudget}
+            </if>
+        </where>
+    </select>
+
+</mapper>
