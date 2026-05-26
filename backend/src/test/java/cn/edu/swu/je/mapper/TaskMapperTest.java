@@ -14,6 +14,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// @Transactional 保证每个测试结束后自动回滚，不会污染数据库
 @SpringBootTest
 @Transactional
 class TaskMapperTest {
@@ -24,10 +25,12 @@ class TaskMapperTest {
     @Autowired
     private cn.edu.swu.je.mapper.UserMapper userMapper;
 
+    // 从数据库中获取默认发布者（id=1的用户）
     private User getDefaultPublisher() {
         return userMapper.selectById(1L);
     }
 
+    // 测试插入任务，验证返回行数为1且自动生成ID
     @Test
     void testInsert() {
         Task task = Task.builder()
@@ -42,6 +45,7 @@ class TaskMapperTest {
         assertNotNull(task.getId());
     }
 
+    // 测试根据ID查询任务，验证数据正确性
     @Test
     void testSelectById() {
         Task task = Task.builder()
@@ -58,6 +62,7 @@ class TaskMapperTest {
         assertEquals(TaskStatus.PENDING, found.getStatus());
     }
 
+    // 测试多条件筛选查询，验证能查到符合条件的任务
     @Test
     void testSelectByFilters() {
         Task task = Task.builder()
