@@ -10,8 +10,7 @@ import org.apache.ibatis.annotations.*;
 @Mapper
 public interface TaskMapper {
 
-    // 根据ID查询单个任务
-    @Select("SELECT * FROM tasks WHERE id = #{id}")
+    // 根据ID查询单个任务（SQL在TaskMapper.xml中）
     Task selectById(@Param("id") Long id);
 
     // 插入新任务，自动回填生成的主键ID
@@ -25,8 +24,7 @@ public interface TaskMapper {
             "updated_at = CURRENT_TIMESTAMP WHERE id = #{id} AND version = #{version}")
     int updateWithVersion(Task task);
 
-    // 查询某个用户发布的所有任务
-    @Select("SELECT * FROM tasks WHERE publisher_id = #{publisherId} ORDER BY created_at DESC")
+    // 查询某个用户发布的所有任务（SQL在TaskMapper.xml中）
     List<Task> selectByPublisherId(@Param("publisherId") Long publisherId);
 
     // 多条件筛选+分页查询（SQL在TaskMapper.xml中）

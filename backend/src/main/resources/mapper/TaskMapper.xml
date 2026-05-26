@@ -23,6 +23,23 @@
         </association>
     </resultMap>
 
+    <!-- 根据ID查询单个任务（含发布者信息） -->
+    <select id="selectById" resultMap="TaskWithPublisherMap">
+        SELECT t.*, u.id AS user_id, u.username
+        FROM tasks t
+        LEFT JOIN users u ON t.publisher_id = u.id
+        WHERE t.id = #{id}
+    </select>
+
+    <!-- 查询某个用户发布的所有任务（含发布者信息） -->
+    <select id="selectByPublisherId" resultMap="TaskWithPublisherMap">
+        SELECT t.*, u.id AS user_id, u.username
+        FROM tasks t
+        LEFT JOIN users u ON t.publisher_id = u.id
+        WHERE t.publisher_id = #{publisherId}
+        ORDER BY t.created_at DESC
+    </select>
+
     <!-- 多条件筛选任务（支持分类、类型、预算范围、状态，带分页） -->
     <select id="selectByFilters" resultMap="TaskWithPublisherMap">
         SELECT t.*, u.id AS user_id, u.username

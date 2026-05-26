@@ -47,7 +47,7 @@ public class TaskService {
         return toResponse(task);
     }
 
-    public TaskResponse getTaskBtId(Long id){
+    public TaskResponse getTaskById(Long id){
         Task task = taskMapper.selectById(id);
         if (task == null) {
             throw new IllegalArgumentException("任务不存在");
@@ -66,7 +66,7 @@ public class TaskService {
         resp.setId(task.getId());
         resp.setPublisherId(task.getPublisher().getId());
         resp.setPublisherName(task.getPublisher().getUsername());
-        resp.setPublisherAvatar(task.getPublisher().getAvatar());
+        resp.setPublisherAvatar(null);
         resp.setTitle(task.getTitle());
         resp.setDescription(task.getDescription());
         resp.setCategory(task.getCategory());
