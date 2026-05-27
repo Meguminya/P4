@@ -5,6 +5,8 @@ import cn.edu.swu.je.api.auth.dto.request.UserLoginRequest;
 import cn.edu.swu.je.api.auth.dto.response.UserLoginResponse;
 import cn.edu.swu.je.api.auth.service.AuthService;
 import cn.edu.swu.je.common.ApiResponse;
+import cn.edu.swu.je.mapper.UserMapper;
+import cn.edu.swu.je.model.User;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -22,6 +24,9 @@ class AuthControllerTest {
     @Mock
     private AuthService authService;
 
+    @Mock
+    private UserMapper userMapper;
+
     @InjectMocks
     private AuthController authController;
 
@@ -31,6 +36,7 @@ class AuthControllerTest {
         UserLoginRequest request = new UserLoginRequest("admin", "admin123");
         String expectedToken = "jwt.token.here";
         when(authService.login(any(UserLoginRequest.class))).thenReturn(expectedToken);
+        when(userMapper.selectByUsername("admin")).thenReturn(User.builder().id(1L).build());
 
         // When
         ApiResponse<UserLoginResponse> response = authController.login(request);
@@ -110,6 +116,7 @@ class AuthControllerTest {
         UserLoginRequest request = new UserLoginRequest("user", "pass123");
         String token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiJ9.signature";
         when(authService.login(any(UserLoginRequest.class))).thenReturn(token);
+        when(userMapper.selectByUsername("user")).thenReturn(User.builder().id(2L).build());
 
         // When
         ApiResponse<UserLoginResponse> response = authController.login(request);
