@@ -5,6 +5,7 @@ import cn.edu.swu.je.api.auth.dto.request.UserRegisterRequest;
 import cn.edu.swu.je.api.auth.dto.response.UserLoginResponse;
 import cn.edu.swu.je.api.auth.service.AuthService;
 import cn.edu.swu.je.common.ApiResponse;
+import cn.edu.swu.je.mapper.UserMapper;
 import io.swagger.v3.oas.annotations.Operation;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -26,6 +27,7 @@ import java.util.Map;
 @Tag(name = "认证管理", description = "用户注册、登录等认证相关接口")
 public class AuthController {
     private final AuthService authService;
+    private final UserMapper userMapper;
 
     @Operation(summary = "用户注册", description = "注册新用户，默认分配 ROLE_USER 角色")
     @PostMapping("/register")
@@ -78,6 +80,7 @@ public class AuthController {
                     .token(token)
                     .type("Bearer")
                     .username(request.getUsername())
+                    .userId(userMapper.selectByUsername(request.getUsername()).getId())
                     .build();
 
             return ApiResponse.success("登录成功", response);

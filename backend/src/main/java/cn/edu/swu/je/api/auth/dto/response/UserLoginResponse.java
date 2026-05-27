@@ -15,4 +15,5 @@ public class UserLoginResponse {
     //token 类型
     private String type;
     private String username;
+    private Long userId;
 }

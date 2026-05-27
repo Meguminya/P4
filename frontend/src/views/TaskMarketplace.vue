@@ -111,43 +111,41 @@
 
       <!-- 任务卡片网格 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- 6张任务卡原样保留 -->
-        <div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col border border-outline-variant/5">
-          <div class="h-48 overflow-hidden relative">
-            <img alt="Yoga Task" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7KUtt845bvP8Y3vUFjPTl12xXEW0yWAORbvPcRyU9LmHfioNyLKFKSo0riWoIZBhsUBJSOxmH_ikwP_cal_j5MLNx8svan-az0-Io0IrRU0Pgw26L_AROuuZgZ2K3ujcNlUSPU7fXDStDjjmTikKun3d0KjoF1MggVnkfBb9X_VODrSEvM9Tx_WWqRUfwvEbATyYLi5IXcRPdV-90Cv1mTqAk_r-aWhD3jUo3aJM2GdOFQqWLvRCnfi-KT04tIjBrjcdPxBwzZ2xY"/>
+        <div v-for="task in tasks" :key="task.id" class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col border border-outline-variant/5">
+          <div class="h-48 overflow-hidden relative bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center">
+            <span class="material-symbols-outlined text-6xl text-blue-300">fitness_center</span>
             <div class="absolute top-4 right-4 bg-primary-container/90 backdrop-blur-md px-3 py-1 rounded-lg text-on-primary-container text-xs font-bold">
-              PAID TASK
+              {{ task.type === 'FITNESS_GUIDE' ? '付费指导' : '公益服务' }}
             </div>
           </div>
           <div class="p-6 flex-grow flex flex-col">
             <div class="flex justify-between items-start mb-2">
-              <h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors">Yoga for Corporate Wellness</h3>
-              <div class="text-primary font-black text-lg">¥450<span class="text-xs text-on-surface-variant font-normal">/hr</span></div>
+              <h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors">{{ task.title }}</h3>
+              <div v-if="task.budget" class="text-primary font-black text-lg">¥{{ task.budget }}</div>
             </div>
-            <p class="text-on-surface-variant text-sm line-clamp-2 mb-6">Conduct a 60-minute Vinyasa flow session for a corporate group of 15 people. Equipment provided.</p>
+            <p class="text-on-surface-variant text-sm line-clamp-2 mb-6">{{ task.description || '暂无描述' }}</p>
             <div class="mt-auto space-y-3">
               <div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
-                <span class="material-symbols-outlined text-base">location_on</span>
-                Tech Plaza, Tower C, Hangzhou
+                <span class="material-symbols-outlined text-base">person</span>
+                {{ task.publisherName || '未知用户' }}
               </div>
-              <div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
-                <span class="material-symbols-outlined text-base">calendar_today</span>
-                Every Tue & Thu, 08:30 AM
+              <div v-if="task.location" class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+                <span class="material-symbols-outlined text-base">location_on</span>
+                {{ task.location }}
               </div>
               <div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between">
-                <div class="flex -space-x-2">
-                  <img alt="user" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnQk_xMsoie-v5O6gChE0iViwVGFN7K8wZBG6B_xOJfPosOqhetcxIOeldZVjidKeulMntm6gXJ6Wt3-qBe9XKFHG9bq8dQTvUkUXs9TtR9Tg67CommsfebOZt5jRdaLzPq75XXfHtjjlMg3vKOjT5LOX7qeE8bSJUPF3nkD_GrBgNwyj-JTe9g0_wU_64v0JFblsYdK9p2oeeVt3PXNh4FZ2mXgZGrGltzyg6yw8MmUwosi7sYbtS6yz5CpWFAAC-VE9J7O0Y4NBt"/>
-                  <img alt="user" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADyAQ3MrVYEVpCqSdFDISYWg-230OWxMRoLeRuNWz24h1f-K4Es2AcwBxoETySnf3tUd0fLi0d4axyKAgo0-xHzB1Ol-CaN4lZsWmj56n6fUMXN1AuopOrqNMErfJyDlBlPp7D62mBosy725NM0ny2_e0Whxoib7TSia_hldydobT2W2Q1DS18AeXUyCpewojDyJaD1PsPVNQ4G9mGL3OS6QHPDWlS7nHBID2UBj81ndkasM5FGcx9okSqoB7xe-kUKLo-2yxAlYEp"/>
-                  <div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center text-[10px] font-bold">+4</div>
-                </div>
-                <button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider">Apply Now</button>
+                <span class="text-xs text-on-surface-variant">发布于 {{ task.createdAt ? task.createdAt.substring(0, 10) : '未知' }}</span>
+                <button @click="goToDetail(task.id)" class="bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider">查看详情</button>
               </div>
             </div>
           </div>
         </div>
-
-        <!-- 另外5张卡片我就不重复占空间了，你可以直接把原来的卡片复制过来 -->
       </div>
+      <div v-if="!loading && tasks.length === 0" class="text-center py-20 text-on-surface-variant">
+        <span class="material-symbols-outlined text-6xl mb-4">task_alt</span>
+        <p>暂无开放任务，去发布第一个任务吧！</p>
+      </div>
+      <div v-if="loading" class="text-center py-20 text-on-surface-variant">加载中...</div>
     </main>
 
     <!-- BottomNavBar -->
@@ -177,8 +175,30 @@
   </div>
 </template>
 
+
 <script setup>
-// 这里可以写逻辑，目前纯展示无需代码
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { getTasks } from '../api/index'
+
+const router = useRouter()
+const tasks = ref([])
+const loading = ref(true)
+
+onMounted(async () => {
+  try {
+    const res = await getTasks({ status: 'OPEN', size: 12 })
+    tasks.value = res.data || []
+  } catch (e) {
+    console.error('获取任务列表失败', e)
+  } finally {
+    loading.value = false
+  }
+})
+
+function goToDetail(id) {
+  router.push(`/tasks/${id}`)
+}
 </script>
 
 <style>
