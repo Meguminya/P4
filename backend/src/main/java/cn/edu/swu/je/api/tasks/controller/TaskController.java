@@ -45,4 +45,15 @@ public class TaskController {
         List<TaskResponse> tasks = taskService.getTasksByPublisherId(userId);
         return ApiResponse.success("查询成功", tasks);
     }
+
+    @GetMapping
+    public ApiResponse<List<TaskResponse>> getTasks(
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) String type,
+            @RequestParam(required = false) String status,
+            @RequestParam(defaultValue = "0") int offset,
+            @RequestParam(defaultValue = "20") int size) {
+        List<TaskResponse> tasks = taskService.getTasksByFilters(category, type, status, offset, size);
+        return ApiResponse.success("查询成功", tasks);
+    }
 }

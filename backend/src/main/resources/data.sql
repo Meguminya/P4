@@ -53,3 +53,11 @@ INSERT INTO coach_levels (name, points_threshold, commission_rate, benefits) VAL
 ('白银', 100, 15.00, '公益积分达100，平台抽成降至15%'),
 ('黄金', 300, 12.00, '公益积分达300，平台抽成降至12%，优先曝光'),
 ('钻石', 500, 10.00, '公益积分达500，平台抽成降至10%，首页推荐位');
+
+-- 测试任务数据
+INSERT INTO tasks (publisher_id, title, description, category, type, budget, location, status) VALUES
+(1, '徐汇滨江带跑指导 - 提升半马配速', '寻求一位有马拉松参赛经验的指导老师，协助进行为期两周的耐力训练，目标配速 5:30。', 'RUNNING', 'FITNESS_GUIDE', 280.00, '徐汇区滨江大道', 'OPEN'),
+(1, '社区"暖心行" - 陪伴孤寡老人散步', '组织社区志愿者陪同行动不便的老人在阳光广场进行日常康复散步，传递温暖。', 'TAIJI', 'CHARITY_WORK', NULL, '静安区阳光广场', 'OPEN'),
+(1, '静安体育中心 - 羽毛球实战对练', '寻求水平在 4.0 以上的球友进行高强度实战训练，需自带球拍，场地费由发布者承担。', 'BASKETBALL', 'FITNESS_GUIDE', 150.00, '静安体育中心', 'OPEN'),
+(1, '周末奥森公园核心训练营', '组织一次户外核心力量训练，包含热身、力量训练、拉伸放松，适合中级健身爱好者。', 'YOGA', 'FITNESS_GUIDE', 200.00, '奥林匹克森林公园', 'OPEN'),
+(1, '社区广场舞公益教学', '为社区中老年人提供广场舞教学，每周两次，每次1小时，公益性质。', 'TAIJI', 'CHARITY_WORK', NULL, '浦东新区世纪公园', 'OPEN');

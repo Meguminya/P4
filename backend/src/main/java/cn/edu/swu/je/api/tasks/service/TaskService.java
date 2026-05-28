@@ -61,6 +61,12 @@ public class TaskService {
                 .collect(Collectors.toList());
     }
 
+    public List<TaskResponse> getTasksByFilters(String category, String type, String status, int offset, int size) {
+        return taskMapper.selectByFilters(category, type, null, null, status, offset, size).stream()
+                .map(this::toResponse)
+                .collect(Collectors.toList());
+    }
+
     private TaskResponse toResponse(Task task) {
         TaskResponse resp = new TaskResponse();
         resp.setId(task.getId());
