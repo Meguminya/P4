@@ -44,6 +44,8 @@ public class CoachService {
     public CoachResponse getProfile(Long userId) {
         CoachProfile coach = coachMapper.selectByUserId(userId);
         if (coach == null) throw new IllegalArgumentException("教练档案不存在");
+        User user = userMapper.selectById(userId);
+        coach.setUser(user);
         return toResponse(coach);
 
     }
