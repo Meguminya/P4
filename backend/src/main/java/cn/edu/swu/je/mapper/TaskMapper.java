@@ -24,6 +24,10 @@ public interface TaskMapper {
             "updated_at = CURRENT_TIMESTAMP WHERE id = #{id} AND version = #{version}")
     int updateWithVersion(Task task);
 
+    // 仅更新任务状态（用于审核流程）
+    @Update("UPDATE tasks SET status = #{status}, updated_at = CURRENT_TIMESTAMP WHERE id = #{id}")
+    int updateStatus(@Param("id") Long id, @Param("status") String status);
+
     // 查询某个用户发布的所有任务（SQL在TaskMapper.xml中）
     List<Task> selectByPublisherId(@Param("publisherId") Long publisherId);
 

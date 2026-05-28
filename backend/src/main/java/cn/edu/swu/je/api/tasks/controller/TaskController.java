@@ -22,22 +22,14 @@ public class TaskController {
         if (request.getTitle() == null || request.getTitle().isBlank()) {
             return ApiResponse.error(400, "任务标题不能为空");
         }
-        try {
-            TaskResponse response = taskService.createTask(userId, request);
-            return ApiResponse.success("创建成功", response);
-        } catch (IllegalArgumentException e) {
-            return ApiResponse.error(400, e.getMessage());
-        }
+        TaskResponse response = taskService.createTask(userId, request);
+        return ApiResponse.success("创建成功", response);
     }
 
     @GetMapping("/{id}")
     public ApiResponse<TaskResponse> getTaskById(@PathVariable Long id) {
-        try {
-            TaskResponse response = taskService.getTaskById(id);
-            return ApiResponse.success("查询成功", response);
-        } catch (IllegalArgumentException e) {
-            return ApiResponse.error(400, e.getMessage());
-        }
+        TaskResponse response = taskService.getTaskById(id);
+        return ApiResponse.success("查询成功", response);
     }
 
     @GetMapping("/my")

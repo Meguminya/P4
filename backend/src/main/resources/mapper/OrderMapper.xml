@@ -12,6 +12,7 @@
             <id column="task_id" property="id"/>
             <result column="task_title" property="title"/>
             <result column="task_status" property="status"/>
+            <result column="task_version" property="version"/>
         </association>
         <association property="coach" javaType="cn.edu.swu.je.model.CoachProfile">
             <id column="coach_pid" property="id"/>
@@ -23,7 +24,7 @@
     </resultMap>
 
     <select id="selectById" resultMap="OrderWithRelationsMap">
-        SELECT o.*, t.id AS task_id, t.title AS task_title, t.status AS task_status,
+        SELECT o.*, t.id AS task_id, t.title AS task_title, t.status AS task_status, t.version AS task_version,
                c.id AS coach_pid, c.user_id AS coach_user_id, u.username AS coach_username
         FROM orders o
         LEFT JOIN tasks t ON o.task_id = t.id
@@ -33,7 +34,7 @@
     </select>
 
     <select id="selectByTaskId" resultMap="OrderWithRelationsMap">
-        SELECT o.*, t.id AS task_id, t.title AS task_title, t.status AS task_status,
+        SELECT o.*, t.id AS task_id, t.title AS task_title, t.status AS task_status, t.version AS task_version,
                c.id AS coach_pid, c.user_id AS coach_user_id, u.username AS coach_username
         FROM orders o
         LEFT JOIN tasks t ON o.task_id = t.id
@@ -43,7 +44,7 @@
     </select>
 
     <select id="selectByCoachId" resultMap="OrderWithRelationsMap">
-        SELECT o.*, t.id AS task_id, t.title AS task_title, t.status AS task_status,
+        SELECT o.*, t.id AS task_id, t.title AS task_title, t.status AS task_status, t.version AS task_version,
                c.id AS coach_pid, c.user_id AS coach_user_id, u.username AS coach_username
         FROM orders o
         LEFT JOIN tasks t ON o.task_id = t.id

@@ -50,7 +50,10 @@ public class OrderService {
                 .build();
 
         task.setStatus(TaskStatus.IN_PROGRESS);
-        taskMapper.updateWithVersion(task);
+        int rows = taskMapper.updateWithVersion(task);
+        if (rows == 0) {
+            throw new IllegalStateException("任务已被其他教练接取或状态已变更");
+        }
         orderMapper.insert(order);
         return toResponse(order);
     }
@@ -63,7 +66,10 @@ public class OrderService {
 
         Task task = order.getTask();
         task.setStatus(TaskStatus.COMPLETED);
-        taskMapper.updateWithVersion(task);
+        int rows = taskMapper.updateWithVersion(task);
+        if (rows == 0) {
+            throw new IllegalStateException("任务状态已变更，无法完成");
+        }
 
         return toResponse(orderMapper.selectById(orderId));
     }

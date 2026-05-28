@@ -129,7 +129,10 @@ const filteredTasks = computed(() => {
 onMounted(async () => {
   try {
     const res = await getTasks({ size: 50 })
-    tasks.value = res.data || []
+    tasks.value = (res.success ? res.data : []) || []
+    if (!res.success) {
+      console.error('获取任务列表失败:', res.message)
+    }
   } catch (e) {
     console.error('获取任务列表失败', e)
   } finally {

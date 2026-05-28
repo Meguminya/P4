@@ -34,6 +34,18 @@ class TaskServiceTest {
         assertNotNull(response);
         assertNotNull(response.getId());
         assertEquals("跟教练学篮球", response.getTitle());
+        assertEquals(TaskStatus.OPEN.name(), response.getStatus());
+    }
+
+    @Test
+    void testCreateTask_WithSensitiveWords() {
+        TaskCreateRequest request = new TaskCreateRequest();
+        request.setTitle("瑜伽私教课程");
+        request.setDescription("一对一的私教指导");
+        request.setType("FITNESS_GUIDE");
+
+        TaskResponse response = taskService.createTask(1L, request);
+        assertNotNull(response);
         assertEquals(TaskStatus.PENDING.name(), response.getStatus());
     }
 
