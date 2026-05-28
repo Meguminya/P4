@@ -60,14 +60,14 @@ class TaskServiceTest {
         TaskCreateRequest r1 = new TaskCreateRequest();
         r1.setTitle("任务1");
         r1.setType("FITNESS_GUIDE");
-        taskService.createTask(1L, r1);
+        taskService.createTask(2L, r1);
 
         TaskCreateRequest r2 = new TaskCreateRequest();
         r2.setTitle("任务2");
         r2.setType("CHARITY_WORK");
-        taskService.createTask(1L, r2);
+        taskService.createTask(2L, r2);
 
-        List<TaskResponse> tasks = taskService.getTasksByPublisherId(1L);
+        List<TaskResponse> tasks = taskService.getTasksByPublisherId(2L);
         assertEquals(2, tasks.size());
     }
 }
