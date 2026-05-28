@@ -52,4 +52,33 @@ export function getMyTasks() {
   })
 }
 
+export function applyCoach(data) {
+  return api.post('/coaches/apply', data, {
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
+}
+
+export function getCoachProfile() {
+  return api.get('/coaches/profile', {
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
+}
+
+export function createOrder(taskId) {
+  return api.post('/order', null, {
+    params: { taskId },
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
+}
+
+export function completeOrder(id) {
+  return api.put(`/order/${id}/complete`)
+}
+
+export function getMyOrders() {
+  return api.get('/order/my', {
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
+}
+
 export default api
