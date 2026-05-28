@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: rbac
+  threads:
+    virtual:
+      enabled: true
   devtools:
     restart:
       enabled: true
@@ -73,7 +76,7 @@ mybatis:
   # Mapper XML文件位置
   mapper-locations: classpath:mapper/*.xml
   # 实体类别名包路径
-  type-aliases-package: cn.edu.swu.rbac.model
+  type-aliases-package: cn.edu.swu.je.model
   configuration:
     # 驼峰命名转换（下划线转驼峰）
     map-underscore-to-camel-case: true
@@ -86,7 +89,7 @@ mybatis:
 logging:
   level:
     # MyBatis Mapper日志（显示SQL执行）
-    cn.edu.swu.rbac: DEBUG
+    cn.edu.swu.je: DEBUG
     # SQL日志
     org.springframework.jdbc: DEBUG
     # Spring Security日志

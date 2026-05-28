@@ -1,33 +1,22 @@
 <template>
-  <TodoApp />
+  <router-view />
 </template>
 
-<script>
-import TodoApp from './components/TodoApp.vue'
-
-export default {
-  name: 'App',
-  components: {
-    TodoApp
-  }
-}
-</script>
-
 <style>
-/* 全局基础样式 */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lexend:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100..700,0..1&display=swap");
 
+* { margin: 0; padding: 0; box-sizing: border-box; }
 body {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  min-height: 100vh;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Lexend', sans-serif;
+  background: #f7f9fb;
+  color: #191c1e;
+  -webkit-font-smoothing: antialiased;
 }
-
-#app {
-  min-height: 100vh;
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 </style>
