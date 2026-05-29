@@ -34,6 +34,18 @@ class TaskServiceTest {
         assertNotNull(response);
         assertNotNull(response.getId());
         assertEquals("跟教练学篮球", response.getTitle());
+        assertEquals(TaskStatus.OPEN.name(), response.getStatus());
+    }
+
+    @Test
+    void testCreateTask_WithSensitiveWords() {
+        TaskCreateRequest request = new TaskCreateRequest();
+        request.setTitle("瑜伽私教课程");
+        request.setDescription("一对一的私教指导");
+        request.setType("FITNESS_GUIDE");
+
+        TaskResponse response = taskService.createTask(1L, request);
+        assertNotNull(response);
         assertEquals(TaskStatus.PENDING.name(), response.getStatus());
     }
 
@@ -60,14 +72,14 @@ class TaskServiceTest {
         TaskCreateRequest r1 = new TaskCreateRequest();
         r1.setTitle("任务1");
         r1.setType("FITNESS_GUIDE");
-        taskService.createTask(1L, r1);
+        taskService.createTask(2L, r1);
 
         TaskCreateRequest r2 = new TaskCreateRequest();
         r2.setTitle("任务2");
         r2.setType("CHARITY_WORK");
-        taskService.createTask(1L, r2);
+        taskService.createTask(2L, r2);
 
-        List<TaskResponse> tasks = taskService.getTasksByPublisherId(1L);
+        List<TaskResponse> tasks = taskService.getTasksByPublisherId(2L);
         assertEquals(2, tasks.size());
     }
 }

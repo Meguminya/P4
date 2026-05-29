@@ -6,6 +6,8 @@ const routes = [
   { path: '/register', name: 'Register', component: () => import('../views/RegisterView.vue') },
   { path: '/tasks/new', name: 'TaskCreate', component: () => import('../views/TaskCreate.vue') },
   { path: '/tasks/:id', name: 'TaskDetail', component: () => import('../views/TaskDetail.vue') },
+  { path: '/coach/apply', name: 'CoachRegister', component: () => import('../views/CoachRegister.vue') },
+  { path: '/coach/orders', name: 'CoachOrders', component: () => import('../views/CoachOrders.vue') },
 ]
 
 const router = createRouter({

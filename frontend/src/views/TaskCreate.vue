@@ -45,11 +45,17 @@ async function handleCreate() {
     return
   }
   submitting.value = true
+  error.value = ''
   try {
-    await createTask(form)
-    router.push('/')
+    const res = await createTask(form)
+    if (res.success) {
+      router.push('/')
+    } else {
+      error.value = res.message || '发布失败，请重试'
+    }
   } catch (e) {
-    error.value = '发布失败，请重试'
+    const msg = e.response?.data?.message || e.message || '网络错误，请稍后重试'
+    error.value = msg
   } finally {
     submitting.value = false
   }

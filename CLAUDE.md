@@ -4,122 +4,128 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-健行无忧 — 运动指导与公益健身平台 (Spring Boot + Vue 3)
-- Backend: Spring Boot 4.0.3, Gradle, Java 21, Virtual Threads enabled
-- Frontend: Vue 3 (Composition API), Vue CLI 5, JavaScript (ES6+)
-- Database: H2 in-memory (dev) / MySQL (prod profile via `spring.profiles.active=mysql`)
-- Auth: JWT + Spring Security, BCrypt passwords
-- ORM: Hybrid — Spring Data JPA (entity relations) + MyBatis (complex queries)
-
-## Current State
-
-The project is in **early development** — RBAC auth module is complete, entity layer is being expanded for business modules.
-
-### What's Done (Working)
-- RBAC: User/Role/Permission full CRUD with JWT auth
-- 15 passing tests (controller, service, mapper, security layers)
-- H2 in-memory dev database with schema.sql + data.sql auto-init
-- Swagger at `/swagger-ui.html`
-
-### What's In Progress (Entities Extended, No Tables Yet)
-- `User` entity: added `phone`, `avatar`, `category` (UserCategory enum)
-- `CoachLevel` entity: coach level definitions
-- `CoachProfile` entity: one-to-one link to User, many-to-one link to CoachLevel
-- Enums: `UserCategory`, `CoachStatus`, `OrderStatus`, `TaskStatus`, `TaskType`
-- **Note:** schema.sql still only has RBAC tables — new business tables (coach_levels, coach_profiles, tasks, orders, etc.) haven't been created yet
-
-### What's Not Started
-- Business APIs (tasks, orders, coaches, reviews, points, admin)
-- Frontend routing (no vue-router, no axios installed yet)
-- Business UI pages
+**健行无忧 (Kinetic Archive)** — A fitness guidance and public welfare platform connecting coaches with students (college/middle school) and seniors. Built with Spring Boot 3 + Vue 3, frontend-backend separated architecture.
 
 ## Build & Run Commands
 
-### Backend (from `backend/` directory)
+### Backend (Gradle, Java 21)
 ```bash
-./gradlew build                # Full build
-./gradlew bootRun              # Dev server (port 8080, H2 in-memory)
+cd backend
+./gradlew bootRun              # Start dev server (H2, port 8080)
+./gradlew bootRun --args='--spring.profiles.active=mysql'  # MySQL mode
 ./gradlew test                 # Run all tests
-# Single test class:
-./gradlew test --tests "cn.edu.swu.je.controller.UserControllerTest"
-# Run tests matching pattern:
-./gradlew test --tests "cn.edu.swu.je.controller.*"
-# MySQL profile:
-./gradlew bootRun --args='--spring.profiles.active=mysql'
+./gradlew bootJar              # Build production jar
 ```
 
-### Frontend (from `frontend/` directory)
+### Frontend (Vue CLI 5, npm)
 ```bash
+cd frontend
 npm install                    # Install dependencies
 npm run serve                  # Dev server (port 8081, proxies /api to :8080)
 npm run build                  # Production build
-npm run lint                   # ESLint
+npm run lint                   # ESLint check
 ```
+
+### Test Commands
+```bash
+cd backend
+./gradlew test                 # All tests
+./gradlew test --tests "cn.edu.swu.je.controller.*"   # Controller tests
+./gradlew test --tests "cn.edu.swu.je.service.*"       # Service tests
+./gradlew test --tests "cn.edu.swu.je.mapper.*"        # Mapper tests
+```
+
+### Access Points
+| Service | URL |
+|---------|-----|
+| Frontend | http://localhost:8081 |
+| Backend API | http://localhost:8080/api |
+| Swagger UI | http://localhost:8080/swagger-ui.html |
+| H2 Console | http://localhost:8080/h2-console |
 
 ## Project Structure
 
-### Backend (`backend/src/main/java/cn/edu/swu/je/`)
 ```
-├── api/                       # Business modules
-│   ├── auth/                  # Login, register (public endpoints)
-│   ├── users/                 # User CRUD
-│   ├── roles/                 # Role management
-│   └── permissions/           # Permission management
-│       ├── controller/        # REST controllers
-│       ├── service/           # Business logic (interface + Impl)
-│       └── dto/               # Request/response DTOs (under dto/request/, dto/response/)
-├── common/                    # ApiResponse<T>, GlobalExceptionHandler
-├── config/                    # SecurityConfig, JwtConfig, SpringDocConfig
-├── enums/                     # 7 enums: PermissionAction, ResourceType, UserCategory,
-│                              #   CoachStatus, OrderStatus, TaskStatus, TaskType
-├── mapper/                    # MyBatis mapper interfaces (4: User, Role, Permission, UserRole)
-├── model/                     # JPA entities: User, Role, Permission, CoachLevel, CoachProfile
-└── security/                  # JWT: JwtTokenProvider, JwtAuthenticationFilter, entry point, etc.
-```
-
-### Backend Resources
-```
-src/main/resources/
-├── schema.sql                 # RBAC tables only (users, roles, permissions, user_role, role_permission)
-├── data.sql                   # Default users: admin/user/guest (pw: 123456)
-├── application.yml            # H2 default, MySQL profile, JWT config, MyBatis config
-└── mapper/                    # 4 MyBatis XML mappers (User, Role, Permission, UserRole)
-```
-
-### Frontend (early stage)
-```vue
-App.vue → TodoApp.vue (functional), TaskMarketplace.vue (prototype UI scaffold)
-```
-No router, no state management, no axios — components use mock data.
-
-### Tests (backend)
-```
-src/test/java/cn/edu/swu/je/
-├── controller/    # 5 test classes (Auth, User, Role ×2, Permission) — Web MVC tests
-├── service/       # 3 test classes (User, Role, Permission)
-├── mapper/        # 4 test classes (User, Role, Permission, UserRole)
-├── security/      # 2 test classes (JWT provider, filter, UserDetailsService)
-├── auth/          # 1 test class (AuthController)
-└── Jwt/           # 2 utility tests (BCrypt)
+demo/
+├── backend/                          # Spring Boot 3 backend
+│   └── src/main/java/cn/edu/swu/je/
+│       ├── api/                      # Business modules (feature-based)
+│       │   ├── auth/                 # Auth: login, register, JWT
+│       │   ├── users/                # User management
+│       │   ├── roles/                # RBAC role management
+│       │   ├── permissions/          # RBAC permission management
+│       │   ├── tasks/                # Task CRUD, marketplace
+│       │   ├── coaches/              # Coach profile, certification
+│       │   └── order/                # Order management (accept/complete)
+│       ├── common/                   # ApiResponse<T>, GlobalExceptionHandler
+│       ├── config/                   # SecurityConfig, JwtConfig, Swagger, H2
+│       ├── enums/                    # TaskStatus, OrderStatus, UserCategory, etc.
+│       ├── mapper/                   # MyBatis mapper interfaces (XML in resources/mapper/)
+│       ├── model/                    # JPA entities (User, Role, Permission, Task, etc.)
+│       └── security/                 # JWT filter, token provider, custom UserDetails
+│
+├── frontend/                         # Vue 3 (Composition API, no Pinia yet)
+│   └── src/
+│       ├── api/index.js              # Axios client with JWT interceptor
+│       ├── router/index.js           # Vue Router with auth guard
+│       ├── store/auth.js             # Simple auth state (localStorage-based)
+│       ├── views/                    # Page components
+│       │   ├── TaskMarketplace.vue    # Main task listing page
+│       │   ├── TaskCreate.vue         # Publish a task
+│       │   ├── TaskDetail.vue         # Task detail view
+│       │   ├── LoginView.vue          # Login form
+│       │   ├── RegisterView.vue       # Registration form
+│       │   ├── CoachRegister.vue      # Coach certification application
+│       │   └── CoachOrders.vue        # Coach order list
+│       └── App.vue                   # Root component
+│
+├── homework/                         # Weekly homework submissions
+├── ProjectDescription/               # Project planning & requirements docs
+└── reports/                          # Experiment reports
 ```
 
-## Key API Endpoints
+## Architecture
 
-| Method | Path | Auth | Description |
-|--------|------|------|-------------|
-| POST | `/api/auth/register` | Public | Register user (defaults ROLE_USER) |
-| POST | `/api/auth/login` | Public | Login, returns JWT token |
-| GET | `/api/users/me` | JWT | Current user info |
-| GET/POST/PUT/DELETE | `/api/users/**` | JWT | User CRUD |
-| GET/POST/PUT/DELETE | `/api/roles/**` | JWT | Role CRUD |
-| GET/POST/PUT/DELETE | `/api/permissions/**` | JWT | Permission CRUD |
-| GET/PUT | `/api/admin/**` | ADMIN | Admin operations |
+### Backend Layered Architecture
+```
+Controller → Service → Mapper (MyBatis) / Repository (JPA) → Database
+```
 
-All responses use `ApiResponse<T>`: `{ success, code, message, data }`.
+- **Controller**: REST endpoints, `@Valid` parameter validation, returns `ApiResponse<T>`
+- **Service**: Business logic, `@Transactional`, orchestrates domain operations
+- **Persistence**: JPA for entity relationship management (RBAC), MyBatis for complex queries
+- **Security**: JWT stateless auth via `JwtAuthenticationFilter`, BCrypt passwords, `@PreAuthorize` method-level RBAC
 
-## Security
-- `/api/auth/**` — public (login, register)
-- `/api/admin/**` — requires ROLE_ADMIN
-- All other `/api/**` — authenticated (JWT Bearer token)
-- Method-level: `@PreAuthorize` via `@EnableMethodSecurity`
-- Dev openings: `/h2-console/**`, `/swagger-ui/**`, `/v3/api-docs/**`
+### Dual ORM Pattern
+- **JPA** — Manages entity relationships (User ↔ Role ↔ Permission many-to-many). `ddl-auto: none`, schema managed via `schema.sql` + `data.sql`.
+- **MyBatis** — Complex queries for task marketplace filtering, coach ranking, order statistics. XML mappers in `resources/mapper/`.
+
+### Concurrency Control (Order Acceptance)
+Three-layer protection against duplicate order acceptance:
+1. Database UNIQUE constraint on `orders.task_id`
+2. JPA `@Version` optimistic locking on `Task` entity
+3. `@Transactional` for atomic status check + order creation
+
+### Unique Features
+- **Public welfare integration**: Coaches earn "公益积分" (public welfare points) for free senior sessions → level up → reduced platform commission rate
+- **Coach level system**: 青铜(0pts) → 白银(100) → 黄金(300) → 钻石(500), each tier reduces commission and increases daily order limit
+
+## Database
+
+- Dev: H2 in-memory (MySQL compatibility mode), auto-initialized from `schema.sql` + `data.sql`
+- Prod: MySQL 8.0 (activate with `mysql` Spring profile)
+- Pre-seeded accounts: admin/admin123, user/user123, guest/guest123
+
+## API Conventions
+
+- Base URL: `/api`
+- Unified response wrapper: `ApiResponse<T>` with fields `{success, code, message, data}`
+- Frontend passes user ID via `X-User-Id` header (JWT userId extraction from token in progress)
+- Public endpoints: `/api/auth/**`; all others require JWT `Authorization: Bearer <token>`
+
+## Testing
+
+- Tests use `@SpringBootTest` with `webEnvironment = RANDOM_PORT`
+- Controller tests use `TestRestTemplate` or `MockMvc` with `@WithMockUser`
+- Service tests inject mocks via `@MockBean`
+- Mapper tests use `@MybatisTest` or `@DataJpaTest`

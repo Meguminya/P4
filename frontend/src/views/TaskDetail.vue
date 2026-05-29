@@ -19,6 +19,12 @@
         <h3>任务描述</h3>
         <p>{{ task.description }}</p>
       </div>
+      <div class="card-actions" v-if="task.status === 'OPEN'">
+        <button class="accept-btn" @click="handleAccept" :disabled="accepting">
+          {{ accepting ? '接单中...' : '接取任务' }}
+        </button>
+      </div>
+      <p v-if="message" class="action-message" :class="{ success: msgType === 'success', error: msgType === 'error' }">{{ message }}</p>
     </div>
     <div class="loading" v-else-if="loading">加载中...</div>
     <div class="error-msg" v-else>{{ error }}</div>
@@ -28,13 +34,16 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getTaskById } from '../api/index'
+import { getTaskById, createOrder } from '../api/index'
 
 const route = useRoute()
 const router = useRouter()
 const task = ref(null)
 const loading = ref(true)
 const error = ref('')
+const message = ref('')
+const msgType = ref('')
+const accepting = ref(false)
 
 const statusMap = {
   PENDING: '待审核', OPEN: '已开放', IN_PROGRESS: '进行中',
@@ -58,6 +67,22 @@ onMounted(async () => {
   }
 })
 
+async function handleAccept() {
+  accepting.value = true
+  try {
+    await createOrder(task.value.id)
+    message.value = '接单成功！'
+    msgType.value = 'success'
+    task.value.status = 'IN_PROGRESS'
+    statusText.value = '进行中'
+  } catch (e) {
+    message.value = '接单失败：' + (e.response?.data?.message || '请重试')
+    msgType.value = 'error'
+  } finally {
+    accepting.value = false
+  }
+}
+
 function goBack() {
   router.push('/')
 }
@@ -80,6 +105,17 @@ function goBack() {
 .description { margin-top: 24px; padding-top: 24px; border-top: 1px solid #eee; }
 .description h3 { margin-bottom: 12px; font-size: 16px; }
 .description p { line-height: 1.8; color: #555; }
+.card-actions { margin-top: 24px; padding-top: 24px; border-top: 1px solid #eee; }
+.accept-btn {
+  width: 100%; padding: 14px; background: #059669; color: #fff; border: none; border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer;
+  transition: all 0.2s;
+}
+.accept-btn:hover { background: #047857; }
+.accept-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.action-message { margin-top: 12px; padding: 10px; border-radius: 8px; text-align: center; font-size: 14px; }
+.action-message.success { background: #d1fae5; color: #059669; }
+.action-message.error { background: #fee2e2; color: #dc2626; }
 .loading, .error-msg { text-align: center; padding: 60px; color: #999; }
 .error-msg { color: #dc2626; }
 </style>
