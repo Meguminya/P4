@@ -200,6 +200,8 @@ ls
 docker compose up -d
 ```
 
+
+
 > **这条命令做了什么？**
 > - `docker compose` — Docker 编排工具
 > - `up` — 构建并启动所有服务
@@ -222,6 +224,8 @@ docker compose ps
 两个服务的 STATUS 都显示 `Up`，说明启动成功！
 
 ### 5.3 如果启动失败（查看日志）
+
+
 
 ```bash
 # 查看所有日志

@@ -8,6 +8,8 @@ COPY build.gradle ./
 COPY settings.gradle ./
 COPY gradle.properties ./
 
+RUN chmod +x gradlew
+
 RUN ./gradlew dependencies --no-daemon
 
 COPY src ./src
