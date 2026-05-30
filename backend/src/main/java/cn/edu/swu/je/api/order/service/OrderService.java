@@ -29,46 +29,72 @@ public class OrderService {
     private final CoachMapper coachMapper;
     private final UserMapper userMapper;
 
-    
     @Transactional
-    public OrderResponse createOrder(Long taskId ,Long coachUserId){
+    public OrderResponse createOrder(Long taskId, Long coachUserId) {
+        // 1. 验证任务存在且状态为 OPEN
+        Task task = taskMapper.selectById(taskId);
+        if (task == null) {
+            throw new IllegalArgumentException("任务不存在");
+        }
+        if (task.getStatus() != TaskStatus.OPEN) {
+            throw new IllegalArgumentException("该任务已被接取或状态异常，当前状态: " + task.getStatus());
+        }
 
-        Task task =taskMapper.selectById(taskId);
-        if (task == null) throw new IllegalArgumentException("任务不存在");
-        if (task.getStatus() != TaskStatus.OPEN) throw new IllegalArgumentException("该任务不可接取");
-
+        // 2. 验证教练资质
         CoachProfile coach = coachMapper.selectByUserId(coachUserId);
-        if (coach == null) throw new IllegalArgumentException("教练档案不存在");
+        if (coach == null) {
+            throw new IllegalArgumentException("教练档案不存在，请先申请成为教练");
+        }
 
-        User user = userMapper.selectById(coachUserId);
-        coach.setUser(user);
+        // 3. 原子性更新任务状态（乐观锁 + 状态双重校验）
+        int updated = taskMapper.updateStatusWithVersion(
+                task.getId(),
+                TaskStatus.IN_PROGRESS.name(),
+                task.getVersion(),
+                TaskStatus.OPEN.name()
+        );
+        if (updated == 0) {
+            throw new IllegalStateException("任务已被其他教练接取，请刷新后重试");
+        }
 
-                Order order = Order.builder()
+        // 4. 创建订单
+        Order order = Order.builder()
                 .task(task)
                 .coach(coach)
                 .status(OrderStatus.UNPAID)
                 .amount(task.getBudget())
                 .build();
-
-        task.setStatus(TaskStatus.IN_PROGRESS);
-        int rows = taskMapper.updateWithVersion(task);
-        if (rows == 0) {
-            throw new IllegalStateException("任务已被其他教练接取或状态已变更");
-        }
         orderMapper.insert(order);
+
         return toResponse(order);
     }
 
     @Transactional
-    public OrderResponse completeOrder(Long orderId) {
+    public OrderResponse completeOrder(Long orderId, Long coachUserId) {
+        // 1. 验证订单存在且属于当前教练
         Order order = orderMapper.selectById(orderId);
-        if (order == null) throw new IllegalArgumentException("订单不存在");
+        if (order == null) {
+            throw new IllegalArgumentException("订单不存在");
+        }
+        if (!order.getCoach().getUser().getId().equals(coachUserId)) {
+            throw new IllegalArgumentException("无权操作此订单");
+        }
+        if (order.getStatus() != OrderStatus.UNPAID) {
+            throw new IllegalArgumentException("订单状态异常，无法完成");
+        }
+
+        // 2. 更新订单状态为已完成
         orderMapper.updateStatus(orderId, OrderStatus.COMPLETED.name());
 
+        // 3. 原子性更新任务状态
         Task task = order.getTask();
-        task.setStatus(TaskStatus.COMPLETED);
-        int rows = taskMapper.updateWithVersion(task);
-        if (rows == 0) {
+        int updated = taskMapper.updateStatusWithVersion(
+                task.getId(),
+                TaskStatus.COMPLETED.name(),
+                task.getVersion(),
+                TaskStatus.IN_PROGRESS.name()
+        );
+        if (updated == 0) {
             throw new IllegalStateException("任务状态已变更，无法完成");
         }
 

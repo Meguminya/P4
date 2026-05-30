@@ -60,10 +60,13 @@
       <main class="content">
         <section class="filter-bar">
           <div class="filter-tabs">
-            <button class="filter-tab" @click="filterStatus = ''">全部任务</button>
-            <button class="filter-tab active" @click="filterStatus = 'OPEN'">开放中</button>
-            <button class="filter-tab" @click="filterStatus = 'IN_PROGRESS'">进行中</button>
+            <button class="filter-tab" @click="filterStatus = ''; loadTasks()">全部任务</button>
+            <button class="filter-tab active" @click="filterStatus = 'OPEN'; loadTasks()">开放中</button>
+            <button class="filter-tab" @click="filterStatus = 'IN_PROGRESS'; loadTasks()">进行中</button>
           </div>
+          <button class="refresh-btn" @click="loadTasks" :class="{ spinning: loading }">
+            <span class="material-symbols-outlined">refresh</span>
+          </button>
         </section>
         <div v-if="loading" class="empty-state">
           <span class="material-symbols-outlined empty-icon">hourglass_top</span>
@@ -126,9 +129,14 @@ const filteredTasks = computed(() => {
   return tasks.value.filter(t => t.status === filterStatus.value)
 })
 
-onMounted(async () => {
+const loadTasks = async () => {
+  loading.value = true
   try {
-    const res = await getTasks({ size: 50 })
+    const params = { size: 50 }
+    if (filterStatus.value) {
+      params.status = filterStatus.value
+    }
+    const res = await getTasks(params)
     tasks.value = (res.success ? res.data : []) || []
     if (!res.success) {
       console.error('获取任务列表失败:', res.message)
@@ -138,6 +146,10 @@ onMounted(async () => {
   } finally {
     loading.value = false
   }
+}
+
+onMounted(() => {
+  loadTasks()
 })
 
 function handleLogout() {
@@ -190,8 +202,15 @@ function handleLogout() {
 .user-detail { display: flex; flex-direction: column; }
 .user-name { font-size: 14px; font-weight: 600; }
 .content { flex: 1; padding: 24px 40px 80px; }
-.filter-bar { margin-bottom: 24px; }
+.filter-bar { margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
 .filter-tabs { display: flex; gap: 8px; background: #f2f4f6; padding: 4px; border-radius: 12px; display: inline-flex; }
+.refresh-btn {
+  display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  border-radius: 50%; border: none; background: #f2f4f6; cursor: pointer; transition: all 0.3s;
+}
+.refresh-btn:hover { background: #e6e8ea; }
+.refresh-btn.spinning .material-symbols-outlined { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .filter-tab {
   padding: 10px 24px; border-radius: 8px; border: none; font-family: 'Lexend', sans-serif;
   font-size: 14px; font-weight: 500; color: #424655; cursor: pointer; transition: all 0.15s; background: transparent;

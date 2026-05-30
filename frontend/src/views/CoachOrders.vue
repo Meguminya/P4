@@ -99,13 +99,18 @@ onMounted(async () => {
 
 async function handleComplete(id) {
   try {
-    await completeOrder(id)
-    const res = await getMyOrders()
+    const res = await completeOrder(id)
     if (res.success) {
-      orders.value = res.data || []
+      const order = orders.value.find(o => o.id === id)
+      if (order) {
+        order.status = 'COMPLETED'
+      }
+    } else {
+      alert('完成订单失败：' + (res.message || '请重试'))
     }
   } catch (e) {
-    console.error('完成订单失败', e)
+    const errorMsg = e.response?.data?.message || e.response?.data?.msg || '网络异常'
+    alert('完成订单失败：' + errorMsg)
   }
 }
 

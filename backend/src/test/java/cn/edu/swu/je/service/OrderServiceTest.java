@@ -89,7 +89,7 @@ public class OrderServiceTest {
         coachMapper.insert(coach);
 
         OrderResponse created = orderService.createOrder(task.getId(), 2L);
-        OrderResponse completed = orderService.completeOrder(created.getId());
+        OrderResponse completed = orderService.completeOrder(created.getId(), 2L);
         assertNotNull(completed);
         assertEquals("COMPLETED", completed.getStatus());
     }

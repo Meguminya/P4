@@ -69,14 +69,25 @@ onMounted(async () => {
 
 async function handleAccept() {
   accepting.value = true
+  message.value = ''
+  msgType.value = ''
   try {
-    await createOrder(task.value.id)
-    message.value = '接单成功！'
-    msgType.value = 'success'
-    task.value.status = 'IN_PROGRESS'
-    statusText.value = '进行中'
+    const res = await createOrder(task.value.id)
+    if (res.success) {
+      message.value = '接单成功！任务已进入进行中状态'
+      msgType.value = 'success'
+      task.value.status = 'IN_PROGRESS'
+      statusText.value = '进行中'
+      setTimeout(() => {
+        router.push('/coach/orders')
+      }, 1500)
+    } else {
+      message.value = '接单失败：' + (res.message || '请重试')
+      msgType.value = 'error'
+    }
   } catch (e) {
-    message.value = '接单失败：' + (e.response?.data?.message || '请重试')
+    const errorMsg = e.response?.data?.message || e.response?.data?.msg || '网络异常，请重试'
+    message.value = '接单失败：' + errorMsg
     msgType.value = 'error'
   } finally {
     accepting.value = false

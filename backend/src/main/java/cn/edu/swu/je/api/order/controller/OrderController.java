@@ -27,18 +27,23 @@ public class OrderController {
     public ApiResponse<OrderResponse> createOrder(@RequestParam Long taskId,
                                                    @RequestHeader("X-User-Id") Long coachUserId) {
         try {
-            return ApiResponse.success("Order created successfully", orderService.createOrder(taskId, coachUserId));
+            return ApiResponse.success("接单成功", orderService.createOrder(taskId, coachUserId));
         } catch (IllegalArgumentException e) {
             return ApiResponse.error(400, e.getMessage());
+        } catch (IllegalStateException e) {
+            return ApiResponse.error(409, e.getMessage());
         }
     }
 
     @PutMapping("/{id}/complete")
-    public ApiResponse<OrderResponse> completeOrder(@PathVariable Long id) {
+    public ApiResponse<OrderResponse> completeOrder(@PathVariable Long id,
+                                                     @RequestHeader("X-User-Id") Long coachUserId) {
         try {
-            return ApiResponse.success("Order completed successfully", orderService.completeOrder(id));
+            return ApiResponse.success("订单已完成", orderService.completeOrder(id, coachUserId));
         } catch (IllegalArgumentException e) {
             return ApiResponse.error(400, e.getMessage());
+        } catch (IllegalStateException e) {
+            return ApiResponse.error(409, e.getMessage());
         }
     }
 

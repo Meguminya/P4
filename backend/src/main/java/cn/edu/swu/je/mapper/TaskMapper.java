@@ -19,10 +19,13 @@ public interface TaskMapper {
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insert(Task task);
 
-    // 更新任务（带乐观锁version，防止并发冲突）
-    @Update("UPDATE tasks SET title = #{title}, description = #{description}, status = #{status}, " +
-            "version = version + 1, updated_at = CURRENT_TIMESTAMP WHERE id = #{id} AND version = #{version}")
-    int updateWithVersion(Task task);
+    // 更新任务状态（带乐观锁，原子操作）
+    @Update("UPDATE tasks SET status = #{status}, version = version + 1, updated_at = CURRENT_TIMESTAMP " +
+            "WHERE id = #{id} AND version = #{version} AND status = #{expectedStatus}")
+    int updateStatusWithVersion(@Param("id") Long id,
+                                @Param("status") String status,
+                                @Param("version") Integer version,
+                                @Param("expectedStatus") String expectedStatus);
 
     // 仅更新任务状态（用于审核流程）
     @Update("UPDATE tasks SET status = #{status}, updated_at = CURRENT_TIMESTAMP WHERE id = #{id}")
