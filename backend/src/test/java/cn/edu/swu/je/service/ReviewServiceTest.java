@@ -15,6 +15,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.concurrent.atomic.AtomicLong;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
@@ -28,7 +30,10 @@ class ReviewServiceTest {
     @Autowired private UserMapper userMapper;
     @Autowired private TaskMapper taskMapper;
 
+    private final AtomicLong coachCounter = new AtomicLong(3);
+
     private Order createTestOrder() {
+        long coachUserId = coachCounter.getAndIncrement();
         Task task = Task.builder()
                 .publisher(userMapper.selectById(1L))
                 .title("测试任务").type(TaskType.FITNESS_GUIDE)
@@ -36,7 +41,7 @@ class ReviewServiceTest {
         taskMapper.insert(task);
 
         CoachProfile coach = CoachProfile.builder()
-                .user(userMapper.selectById(2L))
+                .user(userMapper.selectById(coachUserId))
                 .expertise("YOGA").status(CoachStatus.ACTIVE).build();
         coachMapper.insert(coach);
 
