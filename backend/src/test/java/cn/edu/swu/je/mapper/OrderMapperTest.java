@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 
+import cn.edu.swu.je.enums.CoachStatus;
 import cn.edu.swu.je.enums.OrderStatus;
 import cn.edu.swu.je.enums.TaskStatus;
 import cn.edu.swu.je.enums.TaskType;
@@ -34,22 +35,16 @@ public class OrderMapperTest {
     private Task createOpenTask() {
         Task task = Task.builder()
                 .publisher(userMapper.selectById(1L))
-                .title("测试任务")
-                .type(TaskType.FITNESS_GUIDE)
-                .budget(new BigDecimal("100"))
-                .status(TaskStatus.OPEN)
-                .build();
+                .title("测试任务").type(TaskType.FITNESS_GUIDE)
+                .budget(new BigDecimal("100")).status(TaskStatus.OPEN).build();
         taskMapper.insert(task);
         return task;
     }
 
-    private CoachProfile createCoach() {
-        User user = userMapper.selectById(2L);
+    private CoachProfile createCoach(Long userId) {
+        User user = userMapper.selectById(userId);
         CoachProfile coach = CoachProfile.builder()
-                .user(user)
-                .expertise("YOGA")
-                .status(cn.edu.swu.je.enums.CoachStatus.ACTIVE)
-                .build();
+                .user(user).expertise("YOGA").status(CoachStatus.ACTIVE).build();
         coachMapper.insert(coach);
         return coach;
     }
@@ -57,14 +52,10 @@ public class OrderMapperTest {
     @Test
     void testInsert() {
         Task task = createOpenTask();
-        CoachProfile coach = createCoach();
-
+        CoachProfile coach = createCoach(3L);
         Order order = Order.builder()
-                .task(task)
-                .coach(coach)
-                .status(OrderStatus.UNPAID)
-                .amount(task.getBudget())
-                .build();
+                .task(task).coach(coach).status(OrderStatus.UNPAID)
+                .amount(task.getBudget()).build();
         int result = orderMapper.insert(order);
         assertEquals(1, result);
         assertNotNull(order.getId());
@@ -73,13 +64,10 @@ public class OrderMapperTest {
     @Test
     void testSelectByTaskId() {
         Task task = createOpenTask();
-        CoachProfile coach = createCoach();
-
+        CoachProfile coach = createCoach(4L);
         Order order = Order.builder()
-                .task(task).coach(coach)
-                .status(OrderStatus.UNPAID)
-                .amount(new BigDecimal("100"))
-                .build();
+                .task(task).coach(coach).status(OrderStatus.UNPAID)
+                .amount(new BigDecimal("100")).build();
         orderMapper.insert(order);
 
         Order found = orderMapper.selectByTaskId(task.getId());
@@ -91,7 +79,7 @@ public class OrderMapperTest {
     void testSelectByCoachId() {
         Task task1 = createOpenTask();
         Task task2 = createOpenTask();
-        CoachProfile coach = createCoach();
+        CoachProfile coach = createCoach(3L);
 
         orderMapper.insert(Order.builder().task(task1).coach(coach).status(OrderStatus.UNPAID).amount(new BigDecimal("100")).build());
         orderMapper.insert(Order.builder().task(task2).coach(coach).status(OrderStatus.UNPAID).amount(new BigDecimal("200")).build());
@@ -103,13 +91,10 @@ public class OrderMapperTest {
     @Test
     void testUpdateStatus() {
         Task task = createOpenTask();
-        CoachProfile coach = createCoach();
-
+        CoachProfile coach = createCoach(4L);
         Order order = Order.builder()
-                .task(task).coach(coach)
-                .status(OrderStatus.UNPAID)
-                .amount(new BigDecimal("100"))
-                .build();
+                .task(task).coach(coach).status(OrderStatus.UNPAID)
+                .amount(new BigDecimal("100")).build();
         orderMapper.insert(order);
 
         orderMapper.updateStatus(order.getId(), OrderStatus.COMPLETED.name());
@@ -117,5 +102,4 @@ public class OrderMapperTest {
         Order found = orderMapper.selectById(order.getId());
         assertEquals("COMPLETED", found.getStatus().name());
     }
-
 }

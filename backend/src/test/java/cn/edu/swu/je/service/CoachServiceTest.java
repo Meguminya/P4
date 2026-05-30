@@ -17,8 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @ActiveProfiles("test")
 class CoachServiceTest {
 
-    @Autowired
-    private CoachService coachService;
+    @Autowired private CoachService coachService;
 
     @Test
     void testApplyCoach() {
@@ -26,7 +25,7 @@ class CoachServiceTest {
         request.setBio("5年篮球教学经验");
         request.setExpertise("BASKETBALL");
 
-        CoachResponse response = coachService.applyCoach(2L, request);
+        CoachResponse response = coachService.applyCoach(3L, request);
         assertNotNull(response);
         assertEquals("PENDING", response.getStatus());
     }
@@ -35,9 +34,9 @@ class CoachServiceTest {
     void testGetProfile() {
         CoachApplyRequest request = new CoachApplyRequest();
         request.setExpertise("YOGA");
-        coachService.applyCoach(2L, request);
+        coachService.applyCoach(4L, request);
 
-        CoachResponse response = coachService.getProfile(2L);
+        CoachResponse response = coachService.getProfile(4L);
         assertNotNull(response);
         assertEquals("YOGA", response.getExpertise());
     }

@@ -28,37 +28,33 @@ import cn.edu.swu.je.model.Task;
 @ActiveProfiles("test")
 public class OrderServiceTest {
 
-    @Autowired
-    private OrderService orderService;
+    @Autowired private OrderService orderService;
+    @Autowired private TaskMapper taskMapper;
+    @Autowired private CoachMapper coachMapper;
+    @Autowired private UserMapper userMapper;
 
-    @Autowired
-    private TaskMapper taskMapper;
+    private Task createOpenTask() {
+        Task task = Task.builder()
+                .publisher(userMapper.selectById(1L))
+                .title("测试任务").type(TaskType.FITNESS_GUIDE)
+                .budget(new BigDecimal("100")).status(TaskStatus.OPEN).build();
+        taskMapper.insert(task);
+        return task;
+    }
 
-    @Autowired
-    private CoachMapper coachMapper;
-
-    @Autowired
-    private UserMapper userMapper;
+    private CoachProfile createCoach(Long userId) {
+        CoachProfile coach = CoachProfile.builder()
+                .user(userMapper.selectById(userId))
+                .expertise("YOGA").status(CoachStatus.ACTIVE).build();
+        coachMapper.insert(coach);
+        return coach;
+    }
 
     @Test
     void testCreateOrder_Success() {
-        Task task = Task.builder()
-                .publisher(userMapper.selectById(1L))
-                .title("测试任务")
-                .type(TaskType.FITNESS_GUIDE)
-                .budget(new BigDecimal("100"))
-                .status(TaskStatus.OPEN)
-                .build();
-        taskMapper.insert(task);
-
-        CoachProfile coach = CoachProfile.builder()
-                .user(userMapper.selectById(2L))
-                .expertise("YOGA")
-                .status(CoachStatus.ACTIVE)
-                .build();
-        coachMapper.insert(coach);
-
-        OrderResponse response = orderService.createOrder(task.getId(), 2L);
+        Task task = createOpenTask();
+        createCoach(3L);
+        OrderResponse response = orderService.createOrder(task.getId(), 3L);
         assertNotNull(response);
         assertEquals("测试任务", response.getTaskTitle());
         assertNotNull(response.getId());
@@ -72,48 +68,20 @@ public class OrderServiceTest {
 
     @Test
     void testCompleteOrder() {
-        Task task = Task.builder()
-                .publisher(userMapper.selectById(1L))
-                .title("完成任务测试")
-                .type(TaskType.FITNESS_GUIDE)
-                .budget(new BigDecimal("200"))
-                .status(TaskStatus.OPEN)
-                .build();
-        taskMapper.insert(task);
-
-        CoachProfile coach = CoachProfile.builder()
-                .user(userMapper.selectById(2L))
-                .expertise("RUNNING")
-                .status(CoachStatus.ACTIVE)
-                .build();
-        coachMapper.insert(coach);
-
-        OrderResponse created = orderService.createOrder(task.getId(), 2L);
-        OrderResponse completed = orderService.completeOrder(created.getId(), 2L);
+        Task task = createOpenTask();
+        createCoach(4L);
+        OrderResponse created = orderService.createOrder(task.getId(), 4L);
+        OrderResponse completed = orderService.completeOrder(created.getId(), 4L);
         assertNotNull(completed);
         assertEquals("COMPLETED", completed.getStatus());
     }
 
     @Test
     void testGetOrdersByCoach() {
-        Task task = Task.builder()
-                .publisher(userMapper.selectById(1L))
-                .title("订单查询测试")
-                .type(TaskType.FITNESS_GUIDE)
-                .budget(new BigDecimal("150"))
-                .status(TaskStatus.OPEN)
-                .build();
-        taskMapper.insert(task);
-
-        CoachProfile coach = CoachProfile.builder()
-                .user(userMapper.selectById(2L))
-                .expertise("BASKETBALL")
-                .status(CoachStatus.ACTIVE)
-                .build();
-        coachMapper.insert(coach);
-
-        orderService.createOrder(task.getId(), 2L);
-        var orders = orderService.getOrdersByCoach(2L);
+        Task task = createOpenTask();
+        createCoach(3L);
+        orderService.createOrder(task.getId(), 3L);
+        var orders = orderService.getOrdersByCoach(3L);
         assertNotNull(orders);
         assertFalse(orders.isEmpty());
     }
