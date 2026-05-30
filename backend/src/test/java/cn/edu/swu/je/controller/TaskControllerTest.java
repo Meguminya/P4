@@ -10,7 +10,10 @@ import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
 
 import cn.edu.swu.je.api.tasks.controller.TaskController;
 import cn.edu.swu.je.api.tasks.dto.request.TaskCreateRequest;
@@ -21,6 +24,7 @@ import cn.edu.swu.je.common.ApiResponse;
 
 @SpringBootTest
 @Transactional
+@ActiveProfiles("test")
 public class TaskControllerTest {
 
         @Autowired

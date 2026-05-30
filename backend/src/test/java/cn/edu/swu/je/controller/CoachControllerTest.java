@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 import cn.edu.swu.je.api.coaches.controller.CoachController;
 import cn.edu.swu.je.api.coaches.dto.request.CoachApplyRequest;
@@ -14,6 +15,7 @@ import jakarta.transaction.Transactional;
 
 @SpringBootTest
 @Transactional
+@ActiveProfiles("test")
 class CoachControllerTest {
     @Autowired private CoachController coachController;
 

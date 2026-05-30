@@ -8,7 +8,10 @@ import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
 
 import cn.edu.swu.je.enums.OrderStatus;
 import cn.edu.swu.je.enums.TaskStatus;
@@ -20,6 +23,7 @@ import cn.edu.swu.je.model.User;
 
 @SpringBootTest
 @Transactional
+@ActiveProfiles("test")
 public class OrderMapperTest {
     
     @Autowired private OrderMapper orderMapper;
