@@ -1,5 +1,9 @@
 package cn.edu.swu.je.mapper;
 
+import cn.edu.swu.je.enums.CoachStatus;
+import cn.edu.swu.je.enums.OrderStatus;
+import cn.edu.swu.je.enums.TaskStatus;
+import cn.edu.swu.je.enums.TaskType;
 import cn.edu.swu.je.model.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,10 +24,29 @@ public class ReviewMapperTest {
     @Autowired private OrderMapper orderMapper;
     @Autowired private CoachMapper coachMapper;
     @Autowired private UserMapper userMapper;
+    @Autowired private TaskMapper taskMapper;
+
+    private Order createTestOrder() {
+        Task task = Task.builder()
+                .publisher(userMapper.selectById(1L))
+                .title("测试任务").type(TaskType.FITNESS_GUIDE)
+                .status(TaskStatus.OPEN).build();
+        taskMapper.insert(task);
+
+        CoachProfile coach = CoachProfile.builder()
+                .user(userMapper.selectById(2L))
+                .expertise("YOGA").status(CoachStatus.ACTIVE).build();
+        coachMapper.insert(coach);
+
+        Order order = Order.builder()
+                .task(task).coach(coach).status(OrderStatus.COMPLETED).build();
+        orderMapper.insert(order);
+        return order;
+    }
 
     @Test
     void testInsert() {
-        Order order = orderMapper.selectById(1L);
+        Order order = createTestOrder();
         Review review = Review.builder()
                 .order(order).reviewer(userMapper.selectById(1L))
                 .coach(order.getCoach()).rating(5).content("好").build();
@@ -33,7 +56,7 @@ public class ReviewMapperTest {
 
     @Test
     void testSelectByCoachId() {
-        Order order = orderMapper.selectById(1L);
+        Order order = createTestOrder();
         Review review = Review.builder()
                 .order(order).reviewer(userMapper.selectById(1L))
                 .coach(order.getCoach()).rating(4).content("不错").build();
@@ -45,7 +68,7 @@ public class ReviewMapperTest {
 
     @Test
     void testGetAverageRating() {
-        Order order = orderMapper.selectById(1L);
+        Order order = createTestOrder();
         Review review = Review.builder()
                 .order(order).reviewer(userMapper.selectById(1L))
                 .coach(order.getCoach()).rating(5).content("测试").build();
