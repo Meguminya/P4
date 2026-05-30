@@ -40,6 +40,17 @@
         ORDER BY t.created_at DESC
     </select>
 
+    <!-- 查询某个用户作为教练接取的所有任务（通过 orders 关联） -->
+    <select id="selectByCoachUserId" resultMap="TaskWithPublisherMap">
+        SELECT t.*, u.id AS user_id, u.username
+        FROM tasks t
+        LEFT JOIN users u ON t.publisher_id = u.id
+        INNER JOIN orders o ON o.task_id = t.id
+        INNER JOIN coach_profiles c ON o.coach_id = c.id
+        WHERE c.user_id = #{userId}
+        ORDER BY t.created_at DESC
+    </select>
+
     <!-- 多条件筛选任务（支持分类、类型、预算范围、状态，带分页） -->
     <select id="selectByFilters" resultMap="TaskWithPublisherMap">
         SELECT t.*, u.id AS user_id, u.username

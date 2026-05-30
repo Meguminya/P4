@@ -85,7 +85,11 @@ const statusMap = {
 onMounted(async () => {
   try {
     const res = await getMyOrders()
-    orders.value = res.data || []
+    if (res.success) {
+      orders.value = res.data || []
+    } else {
+      console.error('获取订单列表失败:', res.message)
+    }
   } catch (e) {
     console.error('获取订单列表失败', e)
   } finally {
@@ -97,7 +101,9 @@ async function handleComplete(id) {
   try {
     await completeOrder(id)
     const res = await getMyOrders()
-    orders.value = res.data || []
+    if (res.success) {
+      orders.value = res.data || []
+    }
   } catch (e) {
     console.error('完成订单失败', e)
   }

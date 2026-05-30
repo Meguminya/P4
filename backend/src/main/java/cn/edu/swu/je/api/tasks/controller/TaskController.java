@@ -7,6 +7,8 @@ import cn.edu.swu.je.common.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 
 @RestController
@@ -28,14 +30,22 @@ public class TaskController {
 
     @GetMapping("/{id}")
     public ApiResponse<TaskResponse> getTaskById(@PathVariable Long id) {
-        TaskResponse response = taskService.getTaskById(id);
-        return ApiResponse.success("查询成功", response);
+        try {
+            TaskResponse response = taskService.getTaskById(id);
+            return ApiResponse.success("查询成功", response);
+        } catch (IllegalArgumentException e) {
+            return ApiResponse.error(400, e.getMessage());
+        }
     }
 
     @GetMapping("/my")
     public ApiResponse<List<TaskResponse>> getMyTasks(@RequestHeader("X-User-Id") Long userId) {
-        List<TaskResponse> tasks = taskService.getTasksByPublisherId(userId);
-        return ApiResponse.success("查询成功", tasks);
+        List<TaskResponse> published = taskService.getTasksByPublisherId(userId);
+        List<TaskResponse> accepted = taskService.getTasksByCoachUserId(userId);
+        LinkedHashSet<TaskResponse> merged = new LinkedHashSet<>();
+        merged.addAll(published);
+        merged.addAll(accepted);
+        return ApiResponse.success("查询成功", new ArrayList<>(merged));
     }
 
     @GetMapping

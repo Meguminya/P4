@@ -1,5 +1,6 @@
 package cn.edu.swu.je.api.order.service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -76,7 +77,7 @@ public class OrderService {
 
     public List<OrderResponse> getOrdersByCoach(Long coachUserId) {
         CoachProfile coach = coachMapper.selectByUserId(coachUserId);
-        if (coach == null) throw new IllegalArgumentException("教练档案不存在");
+        if (coach == null) return Collections.emptyList();
         return orderMapper.selectByCoachId(coach.getId()).stream()
                 .map(this::toResponse).collect(Collectors.toList());
     }

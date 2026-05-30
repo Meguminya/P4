@@ -60,8 +60,8 @@
       <main class="content">
         <section class="filter-bar">
           <div class="filter-tabs">
-            <button class="filter-tab active" @click="filterStatus = ''">全部任务</button>
-            <button class="filter-tab" @click="filterStatus = 'OPEN'">开放中</button>
+            <button class="filter-tab" @click="filterStatus = ''">全部任务</button>
+            <button class="filter-tab active" @click="filterStatus = 'OPEN'">开放中</button>
             <button class="filter-tab" @click="filterStatus = 'IN_PROGRESS'">进行中</button>
           </div>
         </section>
@@ -118,7 +118,7 @@ import { getTasks } from '../api/index'
 const router = useRouter()
 const tasks = ref([])
 const loading = ref(true)
-const filterStatus = ref('')
+const filterStatus = ref('OPEN')
 const username = ref(localStorage.getItem('token') ? '用户' : '')
 
 const filteredTasks = computed(() => {

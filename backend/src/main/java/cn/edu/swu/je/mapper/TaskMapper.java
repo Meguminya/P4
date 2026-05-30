@@ -21,7 +21,7 @@ public interface TaskMapper {
 
     // 更新任务（带乐观锁version，防止并发冲突）
     @Update("UPDATE tasks SET title = #{title}, description = #{description}, status = #{status}, " +
-            "updated_at = CURRENT_TIMESTAMP WHERE id = #{id} AND version = #{version}")
+            "version = version + 1, updated_at = CURRENT_TIMESTAMP WHERE id = #{id} AND version = #{version}")
     int updateWithVersion(Task task);
 
     // 仅更新任务状态（用于审核流程）
@@ -30,6 +30,9 @@ public interface TaskMapper {
 
     // 查询某个用户发布的所有任务（SQL在TaskMapper.xml中）
     List<Task> selectByPublisherId(@Param("publisherId") Long publisherId);
+
+    // 查询某个用户作为教练接取的所有任务（SQL在TaskMapper.xml中）
+    List<Task> selectByCoachUserId(@Param("userId") Long userId);
 
     // 多条件筛选+分页查询（SQL在TaskMapper.xml中）
     List<Task> selectByFilters(@Param("category") String category,
