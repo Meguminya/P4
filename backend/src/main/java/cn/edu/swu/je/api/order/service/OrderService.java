@@ -45,6 +45,8 @@ public class OrderService {
         if (coach == null) {
             throw new IllegalArgumentException("教练档案不存在，请先申请成为教练");
         }
+        User coachUser = userMapper.selectById(coachUserId);
+        coach.setUser(coachUser);
 
         // 3. 原子性更新任务状态（乐观锁 + 状态双重校验）
         int updated = taskMapper.updateStatusWithVersion(
@@ -76,7 +78,8 @@ public class OrderService {
         if (order == null) {
             throw new IllegalArgumentException("订单不存在");
         }
-        if (!order.getCoach().getUser().getId().equals(coachUserId)) {
+        if (order.getCoach() == null || order.getCoach().getUser() == null ||
+                !order.getCoach().getUser().getId().equals(coachUserId)) {
             throw new IllegalArgumentException("无权操作此订单");
         }
         if (order.getStatus() != OrderStatus.UNPAID) {
@@ -114,7 +117,8 @@ public class OrderService {
         resp.setTaskId(order.getTask().getId());
         resp.setTaskTitle(order.getTask().getTitle());
         resp.setCoachId(order.getCoach().getId());
-        resp.setCoachName(order.getCoach().getUser().getUsername());
+        resp.setCoachName(order.getCoach().getUser() != null ?
+                order.getCoach().getUser().getUsername() : null);
         resp.setStatus(order.getStatus().name());
         resp.setAmount(order.getAmount());
         resp.setCreatedAt(order.getCreatedAt());
