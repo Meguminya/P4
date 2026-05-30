@@ -61,3 +61,7 @@ INSERT INTO tasks (publisher_id, title, description, category, type, budget, loc
 (1, '静安体育中心 - 羽毛球实战对练', '寻求水平在 4.0 以上的球友进行高强度实战训练，需自带球拍，场地费由发布者承担。', 'BASKETBALL', 'FITNESS_GUIDE', 150.00, '静安体育中心', 'OPEN'),
 (1, '周末奥森公园核心训练营', '组织一次户外核心力量训练，包含热身、力量训练、拉伸放松，适合中级健身爱好者。', 'YOGA', 'FITNESS_GUIDE', 200.00, '奥林匹克森林公园', 'OPEN'),
 (1, '社区广场舞公益教学', '为社区中老年人提供广场舞教学，每周两次，每次1小时，公益性质。', 'TAIJI', 'CHARITY_WORK', NULL, '浦东新区世纪公园', 'OPEN');
+
+-- 测试教练与订单数据
+INSERT INTO coach_profiles (user_id, level_id, bio, expertise, status) VALUES (2, 1, '测试教练', 'YOGA', 'ACTIVE');
+INSERT INTO orders (task_id, coach_id, status, amount) VALUES (1, 1, 'COMPLETED', 280.00);
