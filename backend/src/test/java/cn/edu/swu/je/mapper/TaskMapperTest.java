@@ -7,6 +7,7 @@ import cn.edu.swu.je.model.User;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
@@ -17,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 // @Transactional 保证每个测试结束后自动回滚，不会污染数据库
 @SpringBootTest
 @Transactional
+@ActiveProfiles("test")
 class TaskMapperTest {
 
     @Autowired

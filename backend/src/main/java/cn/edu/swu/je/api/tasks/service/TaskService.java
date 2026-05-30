@@ -81,8 +81,15 @@ public class TaskService {
                 .collect(Collectors.toList());
     }
 
+    public List<TaskResponse> getTasksByCoachUserId(Long userId) {
+        return taskMapper.selectByCoachUserId(userId).stream()
+                .map(this::toResponse)
+                .collect(Collectors.toList());
+    }
+
     public List<TaskResponse> getTasksByFilters(String category, String type, String status, int offset, int size) {
-        return taskMapper.selectByFilters(category, type, null, null, status, offset, size).stream()
+        String effectiveStatus = (status != null && !status.isBlank()) ? status : TaskStatus.OPEN.name();
+        return taskMapper.selectByFilters(category, type, null, null, effectiveStatus, offset, size).stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
     }

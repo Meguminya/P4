@@ -7,7 +7,10 @@ import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
 
 import cn.edu.swu.je.api.order.service.OrderService;
 import cn.edu.swu.je.api.order.dto.response.OrderResponse;
@@ -22,6 +25,7 @@ import cn.edu.swu.je.model.Task;
 
 @SpringBootTest
 @Transactional
+@ActiveProfiles("test")
 public class OrderServiceTest {
 
     @Autowired
@@ -85,7 +89,7 @@ public class OrderServiceTest {
         coachMapper.insert(coach);
 
         OrderResponse created = orderService.createOrder(task.getId(), 2L);
-        OrderResponse completed = orderService.completeOrder(created.getId());
+        OrderResponse completed = orderService.completeOrder(created.getId(), 2L);
         assertNotNull(completed);
         assertEquals("COMPLETED", completed.getStatus());
     }

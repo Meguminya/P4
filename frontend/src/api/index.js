@@ -72,7 +72,9 @@ export function createOrder(taskId) {
 }
 
 export function completeOrder(id) {
-  return api.put(`/order/${id}/complete`)
+  return api.put(`/order/${id}/complete`, null, {
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
 }
 
 export function getMyOrders() {
