@@ -123,8 +123,8 @@ public class OrderServiceTest {
 
     @Test
     void testCompleteCharityOrderRewardsPointsWithoutRevenue() {
-        Long bronzeId = jdbcTemplate.queryForObject("SELECT id FROM coach_levels WHERE name = ?", Long.class, "青铜");
-        Long silverId = jdbcTemplate.queryForObject("SELECT id FROM coach_levels WHERE name = ?", Long.class, "白银");
+        Long bronzeId = jdbcTemplate.queryForObject("SELECT id FROM coach_levels WHERE points_threshold = ?", Long.class, 0);
+        Long silverId = jdbcTemplate.queryForObject("SELECT id FROM coach_levels WHERE points_threshold = ?", Long.class, 100);
         Task task = Task.builder().publisher(userMapper.selectById(1L)).title("公益任务测试").type(TaskType.CHARITY_WORK).status(TaskStatus.OPEN).build();
         taskMapper.insert(task);
         coachMapper.insert(CoachProfile.builder().user(userMapper.selectById(2L)).level(CoachLevel.builder().id(bronzeId).build()).expertise("CHARITY").status(CoachStatus.ACTIVE).totalPoints(60).build());
@@ -140,8 +140,8 @@ public class OrderServiceTest {
 
     @Test
     void testCompletePaidOrderCreatesRevenueAndRecomputesLevel() {
-        Long bronzeId = jdbcTemplate.queryForObject("SELECT id FROM coach_levels WHERE name = ?", Long.class, "青铜");
-        Long silverId = jdbcTemplate.queryForObject("SELECT id FROM coach_levels WHERE name = ?", Long.class, "白银");
+        Long bronzeId = jdbcTemplate.queryForObject("SELECT id FROM coach_levels WHERE points_threshold = ?", Long.class, 0);
+        Long silverId = jdbcTemplate.queryForObject("SELECT id FROM coach_levels WHERE points_threshold = ?", Long.class, 100);
         Task task = Task.builder().publisher(userMapper.selectById(1L)).title("有偿任务测试").type(TaskType.FITNESS_GUIDE).budget(new BigDecimal("200.00")).status(TaskStatus.OPEN).build();
         taskMapper.insert(task);
         coachMapper.insert(CoachProfile.builder().user(userMapper.selectById(2L)).level(CoachLevel.builder().id(bronzeId).build()).expertise("RUNNING").status(CoachStatus.ACTIVE).totalPoints(95).build());
