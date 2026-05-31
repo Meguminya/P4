@@ -52,4 +52,13 @@ public interface TaskMapper {
                        @Param("minBudget") BigDecimal minBudget,
                        @Param("maxBudget") BigDecimal maxBudget,
                        @Param("status") String status);
+
+    @Select("<script>" +
+            "SELECT * FROM tasks WHERE 1=1" +
+            "<if test='status != null'> AND status = #{status}</if>" +
+            " ORDER BY created_at DESC LIMIT #{limit} OFFSET #{offset}" +
+            "</script>")
+    List<Task> selectAll(@Param("status") String status,
+                         @Param("offset") int offset,
+                         @Param("limit") int limit);
 }
