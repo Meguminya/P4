@@ -185,6 +185,21 @@ ls -la
 
 ---
 
+cd /opt/projects/demo
+
+# 拉取最新代码
+git pull
+
+cd /opt/projects/demo/backend
+./gradlew bootJar
+
+# 停掉旧进程，启动新版本
+java -jar build/libs/backend-0.0.1-SNAPSHOT.jar --spring.profiles.active=mysql
+cd /opt/projects/demo/frontend
+npm run build
+
+
+
 ## 五、启动项目
 
 ### 5.1 执行启动命令
