@@ -9,8 +9,7 @@ services:
     volumes:
       - h2-data:/app/data
     environment:
-      - SPRING_SQL_INIT_MODE=always
-      - SPRING_SQL_INIT_CONTINUE_ON_ERROR=true
+      - TZ=Asia/Shanghai
     restart: unless-stopped
     networks:
       - app-network
