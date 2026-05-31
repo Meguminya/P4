@@ -83,4 +83,20 @@ export function getMyOrders() {
   })
 }
 
+export function createReview(data) {
+  return api.post('/reviews', data, {
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
+}
+
+export function getOrderReviews(orderId) {
+  return api.get(`/reviews/order/${orderId}`)
+}
+
+export function getMyReviews() {
+  return api.get('/reviews/my', {
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
+}
+
 export default api
