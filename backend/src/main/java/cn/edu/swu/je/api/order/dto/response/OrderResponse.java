@@ -19,6 +19,12 @@ public class OrderResponse {
     @Schema(description = "任务标题")
     private String taskTitle;
 
+    @Schema(description = "发布者用户ID")
+    private Long publisherId;
+
+    @Schema(description = "发布者用户名")
+    private String publisherName;
+
     @Schema(description = "教练ID")
     private Long coachId;
 

@@ -124,13 +124,25 @@ public class OrderService {
 
     private OrderResponse toResponse(Order order) {
         OrderResponse resp = new OrderResponse();
+        if (order == null) return resp;
         resp.setId(order.getId());
-        resp.setTaskId(order.getTask().getId());
-        resp.setTaskTitle(order.getTask().getTitle());
-        resp.setCoachId(order.getCoach().getId());
-        resp.setCoachName(order.getCoach().getUser() != null ?
-                order.getCoach().getUser().getUsername() : null);
-        resp.setStatus(order.getStatus().name());
+
+        if (order.getTask() != null) {
+            resp.setTaskId(order.getTask().getId());
+            resp.setTaskTitle(order.getTask().getTitle());
+            if (order.getTask().getPublisher() != null) {
+                resp.setPublisherId(order.getTask().getPublisher().getId());
+                resp.setPublisherName(order.getTask().getPublisher().getUsername());
+            }
+        }
+
+        if (order.getCoach() != null) {
+            resp.setCoachId(order.getCoach().getId());
+            resp.setCoachName(order.getCoach().getUser() != null ?
+                    order.getCoach().getUser().getUsername() : null);
+        }
+
+        resp.setStatus(order.getStatus() != null ? order.getStatus().name() : null);
         resp.setAmount(order.getAmount());
         resp.setCreatedAt(order.getCreatedAt());
         return resp;

@@ -3,43 +3,55 @@
     <template #topbar-right>
       <div class="header-avatar" @click="$router.push('/profile')">{{ username.charAt(0).toUpperCase() }}</div>
     </template>
+
     <div v-if="loading" class="empty-state">
       <span class="material-symbols-outlined empty-icon">hourglass_top</span>
       <p>加载中...</p>
     </div>
+
     <div v-else-if="orders.length === 0" class="empty-state">
       <span class="material-symbols-outlined empty-icon">receipt_long</span>
       <p>暂无订单</p>
       <button class="create-btn" @click="$router.push('/')">去任务广场发布任务</button>
     </div>
+
     <div v-else class="order-list">
-      <div v-for="order in orders" :key="order.id" class="order-card">
+      <div v-for="order in orders" :key="order.id ? order.id : ('task-' + order.taskId)" class="order-card">
         <div class="order-header">
           <span class="order-status" :class="order.status">{{ statusMap[order.status] || order.status }}</span>
-          <span class="order-date">{{ order.createdAt ? order.createdAt.substring(0, 10) : '' }}</span>
+          <span class="order-date">{{ order.createdAt ? (order.createdAt.substring(0, 10)) : '' }}</span>
         </div>
+
         <h3 class="order-title">{{ order.taskTitle }}</h3>
+
         <div class="order-meta">
           <div class="order-amount" v-if="order.amount">
             <span class="meta-label">报酬</span>
             <span class="meta-value">¥{{ order.amount }}</span>
           </div>
+
           <div class="order-coach" v-if="order.coachName">
             <span class="meta-label">教练</span>
             <span class="meta-value coach-name">{{ order.coachName }}</span>
           </div>
+
+          <div class="order-publisher" v-if="order.publisherName">
+            <span class="meta-label">发布者</span>
+            <span class="meta-value">{{ order.publisherName }}</span>
+          </div>
         </div>
 
-        <div v-if="order.status === 'COMPLETED'" class="review-section">
+        <!-- 只有真实订单 (存在 order.id) 才能被评价 -->
+        <div v-if="order.id && order.status === 'COMPLETED'" class="review-section">
           <div v-if="!order.reviewed" class="review-form">
             <div class="review-form-title">评价教练</div>
             <div class="stars">
               <span v-for="n in 5" :key="n"
-                class="star" :class="{ active: n <= reviewForms[order.id].rating }"
-                @click="reviewForms[order.id].rating = n">★</span>
+                class="star" :class="{ active: n <= (reviewForms[order.id] ? reviewForms[order.id].rating : 0) }"
+                @click="(reviewForms[order.id] || (reviewForms[order.id] = { rating: 0, comment: '' })).rating = n">★</span>
             </div>
             <textarea
-              v-model="reviewForms[order.id].comment"
+              v-model="(reviewForms[order.id] || (reviewForms[order.id] = { rating: 0, comment: '' })).comment"
               placeholder="写下你的评价（选填）"
               rows="3"
               maxlength="500"
@@ -62,9 +74,15 @@
           </div>
         </div>
 
-        <div v-if="order.status === 'COMPLETED'" class="order-action-row">
+        <div v-if="order.id && order.status === 'COMPLETED'" class="order-action-row">
           <a class="view-reviews-link" href="#" @click.prevent="$router.push('/reviews')">查看我的评价</a>
         </div>
+
+        <!-- 未被接单的任务条目提示 -->
+        <div v-if="!order.id && order.status === 'OPEN'" class="untaken-note">
+          <p class="muted">该任务尚未被教练接单，发布后会显示为订单条目。</p>
+        </div>
+
       </div>
     </div>
   </AppLayout>
@@ -72,16 +90,17 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
-import { getPublishedOrders, createReview } from '../api/index'
+import { getPublishedOrders, createReview, getMyTasks } from '../api/index'
 import AppLayout from '../components/AppLayout.vue'
 
 const orders = ref([])
 const loading = ref(true)
 const username = ref(localStorage.getItem('username') || '用户')
+const currentUserId = Number(localStorage.getItem('userId') || 0)
 
 const statusMap = {
   UNPAID: '待支付', PAID: '已支付', COMPLETED: '已完成',
-  CANCELLED: '已取消', REFUNDED: '已退款'
+  CANCELLED: '已取消', REFUNDED: '已退款', OPEN: '未接单'
 }
 
 const reviewForms = reactive({})
@@ -91,23 +110,52 @@ const reviewMsgOk = reactive({})
 
 onMounted(async () => {
   try {
-    const res = await getPublishedOrders()
-    if (res.success) {
-      orders.value = res.data || []
-      for (const order of orders.value) {
-        if (order.status === 'COMPLETED' && !order.reviewed) {
-          reviewForms[order.id] = { rating: 0, comment: '' }
-        }
+    const [tasksResult, ordersResult] = await Promise.allSettled([getMyTasks(), getPublishedOrders()])
+
+    const tasksRes = tasksResult.status === 'fulfilled' ? tasksResult.value : null
+    const ordersRes = ordersResult.status === 'fulfilled' ? ordersResult.value : null
+
+    const tasksList = (tasksRes && tasksRes.success && Array.isArray(tasksRes.data)) ? tasksRes.data : []
+    const ordersList = (ordersRes && ordersRes.success && Array.isArray(ordersRes.data)) ? ordersRes.data : []
+    const publishedTasks = tasksList.filter(t => t.publisherId === currentUserId)
+
+    const taskDerived = publishedTasks.map(t => ({
+      id: null,
+      taskId: t.id,
+      taskTitle: t.title,
+      status: t.status || 'OPEN',
+      amount: t.budget,
+      coachName: null,
+      publisherName: null,
+      reviewed: false,
+      createdAt: t.createdAt
+    }))
+
+    const existingTaskIds = new Set(ordersList.map(o => o.taskId))
+    const tasksNotTaken = taskDerived.filter(t => !existingTaskIds.has(t.taskId))
+    orders.value = [...ordersList, ...tasksNotTaken]
+
+    for (const order of orders.value) {
+      if (order.id && order.status === 'COMPLETED' && !order.reviewed) {
+        reviewForms[order.id] = { rating: 0, comment: '' }
       }
     }
+
+    if (tasksResult.status === 'rejected' || ordersResult.status === 'rejected') {
+      console.error('部分订单数据加载失败', {
+        tasksError: tasksResult.status === 'rejected' ? tasksResult.reason : null,
+        ordersError: ordersResult.status === 'rejected' ? ordersResult.reason : null,
+      })
+    }
   } catch (e) {
-    console.error('获取订单失败', e)
+    console.error('获取订单/任务失败', e)
   } finally {
     loading.value = false
   }
 })
 
 async function submitReview(orderId) {
+  if (!orderId) return
   const form = reviewForms[orderId]
   if (!form || form.rating < 1 || form.rating > 5) {
     reviewMessage[orderId] = '请选择评分'
@@ -192,4 +240,7 @@ async function submitReview(orderId) {
 .order-action-row { margin-top: 12px; }
 .view-reviews-link { font-size: 13px; color: var(--color-info); text-decoration: none; }
 .view-reviews-link:hover { text-decoration: underline; }
+
+.untaken-note { margin-top: 12px; color: var(--color-ink-muted); font-size: 13px; }
+.muted { color: var(--color-ink-muted); }
 </style>

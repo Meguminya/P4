@@ -184,3 +184,519 @@ SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
 2026-05-31 08:42:56.868673+08:00 jdbc[13]: exception
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
 SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:15:15.729873+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:15:23.693845+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:15:23.987994+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 14:15:23.989506+08:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:15:24.833011+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:15:24.950319+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:15:25.194171+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:15:25.399940+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:15:26.165345+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:15:26.428891+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:16:03.465236+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:16:03.524685+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:16:15.825096+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:16:16.090796+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:23:24.899750+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:24:13.046396+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:24:13.130552+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:24:35.529001+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:24:35.785874+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:28:23.670587+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:29:18.800030+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:29:19.047350+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:29:22.010977+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:29:22.324084+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 14:29:22.327228+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:29:22.560716+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:29:22.811503+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:29:22.887382+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:30:22.906436+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:30:23.774367+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:30:24.588947+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:30:24.851394+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:30:24.911852+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:30:24.990312+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:30:24.990312+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 14:30:25.380566+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:30:25.647324+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:30:45.508343+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:30:50.147340+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:30:50.409518+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:30:50.597424+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:30:50.920997+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:30:51.228163+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 14:30:51.229163+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:30:52.006097+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:30:52.066450+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:30:52.287701+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 14:30:52.288236+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:30:52.290248+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:30:52.350447+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:30:52.677186+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:32:12.786484+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:32:12.849228+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:32:12.989979+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 14:32:12.991506+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:32:12.991506+08:00 jdbc[7]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:32:13.187027+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:32:13.517140+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:32:14.322220+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:32:21.551117+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:32:26.678854+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:32:26.942989+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:32:43.225031+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:32:46.180567+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:32:46.429890+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:32:49.184662+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:32:50.361814+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:32:50.631368+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:32:51.198430+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:32:51.520516+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:34:17.793738+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:34:18.569373+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:34:18.841303+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:34:18.905428+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:34:19.037529+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:34:19.037529+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 14:34:19.540982+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:34:19.801161+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:43:52.197497+08:00 jdbc[14]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:43:52.197497+08:00 jdbc[15]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:43:52.195987+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 14:44:06.452822+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:44:06.715851+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:44:07.462197+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:44:07.793498+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:44:08.044559+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 14:44:08.267755+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 14:44:08.267755+08:00 jdbc[14]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 14:44:08.654906+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 14:44:08.917178+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:05:39.346846+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:05:39.612220+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:05:39.943847+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 15:05:40.252911+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 15:05:40.253891+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:05:41.519041+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:05:41.580048+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:05:41.845504+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 15:05:42.157604+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 15:05:42.157604+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:05:42.902703+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 15:05:43.230138+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:05:43.891566+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:05:44.153816+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:05:45.781588+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 15:05:46.096768+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 15:05:46.097902+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:05:46.535065+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 15:05:46.802134+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:05:46.865827+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 15:05:47.177609+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 15:05:47.178124+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:05:47.792953+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:05:47.851431+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:06:22.177567+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:13:23.453421+08:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:19:24.100557+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:19:24.158362+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:19:24.421456+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 15:19:24.674347+08:00 jdbc[25]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:19:24.674347+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 15:19:25.134691+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 15:19:25.469543+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:19:26.341891+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:19:27.323852+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 15:19:27.325363+08:00 jdbc[25]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 15:19:27.325363+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:19:27.633226+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:19:27.908976+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:20:07.242192+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:20:37.716520+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:20:37.964022+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:20:40.179400+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:20:54.996207+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:20:55.053873+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:20:58.251724+08:00 jdbc[24]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:32:33.430569+08:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:54:46.900621+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:54:49.897402+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? AND type = ? [42102-240]
+2026-05-31 15:54:50.141897+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:54:50.232125+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:54:58.790944+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:54:59.633447+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVENUE_RECORDS" not found; SQL statement:
+INSERT INTO revenue_records (coach_user_id, order_id, amount, type) VALUES (?, ?, ?, ?) [42102-240]
+2026-05-31 15:55:01.745227+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVENUE_RECORDS" not found; SQL statement:
+INSERT INTO revenue_records (coach_user_id, order_id, amount, type) VALUES (?, ?, ?, ?) [42102-240]
+2026-05-31 15:55:31.681389+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:55:33.462816+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:55:38.350737+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:55:38.839276+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:55:39.395557+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 15:55:39.748184+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT * FROM points_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:55:40.051890+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COALESCE(SUM(points), 0) FROM points_records WHERE user_id = ? [42102-240]
+2026-05-31 15:55:40.059491+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 15:55:40.349750+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 15:55:40.863178+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 15:55:41.097910+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 16:08:00.756095+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 16:08:01.191866+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 16:08:03.345722+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 16:08:04.814918+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 16:08:14.138553+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 16:09:09.513559+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 16:09:09.573755+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 16:27:02.781300+08:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 16:27:49.969003+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 16:28:03.034065+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 16:28:37.712440+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 16:28:37.791214+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 16:28:42.795632+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 16:28:42.867007+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 16:28:49.499343+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 16:35:59.554227+08:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 16:50:38.480337+08:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
