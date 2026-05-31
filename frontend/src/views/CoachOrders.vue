@@ -54,7 +54,7 @@ import AppSidebar from '../components/AppSidebar.vue'
 const orders = ref([])
 const loading = ref(true)
 const orderReviews = ref({})
-const username = ref(localStorage.getItem('token') ? '用户' : '')
+const username = ref(localStorage.getItem('username') || '用户')
 
 const statusMap = {
   UNPAID: '待支付', PAID: '已支付', COMPLETED: '已完成',
@@ -105,17 +105,16 @@ async function handleComplete(id) {
 <style scoped>
 .layout { display: flex; min-height: 100vh; }
 .main-area { margin-left: 260px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
-.topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(247,249,251,0.9); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 40; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: #f8f9fa; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 40; }
 .topbar-title { font-size: 22px; font-weight: 700; }
 .header-avatar {
-  width: 40px; height: 40px; border-radius: 50%; background: #0052cb;
+  width: 40px; height: 40px; border-radius: 50%; background: #1e40af;
   color: #fff; display: flex; align-items: center; justify-content: center;
   font-size: 18px; font-weight: 700; cursor: pointer;
 }
 .content { flex: 1; padding: 40px; max-width: 800px; }
 .order-list { display: flex; flex-direction: column; gap: 16px; }
-.order-card { background: #fff; border-radius: 16px; padding: 24px; transition: all 0.2s; }
-.order-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
+.order-card { background: #fff; border-radius: 10px; padding: 24px; }
 .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .order-status { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
 .order-status.UNPAID { background: #fef3c7; color: #d97706; }
@@ -126,7 +125,7 @@ async function handleComplete(id) {
 .order-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
 .order-meta { display: flex; gap: 24px; margin-bottom: 12px; }
 .meta-label { font-size: 11px; color: #727787; text-transform: uppercase; font-weight: 700; display: block; }
-.meta-value { font-size: 20px; font-weight: 900; color: #0052cb; }
+.meta-value { font-size: 20px; font-weight: 900; color: #1e40af; }
 .action-btn {
   padding: 10px 24px; background: #059669; color: #fff; border: none; border-radius: 10px;
   font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer;
@@ -136,7 +135,7 @@ async function handleComplete(id) {
 .empty-state { text-align: center; padding: 80px 20px; color: #727787; }
 .empty-icon { font-size: 64px; margin-bottom: 16px; }
 .empty-state p { font-size: 16px; margin-bottom: 16px; }
-.create-btn { padding: 12px 32px; background: #0052cb; color: #fff; border: none; border-radius: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; }
+.create-btn { padding: 12px 32px; background: #1e40af; color: #fff; border: none; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; }
 .review-display { margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee; }
 .review-stars { color: #f59e0b; font-size: 18px; letter-spacing: 2px; }
 .review-comment { color: #555; font-size: 14px; margin-top: 6px; line-height: 1.6; }

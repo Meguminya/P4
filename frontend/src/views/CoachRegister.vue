@@ -53,7 +53,7 @@ import { applyCoach } from '../api/index'
 import AppSidebar from '../components/AppSidebar.vue'
 
 const router = useRouter()
-const username = ref(localStorage.getItem('token') ? '用户' : '')
+const username = ref(localStorage.getItem('username') || '用户')
 const form = reactive({ bio: '', expertise: '', certificate: '' })
 const message = ref('')
 const messageType = ref('')
@@ -83,17 +83,17 @@ async function handleApply() {
 <style scoped>
 .layout { display: flex; min-height: 100vh; }
 .main-area { margin-left: 260px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
-.topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(247,249,251,0.9); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 40; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: #f8f9fa; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 40; }
 .topbar-title { font-size: 22px; font-weight: 700; }
 .header-avatar {
-  width: 40px; height: 40px; border-radius: 50%; background: #0052cb;
+  width: 40px; height: 40px; border-radius: 50%; background: #1e40af;
   color: #fff; display: flex; align-items: center; justify-content: center;
   font-size: 18px; font-weight: 700; cursor: pointer;
 }
 .content { flex: 1; padding: 40px; max-width: 700px; }
-.form-card { background: #fff; border-radius: 16px; padding: 40px; }
+.form-card { background: #fff; border-radius: 10px; padding: 40px; }
 .form-card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
-.form-icon { font-size: 48px; color: #0052cb; background: #dae2ff; padding: 12px; border-radius: 16px; }
+.form-icon { font-size: 48px; color: #1e40af; background: #dae2ff; padding: 12px; border-radius: 16px; }
 .form-card-header h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
 .form-card-header p { font-size: 14px; color: #727787; }
 .apply-form { display: flex; flex-direction: column; gap: 20px; }
@@ -103,14 +103,14 @@ async function handleApply() {
   padding: 14px 16px; border: 2px solid #eceef0; border-radius: 12px; font-family: 'Lexend', sans-serif;
   font-size: 14px; color: #191c1e; background: #fff; outline: none; transition: border-color 0.2s;
 }
-.form-textarea:focus, .form-select:focus, .form-input:focus { border-color: #0052cb; }
+.form-textarea:focus, .form-select:focus, .form-input:focus { border-color: #1e40af; }
 .form-textarea { resize: vertical; min-height: 120px; }
 .form-select { appearance: none; cursor: pointer; }
 .form-message { padding: 12px; border-radius: 10px; font-size: 14px; text-align: center; }
 .form-message.error { background: #fee2e2; color: #ba1a1a; }
 .form-message.success { background: #d1fae5; color: #059669; }
 .submit-btn {
-  width: 100%; padding: 16px; margin-top: 8px; background: #0052cb; color: #fff; border: none; border-radius: 12px;
+  width: 100%; padding: 16px; margin-top: 8px; background: #1e40af; color: #fff; border: none; border-radius: 10px;
   font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700;
   display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: all 0.2s;
   box-shadow: 0 4px 12px rgba(0,82,203,0.2);

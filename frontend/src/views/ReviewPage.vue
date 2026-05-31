@@ -37,7 +37,7 @@ import AppSidebar from '../components/AppSidebar.vue'
 
 const reviews = ref([])
 const loading = ref(true)
-const username = ref(localStorage.getItem('token') ? '用户' : '')
+const username = ref(localStorage.getItem('username') || '用户')
 
 onMounted(async () => {
   try {
@@ -56,10 +56,10 @@ onMounted(async () => {
 <style scoped>
 .layout { display: flex; min-height: 100vh; }
 .main-area { margin-left: 260px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
-.topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(247,249,251,0.9); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 40; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: #f8f9fa; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 40; }
 .topbar-title { font-size: 22px; font-weight: 700; }
 .header-avatar {
-  width: 40px; height: 40px; border-radius: 50%; background: #0052cb;
+  width: 40px; height: 40px; border-radius: 50%; background: #1e40af;
   color: #fff; display: flex; align-items: center; justify-content: center;
   font-size: 18px; font-weight: 700; cursor: pointer;
 }
@@ -68,10 +68,10 @@ onMounted(async () => {
 .empty-icon { font-size: 64px; margin-bottom: 16px; display: block; }
 .empty-state p { font-size: 16px; }
 .review-list { display: flex; flex-direction: column; gap: 12px; }
-.review-card { background: #fff; padding: 20px 24px; border-radius: 14px; }
+.review-card { background: #fff; padding: 20px 24px; border-radius: 10px; }
 .review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
 .review-stars { color: #f59e0b; font-size: 18px; }
-.review-order { font-weight: 600; color: #0052cb; font-size: 14px; }
+.review-order { font-weight: 600; color: #1e40af; font-size: 14px; }
 .review-time { color: #999; font-size: 13px; margin-left: auto; }
 .review-comment { color: #555; font-size: 14px; line-height: 1.6; margin-top: 4px; }
 </style>

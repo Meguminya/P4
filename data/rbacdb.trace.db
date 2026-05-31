@@ -1,3 +1,186 @@
 2026-05-30 07:19:40.307678+08:00 jdbc[3]: exception
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
 SELECT COUNT(*) FROM users [42104-240]
+2026-05-31 08:14:15.965333+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:14:28.595933+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:14:30.990385+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:14:35.319674+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:14:42.897761+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:14:50.301992+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:14:52.033912+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:14:56.794263+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:14:58.182779+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:15:03.098017+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:15:12.513683+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:15:13.754325+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:15:23.481149+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:15:25.194246+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:15:25.975907+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:16:03.574965+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:39:34.839998+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:39:46.614299+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:39:50.934500+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:39:52.782438+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:39:53.349441+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:40:01.814766+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:40:21.330814+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:40:21.595302+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:40:33.032835+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:40:33.298014+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:40:34.645351+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:40:36.915606+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:40:38.612879+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:40:38.672585+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:40:40.455466+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:40:55.950809+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:40:56.206438+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:41:01.710705+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:41:01.788823+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:41:04.300278+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:41:04.566324+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:41:08.340726+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:41:09.514188+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:41:09.926415+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:41:12.081959+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:41:13.137271+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:41:15.509744+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:41:25.420861+08:00 jdbc[6]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:41:54.778022+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:41:56.027674+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:42:00.747815+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:42:24.176285+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:42:24.428657+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:42:27.845972+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:42:29.330788+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:42:34.087300+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:42:38.747847+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:42:48.527977+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:42:49.792795+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:42:49.867304+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:42:53.771662+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:42:54.036641+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:42:55.430624+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 08:42:56.604677+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 08:42:56.868673+08:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT * FROM reviews WHERE reviewer_id = ? ORDER BY created_at DESC [42102-240]

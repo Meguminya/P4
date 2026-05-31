@@ -119,7 +119,7 @@ import { ref, reactive, onMounted } from 'vue'
 import { getPublishedOrders, getMyReviews, getCoachProfile, createReview } from '../api/index'
 import AppSidebar from '../components/AppSidebar.vue'
 
-const username = ref(localStorage.getItem('token') ? '用户' : '')
+const username = ref(localStorage.getItem('username') || '用户')
 const activeTab = ref('orders')
 const isCoach = ref(false)
 const coachLoading = ref(true)
@@ -212,16 +212,16 @@ async function submitInlineReview(orderId) {
 <style scoped>
 .layout { display: flex; min-height: 100vh; }
 .main-area { margin-left: 260px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
-.topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(247,249,251,0.9); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 40; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: #f8f9fa; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 40; }
 .topbar-title { font-size: 22px; font-weight: 700; }
 .content { flex: 1; padding: 32px 40px; max-width: 900px; }
 
 .profile-card {
   display: flex; align-items: center; gap: 20px; padding: 28px 32px;
-  background: #fff; border-radius: 16px; margin-bottom: 24px;
+  background: #fff; border-radius: 10px; margin-bottom: 24px;
 }
 .profile-avatar {
-  width: 64px; height: 64px; border-radius: 50%; background: #0052cb;
+  width: 64px; height: 64px; border-radius: 50%; background: #1e40af;
   color: #fff; display: flex; align-items: center; justify-content: center;
   font-size: 28px; font-weight: 800;
 }
@@ -233,7 +233,7 @@ async function submitInlineReview(orderId) {
   flex: 1; padding: 12px 0; border: none; background: transparent; border-radius: 10px;
   font-size: 14px; font-weight: 600; color: #727787; cursor: pointer; transition: all 0.15s;
 }
-.tab-btn.active { background: #0052cb; color: #fff; }
+.tab-btn.active { background: #1e40af; color: #fff; }
 .tab-btn:hover:not(.active) { background: #f2f4f6; }
 
 .tab-content { min-height: 300px; }
@@ -245,7 +245,7 @@ async function submitInlineReview(orderId) {
 
 .loading-hint { text-align: center; padding: 60px 20px; color: #727787; }
 .empty-hint { text-align: center; padding: 60px 20px; color: #727787; font-size: 15px; }
-.empty-hint a { color: #0052cb; }
+.empty-hint a { color: #1e40af; }
 
 .order-list { display: flex; flex-direction: column; gap: 12px; }
 .order-card { background: #fff; border-radius: 14px; padding: 20px 24px; }
@@ -259,7 +259,7 @@ async function submitInlineReview(orderId) {
 .order-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
 .order-meta { display: flex; gap: 24px; margin-bottom: 12px; }
 .meta-label { font-size: 11px; color: #727787; text-transform: uppercase; font-weight: 700; display: block; }
-.meta-value { font-size: 16px; font-weight: 700; color: #0052cb; }
+.meta-value { font-size: 16px; font-weight: 700; color: #1e40af; }
 .coach-name { font-size: 14px; color: #333; }
 
 .review-inline { margin-top: 10px; padding-top: 12px; border-top: 1px solid #eee; }
@@ -279,15 +279,15 @@ async function submitInlineReview(orderId) {
 .review-card { background: #fff; padding: 16px 20px; border-radius: 14px; }
 .review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
 .review-stars { color: #f59e0b; font-size: 16px; }
-.review-order { font-weight: 600; color: #0052cb; font-size: 13px; }
+.review-order { font-weight: 600; color: #1e40af; font-size: 13px; }
 .review-time { color: #999; font-size: 12px; margin-left: auto; }
 .review-comment { color: #555; font-size: 14px; line-height: 1.6; }
 
 .coach-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
 .stat-card { background: #fff; padding: 20px; border-radius: 14px; text-align: center; }
-.stat-value { font-size: 28px; font-weight: 900; color: #0052cb; display: block; }
+.stat-value { font-size: 28px; font-weight: 900; color: #1e40af; display: block; }
 .stat-label { font-size: 12px; color: #727787; text-transform: uppercase; font-weight: 600; display: block; margin-top: 4px; }
 .coach-links { display: flex; gap: 12px; }
-.link-btn { padding: 10px 24px; background: #0052cb; color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
-.apply-btn { margin-top: 12px; padding: 12px 32px; background: #0052cb; color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.link-btn { padding: 10px 24px; background: #1e40af; color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.apply-btn { margin-top: 12px; padding: 12px 32px; background: #1e40af; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
 </style>

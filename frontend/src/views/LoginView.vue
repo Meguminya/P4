@@ -62,6 +62,7 @@ async function handleLogin() {
     const res = await login(username.value, password.value)
     localStorage.setItem('token', res.data.token)
     localStorage.setItem('userId', res.data.userId)
+    localStorage.setItem('username', username.value)
     router.push('/')
   } catch (e) {
     error.value = '登录失败，请检查用户名和密码'
@@ -72,7 +73,7 @@ async function handleLogin() {
 <style scoped>
 .login-page { display: flex; min-height: 100vh; }
 .brand-side {
-  display: none; width: 40%; background: linear-gradient(135deg, #0052cb 0%, #0069fe 100%);
+  display: none; width: 40%; background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 100%);
   padding: 64px; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
 }
 @media (min-width: 1024px) { .brand-side { display: flex; } }
@@ -95,7 +96,7 @@ async function handleLogin() {
 .form-container { width: 100%; max-width: 460px; }
 .mobile-brand { text-align: center; margin-bottom: 48px; }
 @media (min-width: 1024px) { .mobile-brand { display: none; } }
-.mobile-title { font-size: 28px; font-weight: 900; color: #0052cb; letter-spacing: -0.02em; }
+.mobile-title { font-size: 28px; font-weight: 900; color: #1e40af; letter-spacing: -0.02em; }
 .mobile-subtitle { font-size: 12px; color: #424655; text-transform: uppercase; letter-spacing: 0.05em; }
 .form-header { margin-bottom: 40px; text-align: center; }
 @media (min-width: 1024px) { .form-header { text-align: left; } }
@@ -106,7 +107,7 @@ async function handleLogin() {
   display: flex; align-items: center; gap: 12px; padding: 16px; background: #f2f4f6;
   border-radius: 12px; transition: all 0.2s;
 }
-.input-group:focus-within { background: #ffffff; box-shadow: 0 0 0 2px #0052cb; }
+.input-group:focus-within { background: #ffffff; box-shadow: 0 0 0 2px #1e40af; }
 .input-icon { color: #727787; font-size: 24px; }
 .form-input {
   flex: 1; border: none; background: transparent; font-family: 'Lexend', sans-serif;
@@ -116,7 +117,7 @@ async function handleLogin() {
 .toggle-pwd { background: none; border: none; color: #727787; cursor: pointer; font-size: 24px; padding: 0; }
 .form-error { color: #ba1a1a; font-size: 14px; text-align: center; }
 .submit-btn {
-  width: 100%; padding: 16px; background: #0052cb; color: #fff; border: none; border-radius: 12px;
+  width: 100%; padding: 16px; background: #1e40af; color: #fff; border: none; border-radius: 10px;
   font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700;
   display: flex; align-items: center; justify-content: center; gap: 8px;
   cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,82,203,0.2);

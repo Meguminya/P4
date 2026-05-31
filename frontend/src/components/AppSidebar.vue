@@ -68,18 +68,18 @@ function handleLogout() {
 }
 .sidebar-brand { display: flex; align-items: center; gap: 12px; padding: 0 8px; margin-bottom: 40px; }
 .brand-icon {
-  width: 44px; height: 44px; background: #0052cb; border-radius: 12px;
+  width: 44px; height: 44px; background: #1e40af; border-radius: 10px;
   display: flex; align-items: center; justify-content: center; color: #fff;
 }
-.sidebar-title { font-size: 22px; font-weight: 900; color: #0052cb; letter-spacing: -0.02em; line-height: 1; }
+.sidebar-title { font-size: 22px; font-weight: 900; color: #1e40af; letter-spacing: -0.02em; line-height: 1; }
 .sidebar-sub { font-size: 10px; color: #727787; text-transform: uppercase; letter-spacing: 0.1em; }
 .sidebar-nav { flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .nav-item {
-  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px;
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 8px;
   color: #424655; text-decoration: none; font-size: 14px; transition: all 0.15s; cursor: pointer;
 }
 .nav-item:hover { background: #e6e8ea; color: #191c1e; }
-.nav-item.active { background: #0052cb; color: #fff; font-weight: 700; box-shadow: 0 4px 12px rgba(0,82,203,0.2); }
+.nav-item.active { background: #1e40af; color: #fff; font-weight: 700; }
 .nav-item.logout { margin-top: 8px; color: #ba1a1a; }
 .nav-item.logout:hover { background: rgba(186,26,26,0.08); }
 </style>
