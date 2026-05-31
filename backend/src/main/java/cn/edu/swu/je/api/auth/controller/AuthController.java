@@ -32,7 +32,7 @@ public class AuthController {
     @Operation(summary = "用户注册", description = "注册新用户，默认分配 ROLE_USER 角色")
     @PostMapping("/register")
     public ApiResponse<Map<String, Long>> register(
-            @Valid @RequestBody UserRegisterRequest registerRequest) {
+            @RequestBody UserRegisterRequest registerRequest) {
         try {
             // 手动验证
             if (registerRequest.getUsername() == null || registerRequest.getUsername().isBlank()) {

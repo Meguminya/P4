@@ -24,9 +24,7 @@ WORKDIR /app
 
 COPY --from=builder /app/build/libs/*.jar ./app.jar
 
-RUN addgroup -S spring && adduser -S spring -G spring
-RUN chown -R spring:spring /app
-USER spring
+
 
 EXPOSE 8080
 
