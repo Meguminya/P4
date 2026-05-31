@@ -10,6 +10,7 @@ const routes = [
   { path: '/coach/apply', name: 'CoachRegister', component: () => import('../views/CoachRegister.vue') },
   { path: '/coach/orders', name: 'CoachOrders', component: () => import('../views/CoachOrders.vue') },
   { path: '/reviews', name: 'Reviews', component: () => import('../views/ReviewPage.vue') },
+  { path: '/profile', name: 'ProfilePage', component: () => import('../views/ProfilePage.vue') },
 ]
 
 const router = createRouter({

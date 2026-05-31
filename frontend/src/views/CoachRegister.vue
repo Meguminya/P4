@@ -1,35 +1,10 @@
 <template>
   <div class="layout">
-    <aside class="sidebar">
-      <div class="sidebar-brand">
-        <div class="brand-icon">
-          <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1">directions_run</span>
-        </div>
-        <div>
-          <h1 class="sidebar-title">健行无忧</h1>
-          <p class="sidebar-sub">Kinetic Archive</p>
-        </div>
-      </div>
-      <nav class="sidebar-nav">
-        <a class="nav-item" href="#" @click.prevent="$router.push('/')">
-          <span class="material-symbols-outlined">explore</span>
-          <span>任务广场</span>
-        </a>
-        <a class="nav-item active" href="#">
-          <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1">fitness_center</span>
-          <span>申请成为教练</span>
-        </a>
-      </nav>
-      <div class="sidebar-footer">
-        <a class="nav-item logout" href="#" @click.prevent="handleLogout">
-          <span class="material-symbols-outlined">logout</span>
-          <span>退出登录</span>
-        </a>
-      </div>
-    </aside>
+    <AppSidebar />
     <div class="main-area">
       <header class="topbar">
         <h2 class="topbar-title">申请成为教练</h2>
+        <div class="header-avatar" @click="$router.push('/profile')">{{ username.charAt(0).toUpperCase() }}</div>
       </header>
       <main class="content">
         <div class="form-card">
@@ -75,8 +50,10 @@
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { applyCoach } from '../api/index'
+import AppSidebar from '../components/AppSidebar.vue'
 
 const router = useRouter()
+const username = ref(localStorage.getItem('token') ? '用户' : '')
 const form = reactive({ bio: '', expertise: '', certificate: '' })
 const message = ref('')
 const messageType = ref('')
@@ -101,33 +78,18 @@ async function handleApply() {
     submitting.value = false
   }
 }
-
-function handleLogout() {
-  localStorage.removeItem('token')
-  localStorage.removeItem('userId')
-  router.push('/login')
-}
 </script>
 
 <style scoped>
 .layout { display: flex; min-height: 100vh; }
-.sidebar {
-  width: 260px; background: #f2f4f6; display: flex; flex-direction: column;
-  padding: 32px 16px; position: fixed; top: 0; left: 0; height: 100vh; z-index: 50;
-}
-.sidebar-brand { display: flex; align-items: center; gap: 12px; padding: 0 8px; margin-bottom: 40px; }
-.brand-icon { width: 44px; height: 44px; background: #0052cb; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; }
-.sidebar-title { font-size: 22px; font-weight: 900; color: #0052cb; letter-spacing: -0.02em; line-height: 1; }
-.sidebar-sub { font-size: 10px; color: #727787; text-transform: uppercase; letter-spacing: 0.1em; }
-.sidebar-nav { flex: 1; display: flex; flex-direction: column; gap: 4px; }
-.nav-item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; color: #424655; text-decoration: none; font-size: 14px; transition: all 0.15s; cursor: pointer; }
-.nav-item:hover { background: #e6e8ea; color: #191c1e; }
-.nav-item.active { background: #0052cb; color: #fff; font-weight: 700; box-shadow: 0 4px 12px rgba(0,82,203,0.2); }
-.nav-item.logout { margin-top: 8px; color: #ba1a1a; }
-.nav-item.logout:hover { background: rgba(186,26,26,0.08); }
 .main-area { margin-left: 260px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
 .topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(247,249,251,0.9); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 40; }
 .topbar-title { font-size: 22px; font-weight: 700; }
+.header-avatar {
+  width: 40px; height: 40px; border-radius: 50%; background: #0052cb;
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; cursor: pointer;
+}
 .content { flex: 1; padding: 40px; max-width: 700px; }
 .form-card { background: #fff; border-radius: 16px; padding: 40px; }
 .form-card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
