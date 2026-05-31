@@ -700,3 +700,42 @@ SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
 2026-05-31 16:50:38.480337+08:00 jdbc[4]: exception
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
 SELECT * FROM reviews WHERE order_id = ? AND reviewer_id = ? [42102-240]
+2026-05-31 16:54:41.447453+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVIEWS" not found; SQL statement:
+SELECT COUNT(*) FROM reviews [42102-240]
+2026-05-31 17:13:11.003741+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "POINTS_RECORDS" not found; SQL statement:
+SELECT COUNT(*) FROM points_records [42102-240]
+2026-05-31 17:13:11.043776+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "REVENUE_RECORDS" not found; SQL statement:
+SELECT COUNT(*) FROM revenue_records [42102-240]
+2026-05-31 17:15:10.990235+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 17:15:10.992754+08:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 17:15:37.278629+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 17:15:37.278629+08:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 17:15:39.075219+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 17:15:39.075219+08:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 17:15:40.796896+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 17:15:40.797909+08:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]
+2026-05-31 17:16:31.985168+08:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "EXCHANGE_RECORDS" not found; SQL statement:
+SELECT * FROM exchange_records WHERE user_id = ? ORDER BY created_at DESC [42102-240]
+2026-05-31 17:16:31.985168+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "MALL_ITEMS" not found; SQL statement:
+SELECT * FROM mall_items WHERE enabled = TRUE ORDER BY points ASC [42102-240]

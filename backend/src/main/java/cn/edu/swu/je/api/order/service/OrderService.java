@@ -1,22 +1,29 @@
 package cn.edu.swu.je.api.order.service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import cn.edu.swu.je.api.order.dto.response.OrderResponse;
+import cn.edu.swu.je.api.points.service.PointsService;
 import cn.edu.swu.je.enums.OrderStatus;
 import cn.edu.swu.je.enums.TaskStatus;
+import cn.edu.swu.je.enums.TaskType;
 import cn.edu.swu.je.mapper.CoachMapper;
 import cn.edu.swu.je.mapper.OrderMapper;
+import cn.edu.swu.je.mapper.RevenueRecordMapper;
 import cn.edu.swu.je.mapper.ReviewMapper;
 import cn.edu.swu.je.mapper.TaskMapper;
 import cn.edu.swu.je.mapper.UserMapper;
 import cn.edu.swu.je.model.CoachProfile;
 import cn.edu.swu.je.model.Order;
+import cn.edu.swu.je.model.RevenueRecord;
 import cn.edu.swu.je.model.Task;
 import cn.edu.swu.je.model.User;
 import lombok.RequiredArgsConstructor;
@@ -30,6 +37,9 @@ public class OrderService {
     private final CoachMapper coachMapper;
     private final UserMapper userMapper;
     private final ReviewMapper reviewMapper;
+    private final PointsService pointsService;
+    private final RevenueRecordMapper revenueRecordMapper;
+    private final JdbcTemplate jdbcTemplate;
 
     @Transactional
     public OrderResponse createOrder(Long taskId, Long coachUserId) {
@@ -75,7 +85,6 @@ public class OrderService {
 
     @Transactional
     public OrderResponse completeOrder(Long orderId, Long coachUserId) {
-        // 1. 验证订单存在且属于当前教练
         Order order = orderMapper.selectById(orderId);
         if (order == null) {
             throw new IllegalArgumentException("订单不存在");
@@ -88,10 +97,8 @@ public class OrderService {
             throw new IllegalArgumentException("订单状态异常，无法完成");
         }
 
-        // 2. 更新订单状态为已完成
         orderMapper.updateStatus(orderId, OrderStatus.COMPLETED.name());
 
-        // 3. 原子性更新任务状态
         Task task = order.getTask();
         int updated = taskMapper.updateStatusWithVersion(
                 task.getId(),
@@ -101,6 +108,36 @@ public class OrderService {
         );
         if (updated == 0) {
             throw new IllegalStateException("任务状态已变更，无法完成");
+        }
+
+        Long coachProfileId = order.getCoach().getId();
+        int rewardPoints = task.getType() == TaskType.CHARITY_WORK ? 50 : 10;
+        String rewardReason = task.getType() == TaskType.CHARITY_WORK ? "完成公益任务" : "完成健身任务";
+        pointsService.addPoints(coachUserId, rewardPoints, rewardReason, "EARN");
+
+        if (task.getType() != TaskType.CHARITY_WORK && order.getAmount() != null
+                && order.getAmount().compareTo(BigDecimal.ZERO) > 0) {
+            BigDecimal commissionRate = jdbcTemplate.queryForObject(
+                    "SELECT COALESCE(cl.commission_rate, 20.00) FROM coach_profiles cp LEFT JOIN coach_levels cl ON cp.level_id = cl.id WHERE cp.id = ?",
+                    BigDecimal.class, coachProfileId);
+            BigDecimal netAmount = order.getAmount()
+                    .multiply(BigDecimal.valueOf(100).subtract(commissionRate == null ? BigDecimal.valueOf(20) : commissionRate))
+                    .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+            revenueRecordMapper.insert(RevenueRecord.builder()
+                    .coachUserId(coachUserId)
+                    .orderId(orderId)
+                    .amount(netAmount)
+                    .type("ORDER_INCOME")
+                    .build());
+        }
+
+        jdbcTemplate.update("UPDATE coach_profiles SET total_points = total_points + ? WHERE id = ?", rewardPoints, coachProfileId);
+        Integer latestTotalPoints = jdbcTemplate.queryForObject("SELECT total_points FROM coach_profiles WHERE id = ?", Integer.class, coachProfileId);
+        Long levelId = jdbcTemplate.queryForObject(
+                "SELECT id FROM coach_levels WHERE points_threshold <= ? ORDER BY points_threshold DESC LIMIT 1",
+                Long.class, latestTotalPoints == null ? 0 : latestTotalPoints);
+        if (levelId != null) {
+            jdbcTemplate.update("UPDATE coach_profiles SET level_id = ? WHERE id = ?", levelId, coachProfileId);
         }
 
         return toResponse(orderMapper.selectById(orderId));
