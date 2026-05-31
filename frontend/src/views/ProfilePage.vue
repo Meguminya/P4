@@ -18,6 +18,8 @@
       </div>
     </div>
 
+    <AbilityRadar :data="userStats" />
+
     <div class="tab-bar">
       <button v-for="t in tabs" :key="t.key"
         class="tab-btn" :class="{ active: activeTab === t.key }"
@@ -135,9 +137,17 @@
 import { ref, reactive, onMounted } from 'vue'
 import { getPublishedOrders, getMyReviews, getCoachProfile, createReview, getMyOrders, getCoachRevenueSummary, getOrderReviews } from '../api/index'
 import AppLayout from '../components/AppLayout.vue'
+import AbilityRadar from '../components/AbilityRadar.vue'
 
 const username = ref(localStorage.getItem('username') || '用户')
 const activeTab = ref('orders')
+const userStats = ref({
+  endurance: 3,
+  flexibility: 4,
+  strength: 2,
+  coordination: 5,
+  charity: 8
+})
 const isCoach = ref(false)
 const coachLoading = ref(true)
 const coachStats = reactive({ orderCount: 0, totalRevenue: 0, goodRate: 0 })
