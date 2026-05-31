@@ -33,4 +33,7 @@ public class OrderResponse {
 
     @Schema(description = "创建时间")
     private LocalDateTime createdAt;
+
+    @Schema(description = "当前用户是否已评价")
+    private Boolean reviewed;
 }

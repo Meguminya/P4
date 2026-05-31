@@ -23,6 +23,10 @@
           <span class="material-symbols-outlined">add_circle</span>
           <span>发布任务</span>
         </a>
+        <a class="nav-item" href="#" @click.prevent="$router.push('/orders')">
+          <span class="material-symbols-outlined">receipt_long</span>
+          <span>我的订单</span>
+        </a>
         <a class="nav-item" href="#" @click.prevent="$router.push('/coach/apply')">
           <span class="material-symbols-outlined">fitness_center</span>
           <span>申请教练</span>

@@ -19,6 +19,8 @@ public interface OrderMapper {
 
     List<Order> selectByCoachId(@Param("coachId") Long coachId);
 
+    List<Order> selectByPublisherId(@Param("publisherId") Long publisherId);
+
     @Insert("INSERT INTO orders (task_id, coach_id, status, amount) VALUES (#{task.id}, #{coach.id}, #{status}, #{amount})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insert(Order order);

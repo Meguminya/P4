@@ -61,6 +61,13 @@
             <div class="order-actions" v-if="order.status === 'UNPAID'">
               <button class="action-btn" @click="handleComplete(order.id)">完成任务</button>
             </div>
+            <div v-if="order.status === 'COMPLETED' && orderReviews[order.id]" class="review-display">
+              <div class="review-stars">{{ '★'.repeat(orderReviews[order.id].rating) }}{{ '☆'.repeat(5 - orderReviews[order.id].rating) }}</div>
+              <p class="review-comment" v-if="orderReviews[order.id].comment">{{ orderReviews[order.id].comment }}</p>
+            </div>
+            <div v-else-if="order.status === 'COMPLETED' && !orderReviews[order.id]" class="no-review-hint">
+              <span>暂无评价</span>
+            </div>
           </div>
         </div>
       </main>
@@ -71,11 +78,12 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getMyOrders, completeOrder } from '../api/index'
+import { getMyOrders, completeOrder, getOrderReviews } from '../api/index'
 
 const router = useRouter()
 const orders = ref([])
 const loading = ref(true)
+const orderReviews = ref({})
 
 const statusMap = {
   UNPAID: '待支付', PAID: '已支付', COMPLETED: '已完成',
@@ -87,6 +95,14 @@ onMounted(async () => {
     const res = await getMyOrders()
     if (res.success) {
       orders.value = res.data || []
+      for (const order of orders.value) {
+        if (order.status === 'COMPLETED') {
+          const reviewRes = await getOrderReviews(order.id)
+          if (reviewRes.success && reviewRes.data.length > 0) {
+            orderReviews.value[order.id] = reviewRes.data[0]
+          }
+        }
+      }
     } else {
       console.error('获取订单列表失败:', res.message)
     }
@@ -165,4 +181,8 @@ function handleLogout() {
 .empty-icon { font-size: 64px; margin-bottom: 16px; }
 .empty-state p { font-size: 16px; margin-bottom: 16px; }
 .create-btn { padding: 12px 32px; background: #0052cb; color: #fff; border: none; border-radius: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; }
+.review-display { margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee; }
+.review-stars { color: #f59e0b; font-size: 18px; letter-spacing: 2px; }
+.review-comment { color: #555; font-size: 14px; margin-top: 6px; line-height: 1.6; }
+.no-review-hint { margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee; color: #999; font-size: 13px; }
 </style>

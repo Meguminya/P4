@@ -61,4 +61,11 @@ public class OrderController {
             @Parameter(description = "当前登录教练用户ID") @RequestHeader("X-User-Id") Long coachUserId) {
         return ApiResponse.success("查询成功", orderService.getOrdersByCoach(coachUserId));
     }
+
+    @Operation(summary = "获取我发布的订单", description = "查询当前用户作为发布者的所有订单")
+    @GetMapping("/published")
+    public ApiResponse<List<OrderResponse>> getPublishedOrders(
+            @Parameter(description = "当前登录用户ID") @RequestHeader("X-User-Id") Long userId) {
+        return ApiResponse.success("查询成功", orderService.getOrdersByPublisher(userId));
+    }
 }

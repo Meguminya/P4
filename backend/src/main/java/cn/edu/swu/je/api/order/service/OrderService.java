@@ -12,6 +12,7 @@ import cn.edu.swu.je.enums.OrderStatus;
 import cn.edu.swu.je.enums.TaskStatus;
 import cn.edu.swu.je.mapper.CoachMapper;
 import cn.edu.swu.je.mapper.OrderMapper;
+import cn.edu.swu.je.mapper.ReviewMapper;
 import cn.edu.swu.je.mapper.TaskMapper;
 import cn.edu.swu.je.mapper.UserMapper;
 import cn.edu.swu.je.model.CoachProfile;
@@ -28,6 +29,7 @@ public class OrderService {
     private final TaskMapper taskMapper;
     private final CoachMapper coachMapper;
     private final UserMapper userMapper;
+    private final ReviewMapper reviewMapper;
 
     @Transactional
     public OrderResponse createOrder(Long taskId, Long coachUserId) {
@@ -110,7 +112,16 @@ public class OrderService {
         return orderMapper.selectByCoachId(coach.getId()).stream()
                 .map(this::toResponse).collect(Collectors.toList());
     }
-    
+
+    public List<OrderResponse> getOrdersByPublisher(Long publisherUserId) {
+        return orderMapper.selectByPublisherId(publisherUserId).stream()
+                .map(order -> {
+                    OrderResponse resp = toResponse(order);
+                    resp.setReviewed(reviewMapper.selectByOrderAndReviewer(order.getId(), publisherUserId) != null);
+                    return resp;
+                }).collect(Collectors.toList());
+    }
+
     private OrderResponse toResponse(Order order) {
         OrderResponse resp = new OrderResponse();
         resp.setId(order.getId());
