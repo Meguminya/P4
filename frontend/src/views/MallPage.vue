@@ -44,12 +44,12 @@ const msgOk = ref(false)
 
 onMounted(async () => {
   try {
-    const [pts, mallItems, mallRecords] = await Promise.all([
+    const [pts, mallItems, mallRecords] = await Promise.allSettled([
       getMyPoints(), getMallItems(), getExchangeRecords()
     ])
-    if (pts.success) myPoints.value = pts.data.points || 0
-    if (mallItems.success) items.value = mallItems.data || []
-    if (mallRecords.success) records.value = mallRecords.data || []
+    if (pts.status === 'fulfilled' && pts.value.success) myPoints.value = pts.value.data.points || 0
+    if (mallItems.status === 'fulfilled' && mallItems.value.success) items.value = mallItems.value.data || []
+    if (mallRecords.status === 'fulfilled' && mallRecords.value.success) records.value = mallRecords.value.data || []
   } catch (e) { console.error('加载商城失败', e) }
 })
 

@@ -107,15 +107,15 @@
       <div v-else-if="isCoach" class="coach-dashboard">
         <div class="coach-stats">
           <div class="stat-card">
-            <span class="stat-value">—</span>
+            <span class="stat-value">{{ coachStats.orderCount }}</span>
             <span class="stat-label">接单数</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value">—</span>
+            <span class="stat-value">¥{{ coachStats.totalRevenue }}</span>
             <span class="stat-label">总收入</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value">—</span>
+            <span class="stat-value">{{ coachStats.goodRate }}%</span>
             <span class="stat-label">好评率</span>
           </div>
         </div>
@@ -133,13 +133,14 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
-import { getPublishedOrders, getMyReviews, getCoachProfile, createReview } from '../api/index'
+import { getPublishedOrders, getMyReviews, getCoachProfile, createReview, getMyOrders, getCoachRevenueSummary, getOrderReviews } from '../api/index'
 import AppLayout from '../components/AppLayout.vue'
 
 const username = ref(localStorage.getItem('username') || '用户')
 const activeTab = ref('orders')
 const isCoach = ref(false)
 const coachLoading = ref(true)
+const coachStats = reactive({ orderCount: 0, totalRevenue: 0, goodRate: 0 })
 
 const tabs = [
   { key: 'info', label: '个人信息' },
@@ -196,6 +197,21 @@ onMounted(async () => {
   try {
     const res = await getCoachProfile()
     isCoach.value = !!(res && res.success && res.data)
+    if (isCoach.value) {
+      const [ordersRes, revenueRes] = await Promise.all([getMyOrders(), getCoachRevenueSummary()])
+      const completedOrders = (ordersRes.success ? (ordersRes.data || []).filter(o => o.status === 'COMPLETED') : [])
+      coachStats.orderCount = completedOrders.length
+      coachStats.totalRevenue = revenueRes.success ? (revenueRes.data.totalRevenue || 0) : 0
+      let totalReviews = 0
+      let positiveReviews = 0
+      for (const order of completedOrders) {
+        const reviewRes = await getOrderReviews(order.id)
+        const reviews = reviewRes.success ? (reviewRes.data || []) : []
+        totalReviews += reviews.length
+        positiveReviews += reviews.filter(r => r.rating >= 4).length
+      }
+      coachStats.goodRate = totalReviews === 0 ? 0 : Math.round((positiveReviews / totalReviews) * 100)
+    }
   } catch (e) {
     isCoach.value = false
   } finally {
