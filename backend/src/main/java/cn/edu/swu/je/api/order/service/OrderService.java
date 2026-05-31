@@ -99,7 +99,14 @@ public class OrderService {
 
         orderMapper.updateStatus(orderId, OrderStatus.COMPLETED.name());
 
-        Task task = order.getTask();
+        Task orderTask = order.getTask();
+        if (orderTask == null || orderTask.getId() == null) {
+            throw new IllegalStateException("订单关联任务不存在，无法完成");
+        }
+        Task task = taskMapper.selectById(orderTask.getId());
+        if (task == null) {
+            throw new IllegalStateException("任务不存在，无法完成订单");
+        }
         int updated = taskMapper.updateStatusWithVersion(
                 task.getId(),
                 TaskStatus.COMPLETED.name(),
