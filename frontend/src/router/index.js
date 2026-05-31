@@ -11,6 +11,10 @@ const routes = [
   { path: '/coach/orders', name: 'CoachOrders', component: () => import('../views/CoachOrders.vue') },
   { path: '/reviews', name: 'Reviews', component: () => import('../views/ReviewPage.vue') },
   { path: '/profile', name: 'ProfilePage', component: () => import('../views/ProfilePage.vue') },
+  { path: '/points', name: 'PointsPage', component: () => import('../views/PointsPage.vue') },
+  { path: '/mall', name: 'MallPage', component: () => import('../views/MallPage.vue') },
+  { path: '/coach/revenue', name: 'CoachRevenue', component: () => import('../views/CoachRevenue.vue') },
+  { path: '/admin', name: 'AdminPage', component: () => import('../views/AdminPage.vue') },
 ]
 
 const router = createRouter({
@@ -23,7 +27,13 @@ router.beforeEach((to, from, next) => {
   const authRequired = !publicPages.includes(to.path)
   const isLoggedIn = !!localStorage.getItem('token')
   if (authRequired && !isLoggedIn) {
-    return next('/login')
+    return next({ path: '/login', query: { redirect: to.fullPath } })
+  }
+  if (to.path === '/admin') {
+    const role = localStorage.getItem('userRole')
+    if (role !== 'ADMIN') {
+      return next({ path: '/' })
+    }
   }
   next()
 })

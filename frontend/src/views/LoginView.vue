@@ -48,10 +48,11 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { login } from '../api/index'
 
 const router = useRouter()
+const route = useRoute()
 const username = ref('')
 const password = ref('')
 const showPwd = ref(false)
@@ -63,7 +64,8 @@ async function handleLogin() {
     localStorage.setItem('token', res.data.token)
     localStorage.setItem('userId', res.data.userId)
     localStorage.setItem('username', username.value)
-    router.push('/')
+    const redirect = route.query.redirect || '/'
+    router.push(redirect)
   } catch (e) {
     error.value = '登录失败，请检查用户名和密码'
   }
@@ -73,18 +75,18 @@ async function handleLogin() {
 <style scoped>
 .login-page { display: flex; min-height: 100vh; }
 .brand-side {
-  display: none; width: 40%; background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 100%);
+  display: none; width: 40%; background: linear-gradient(135deg, var(--color-sidebar) 0%, var(--color-accent) 100%);
   padding: 64px; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
 }
 @media (min-width: 1024px) { .brand-side { display: flex; } }
 .brand-content { position: relative; z-index: 10; }
-.brand-title { font-size: 36px; font-weight: 900; color: #fff; letter-spacing: -0.02em; margin-bottom: 4px; }
-.brand-subtitle { color: #b2c5ff; font-size: 20px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; }
-.brand-slogan { font-size: 60px; font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 32px; }
+.brand-title { font-size: 36px; font-weight: 900; color: var(--color-surface); letter-spacing: -0.02em; margin-bottom: 4px; }
+.brand-subtitle { color: var(--color-sidebar-text); font-size: 20px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; }
+.brand-slogan { font-size: 60px; font-weight: 800; color: var(--color-surface); line-height: 1.1; margin-bottom: 32px; }
 .brand-desc { color: rgba(255,255,255,0.7); font-size: 18px; max-width: 420px; line-height: 1.6; }
 .brand-bg-deco {
   position: absolute; bottom: -80px; right: -80px; width: 384px; height: 384px;
-  background: #00845a; border-radius: 50%; mix-blend-mode: screen; opacity: 0.2; filter: blur(48px);
+  background: var(--color-success); border-radius: 50%; mix-blend-mode: screen; opacity: 0.2; filter: blur(48px);
 }
 .brand-img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
@@ -92,39 +94,42 @@ async function handleLogin() {
 }
 .form-side {
   flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px;
+  background: var(--color-bg);
 }
 .form-container { width: 100%; max-width: 460px; }
 .mobile-brand { text-align: center; margin-bottom: 48px; }
 @media (min-width: 1024px) { .mobile-brand { display: none; } }
-.mobile-title { font-size: 28px; font-weight: 900; color: #1e40af; letter-spacing: -0.02em; }
-.mobile-subtitle { font-size: 12px; color: #424655; text-transform: uppercase; letter-spacing: 0.05em; }
+.mobile-title { font-size: 28px; font-weight: 900; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.02em; }
+.mobile-subtitle { font-size: 12px; color: var(--color-ink-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
 .form-header { margin-bottom: 40px; text-align: center; }
 @media (min-width: 1024px) { .form-header { text-align: left; } }
-.form-heading { font-size: 32px; font-weight: 700; color: #191c1e; margin-bottom: 8px; }
-.form-desc { color: #424655; font-size: 16px; }
+.form-heading { font-size: 32px; font-weight: 700; color: var(--color-ink); margin-bottom: 8px; }
+.form-desc { color: var(--color-ink-secondary); font-size: 16px; }
 .login-form { display: flex; flex-direction: column; gap: 20px; }
 .input-group {
-  display: flex; align-items: center; gap: 12px; padding: 16px; background: #f2f4f6;
-  border-radius: 12px; transition: all 0.2s;
+  display: flex; align-items: center; gap: 12px; padding: 16px; background: var(--color-surface-hover);
+  border-radius: var(--radius-md); transition: all var(--transition-fast);
 }
-.input-group:focus-within { background: #ffffff; box-shadow: 0 0 0 2px #1e40af; }
-.input-icon { color: #727787; font-size: 24px; }
+.input-group:focus-within { background: var(--color-surface); box-shadow: 0 0 0 2px var(--color-primary); }
+.input-icon { color: var(--color-ink-muted); font-size: 24px; }
 .form-input {
-  flex: 1; border: none; background: transparent; font-family: 'Lexend', sans-serif;
-  font-size: 16px; color: #191c1e; outline: none;
+  flex: 1; border: none; background: transparent; font-family: var(--font-family);
+  font-size: 16px; color: var(--color-ink); outline: none;
 }
-.form-input::placeholder { color: #727787; }
-.toggle-pwd { background: none; border: none; color: #727787; cursor: pointer; font-size: 24px; padding: 0; }
-.form-error { color: #ba1a1a; font-size: 14px; text-align: center; }
+.form-input::placeholder { color: var(--color-ink-muted); }
+.toggle-pwd { background: none; border: none; color: var(--color-ink-muted); cursor: pointer; font-size: 24px; padding: 0; }
+.form-error { color: var(--color-error); font-size: 14px; text-align: center; }
 .submit-btn {
-  width: 100%; padding: 16px; background: #1e40af; color: #fff; border: none; border-radius: 10px;
-  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700;
+  width: 100%; padding: 16px; background: var(--gradient-primary); color: var(--color-surface); border: none;
+  border-radius: var(--radius-sm); font-family: var(--font-family);
+  font-size: var(--font-size-lg); font-weight: var(--font-weight-bold);
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,82,203,0.2);
+  cursor: pointer; transition: all var(--transition-fast); box-shadow: var(--shadow-md);
 }
-.submit-btn:hover { background: #0069fe; transform: scale(1.01); }
+.submit-btn:hover { opacity: 0.9; transform: scale(1.01); }
 .submit-btn:active { transform: scale(0.95); }
-.register-link { text-align: center; margin-top: 32px; color: #424655; font-size: 14px; }
-.register-link a { color: #a23f00; font-weight: 700; text-decoration: none; }
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.register-link { text-align: center; margin-top: 32px; color: var(--color-ink-secondary); font-size: 14px; }
+.register-link a { color: var(--color-accent); font-weight: 700; text-decoration: none; }
 .register-link a:hover { text-decoration: underline; }
 </style>

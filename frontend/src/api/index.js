@@ -105,4 +105,73 @@ export function getMyReviews() {
   })
 }
 
+export function getMyPoints() {
+  return api.get('/points', {
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
+}
+
+export function getPointsHistory() {
+  return api.get('/points/records', {
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
+}
+
+export function getMallItems() {
+  return api.get('/mall/items')
+}
+
+export function exchangeMallItem(itemId) {
+  return api.post('/mall/exchange', null, {
+    params: { itemId },
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
+}
+
+export function getExchangeRecords() {
+  return api.get('/mall/records', {
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
+}
+
+export function getCoachRevenueSummary() {
+  return api.get('/coach/revenue/summary', {
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
+}
+
+export function getCoachRevenueRecords() {
+  return api.get('/coach/revenue/records', {
+    headers: { 'X-User-Id': localStorage.getItem('userId') }
+  })
+}
+
+export function getAdminStats() {
+  return api.get('/admin/stats')
+}
+
+export function getAdminUsers() {
+  return api.get('/admin/users')
+}
+
+export function getAdminTasks(status) {
+  return api.get('/admin/tasks', { params: status ? { status } : {} })
+}
+
+export function approveTask(taskId) {
+  return api.put(`/admin/tasks/${taskId}/approve`)
+}
+
+export function rejectTask(taskId, reason) {
+  return api.put(`/admin/tasks/${taskId}/reject`, null, { params: { reason } })
+}
+
+export function enableUser(userId) {
+  return api.put(`/admin/users/${userId}/enable`)
+}
+
+export function disableUser(userId) {
+  return api.put(`/admin/users/${userId}/disable`)
+}
+
 export default api

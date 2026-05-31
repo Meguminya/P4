@@ -1,55 +1,49 @@
 <template>
-  <div class="layout">
-    <AppSidebar />
-    <div class="main-area">
-      <header class="topbar">
-        <h2 class="topbar-title">我的接单</h2>
-        <div class="header-avatar" @click="$router.push('/profile')">{{ username.charAt(0).toUpperCase() }}</div>
-      </header>
-      <main class="content">
-        <div v-if="loading" class="empty-state">
-          <span class="material-symbols-outlined empty-icon">hourglass_top</span>
-          <p>加载中...</p>
+  <AppLayout title="我的接单" contentClass="coach-orders-content">
+    <template #topbar-right>
+      <div class="header-avatar" @click="$router.push('/profile')">{{ username.charAt(0).toUpperCase() }}</div>
+    </template>
+    <div v-if="loading" class="empty-state">
+      <span class="material-symbols-outlined empty-icon">hourglass_top</span>
+      <p>加载中...</p>
+    </div>
+    <div v-else-if="orders.length === 0" class="empty-state">
+      <span class="material-symbols-outlined empty-icon">receipt_long</span>
+      <p>暂无接单记录</p>
+      <button class="create-btn" @click="$router.push('/')">去任务广场看看</button>
+    </div>
+    <div v-else class="order-list">
+      <div v-for="order in orders" :key="order.id" class="order-card">
+        <div class="order-header">
+          <span class="order-status" :class="order.status">{{ statusMap[order.status] || order.status }}</span>
+          <span class="order-date">{{ order.createdAt ? order.createdAt.substring(0, 10) : '' }}</span>
         </div>
-        <div v-else-if="orders.length === 0" class="empty-state">
-          <span class="material-symbols-outlined empty-icon">receipt_long</span>
-          <p>暂无接单记录</p>
-          <button class="create-btn" @click="$router.push('/')">去任务广场看看</button>
-        </div>
-        <div v-else class="order-list">
-          <div v-for="order in orders" :key="order.id" class="order-card">
-            <div class="order-header">
-              <span class="order-status" :class="order.status">{{ statusMap[order.status] || order.status }}</span>
-              <span class="order-date">{{ order.createdAt ? order.createdAt.substring(0, 10) : '' }}</span>
-            </div>
-            <h3 class="order-title">{{ order.taskTitle }}</h3>
-            <div class="order-meta">
-              <div class="order-amount" v-if="order.amount">
-                <span class="meta-label">报酬</span>
-                <span class="meta-value">¥{{ order.amount }}</span>
-              </div>
-            </div>
-            <div class="order-actions" v-if="order.status === 'UNPAID'">
-              <button class="action-btn" @click="handleComplete(order.id)">完成任务</button>
-            </div>
-            <div v-if="order.status === 'COMPLETED' && orderReviews[order.id]" class="review-display">
-              <div class="review-stars">{{ '★'.repeat(orderReviews[order.id].rating) }}{{ '☆'.repeat(5 - orderReviews[order.id].rating) }}</div>
-              <p class="review-comment" v-if="orderReviews[order.id].comment">{{ orderReviews[order.id].comment }}</p>
-            </div>
-            <div v-else-if="order.status === 'COMPLETED' && !orderReviews[order.id]" class="no-review-hint">
-              <span>暂无评价</span>
-            </div>
+        <h3 class="order-title">{{ order.taskTitle }}</h3>
+        <div class="order-meta">
+          <div class="order-amount" v-if="order.amount">
+            <span class="meta-label">报酬</span>
+            <span class="meta-value">¥{{ order.amount }}</span>
           </div>
         </div>
-      </main>
+        <div class="order-actions" v-if="order.status === 'UNPAID'">
+          <button class="action-btn" @click="handleComplete(order.id)">完成任务</button>
+        </div>
+        <div v-if="order.status === 'COMPLETED' && orderReviews[order.id]" class="review-display">
+          <div class="review-stars">{{ '★'.repeat(orderReviews[order.id].rating) }}{{ '☆'.repeat(5 - orderReviews[order.id].rating) }}</div>
+          <p class="review-comment" v-if="orderReviews[order.id].comment">{{ orderReviews[order.id].comment }}</p>
+        </div>
+        <div v-else-if="order.status === 'COMPLETED' && !orderReviews[order.id]" class="no-review-hint">
+          <span>暂无评价</span>
+        </div>
+      </div>
     </div>
-  </div>
+  </AppLayout>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
 import { getMyOrders, completeOrder, getOrderReviews } from '../api/index'
-import AppSidebar from '../components/AppSidebar.vue'
+import AppLayout from '../components/AppLayout.vue'
 
 const orders = ref([])
 const loading = ref(true)
@@ -103,41 +97,43 @@ async function handleComplete(id) {
 </script>
 
 <style scoped>
-.layout { display: flex; min-height: 100vh; }
-.main-area { margin-left: 260px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
-.topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: #f8f9fa; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 40; }
-.topbar-title { font-size: 22px; font-weight: 700; }
+.coach-orders-content { max-width: 800px; }
 .header-avatar {
-  width: 40px; height: 40px; border-radius: 50%; background: #1e40af;
-  color: #fff; display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%; background: var(--gradient-primary);
+  color: var(--color-surface); display: flex; align-items: center; justify-content: center;
   font-size: 18px; font-weight: 700; cursor: pointer;
 }
-.content { flex: 1; padding: 40px; max-width: 800px; }
 .order-list { display: flex; flex-direction: column; gap: 16px; }
-.order-card { background: #fff; border-radius: 10px; padding: 24px; }
+.order-card { background: var(--color-surface); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); }
 .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.order-status { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-.order-status.UNPAID { background: #fef3c7; color: #d97706; }
-.order-status.PAID { background: #dbeafe; color: #2563eb; }
-.order-status.COMPLETED { background: #d1fae5; color: #059669; }
-.order-status.CANCELLED { background: #fee2e2; color: #dc2626; }
-.order-date { font-size: 13px; color: #727787; }
-.order-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+.order-status { padding: 4px 12px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; }
+.order-status.UNPAID { background: var(--color-warning-bg); color: var(--color-warning); }
+.order-status.PAID { background: var(--color-info-bg); color: var(--color-info); }
+.order-status.COMPLETED { background: var(--color-success-bg); color: var(--color-success); }
+.order-status.CANCELLED { background: var(--color-error-bg); color: var(--color-error); }
+.order-date { font-size: 13px; color: var(--color-ink-muted); }
+.order-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: var(--color-ink); }
 .order-meta { display: flex; gap: 24px; margin-bottom: 12px; }
-.meta-label { font-size: 11px; color: #727787; text-transform: uppercase; font-weight: 700; display: block; }
-.meta-value { font-size: 20px; font-weight: 900; color: #1e40af; }
+.meta-label { font-size: 11px; color: var(--color-ink-muted); text-transform: uppercase; font-weight: 700; display: block; }
+.meta-value { font-size: 20px; font-weight: 900; color: var(--color-primary); }
 .action-btn {
-  padding: 10px 24px; background: #059669; color: #fff; border: none; border-radius: 10px;
-  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer;
-  transition: all 0.2s;
+  padding: 10px 24px; background: var(--color-success); color: var(--color-surface); border: none; border-radius: var(--radius-sm);
+  font-family: var(--font-family); font-size: var(--font-size-base); font-weight: var(--font-weight-bold); cursor: pointer;
+  transition: background var(--transition-fast);
 }
 .action-btn:hover { background: #047857; }
-.empty-state { text-align: center; padding: 80px 20px; color: #727787; }
+.empty-state { text-align: center; padding: 80px 20px; color: var(--color-ink-muted); }
 .empty-icon { font-size: 64px; margin-bottom: 16px; }
 .empty-state p { font-size: 16px; margin-bottom: 16px; }
-.create-btn { padding: 12px 32px; background: #1e40af; color: #fff; border: none; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; }
-.review-display { margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee; }
-.review-stars { color: #f59e0b; font-size: 18px; letter-spacing: 2px; }
-.review-comment { color: #555; font-size: 14px; margin-top: 6px; line-height: 1.6; }
-.no-review-hint { margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee; color: #999; font-size: 13px; }
+.create-btn {
+  padding: 12px 32px; background: var(--gradient-primary); color: var(--color-surface);
+  border: none; border-radius: var(--radius-sm); font-family: var(--font-family);
+  font-size: 15px; font-weight: var(--font-weight-bold); cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+.create-btn:hover { opacity: 0.85; }
+.review-display { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--color-border-light); }
+.review-stars { color: var(--color-star); font-size: 18px; letter-spacing: 2px; }
+.review-comment { color: var(--color-ink-secondary); font-size: 14px; margin-top: 6px; line-height: 1.6; }
+.no-review-hint { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--color-border-light); color: var(--color-ink-muted); font-size: 13px; }
 </style>

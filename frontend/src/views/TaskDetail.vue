@@ -1,8 +1,11 @@
 <template>
-  <div class="detail-page">
+  <AppLayout title="任务详情" contentClass="detail-content">
     <div class="card" v-if="task">
       <div class="header">
-        <button class="back-btn" @click="goBack">← 返回</button>
+        <button class="back-btn" @click="goBack" aria-label="返回任务列表">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          返回
+        </button>
         <span class="status" :class="task.status">{{ statusText }}</span>
       </div>
       <h1>{{ task.title }}</h1>
@@ -27,14 +30,18 @@
       <p v-if="message" class="action-message" :class="{ success: msgType === 'success', error: msgType === 'error' }">{{ message }}</p>
     </div>
     <div class="loading" v-else-if="loading">加载中...</div>
-    <div class="error-msg" v-else>{{ error }}</div>
-  </div>
+    <div class="error-state" v-else>
+      <span class="material-symbols-outlined empty-icon" aria-hidden="true">error</span>
+      <p>{{ error }}</p>
+    </div>
+  </AppLayout>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getTaskById, createOrder } from '../api/index'
+import AppLayout from '../components/AppLayout.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -100,33 +107,45 @@ function goBack() {
 </script>
 
 <style scoped>
-.detail-page { max-width: 700px; margin: 40px auto; padding: 0 20px; }
-.card { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
+.detail-content { max-width: 700px; }
+
+.card {
+  background: var(--color-surface); padding: 40px; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
 .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.back-btn { background: none; border: 1px solid #ddd; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
-.back-btn:hover { background: #f5f5f5; }
-.status { padding: 4px 12px; border-radius: 12px; font-size: 13px; font-weight: 500; }
-.status.OPEN { background: #dbeafe; color: #2563eb; }
-.status.IN_PROGRESS { background: #fef3c7; color: #d97706; }
-.status.COMPLETED { background: #d1fae5; color: #059669; }
-.status.PENDING { background: #f3f4f6; color: #6b7280; }
-.status.CANCELLED { background: #fee2e2; color: #dc2626; }
-.card h1 { font-size: 24px; margin-bottom: 20px; }
-.meta p { margin-bottom: 8px; color: #555; font-size: 14px; }
-.description { margin-top: 24px; padding-top: 24px; border-top: 1px solid #eee; }
-.description h3 { margin-bottom: 12px; font-size: 16px; }
-.description p { line-height: 1.8; color: #555; }
-.card-actions { margin-top: 24px; padding-top: 24px; border-top: 1px solid #eee; }
+.back-btn {
+  display: flex; align-items: center; gap: 4px; background: none;
+  border: 1px solid var(--color-border); padding: 8px 16px; border-radius: var(--radius-sm);
+  cursor: pointer; font-size: 14px; font-family: var(--font-family); color: var(--color-ink-secondary);
+}
+.back-btn:hover { background: var(--color-surface-hover); }
+.back-btn .material-symbols-outlined { font-size: 18px; }
+.status { padding: 4px 12px; border-radius: 12px; font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); }
+.status.OPEN { background: var(--color-info-bg); color: var(--color-info); }
+.status.IN_PROGRESS { background: var(--color-warning-bg); color: var(--color-warning); }
+.status.COMPLETED { background: var(--color-success-bg); color: var(--color-success); }
+.status.PENDING { background: var(--color-surface-hover); color: var(--color-ink-muted); }
+.status.CANCELLED { background: var(--color-error-bg); color: var(--color-error); }
+.card h1 { font-size: var(--font-size-2xl); margin-bottom: 20px; }
+.meta p { margin-bottom: 8px; color: var(--color-ink-secondary); font-size: var(--font-size-base); }
+.description { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border-light); }
+.description h3 { margin-bottom: 12px; font-size: var(--font-size-md); }
+.description p { line-height: 1.8; color: var(--color-ink-secondary); }
+.card-actions { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border-light); }
 .accept-btn {
-  width: 100%; padding: 14px; background: #059669; color: #fff; border: none; border-radius: 12px;
-  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer;
-  transition: all 0.2s;
+  width: 100%; padding: 14px; background: var(--color-success); color: var(--color-surface);
+  border: none; border-radius: var(--radius-lg); font-family: var(--font-family);
+  font-size: var(--font-size-md); font-weight: var(--font-weight-bold); cursor: pointer;
+  transition: background var(--transition-fast);
 }
 .accept-btn:hover { background: #047857; }
 .accept-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.action-message { margin-top: 12px; padding: 10px; border-radius: 8px; text-align: center; font-size: 14px; }
-.action-message.success { background: #d1fae5; color: #059669; }
-.action-message.error { background: #fee2e2; color: #dc2626; }
-.loading, .error-msg { text-align: center; padding: 60px; color: #999; }
-.error-msg { color: #dc2626; }
+.action-message { margin-top: 12px; padding: 10px; border-radius: var(--radius-sm); text-align: center; font-size: var(--font-size-base); }
+.action-message.success { background: var(--color-success-bg); color: var(--color-success); }
+.action-message.error { background: var(--color-error-bg); color: var(--color-error); }
+.loading { text-align: center; padding: 60px; color: var(--color-ink-muted); }
+.error-state { text-align: center; padding: 80px 20px; color: var(--color-error); }
+.error-state .empty-icon { font-size: 48px; display: block; margin-bottom: 12px; }
+.error-state p { font-size: var(--font-size-md); }
 </style>

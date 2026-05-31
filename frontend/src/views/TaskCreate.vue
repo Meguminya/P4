@@ -64,11 +64,29 @@ async function handleCreate() {
 
 <style scoped>
 .create-page { max-width: 600px; margin: 40px auto; padding: 0 20px; }
-.card { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
-.card h1 { margin-bottom: 24px; }
-.card input, .card textarea, .card select { width: 100%; padding: 12px 16px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+.card {
+  background: var(--color-surface); padding: 40px; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.card h1 { margin-bottom: 24px; color: var(--color-ink); }
+.card input, .card textarea, .card select {
+  width: 100%; padding: 12px 16px; margin-bottom: 12px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  font-size: 14px; font-family: var(--font-family); box-sizing: border-box;
+  color: var(--color-ink); background: var(--color-surface);
+  transition: border-color var(--transition-fast);
+}
+.card input:focus, .card textarea:focus, .card select:focus {
+  border-color: var(--color-primary); outline: none;
+}
 .card textarea { min-height: 100px; resize: vertical; }
-.card button { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
-.card button:hover { background: #1d4ed8; }
-.error { color: #dc2626; margin-bottom: 12px; }
+.card button {
+  width: 100%; padding: 12px; background: var(--gradient-primary); color: var(--color-surface);
+  border: none; border-radius: var(--radius-sm); font-size: 16px; cursor: pointer;
+  font-family: var(--font-family); font-weight: var(--font-weight-semibold);
+  transition: opacity var(--transition-fast);
+}
+.card button:hover { opacity: 0.85; }
+.card button:disabled { opacity: 0.5; cursor: not-allowed; }
+.error { color: var(--color-error); margin-bottom: 12px; }
 </style>

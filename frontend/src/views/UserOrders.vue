@@ -1,85 +1,79 @@
 <template>
-  <div class="layout">
-    <AppSidebar />
-    <div class="main-area">
-      <header class="topbar">
-        <h2 class="topbar-title">我的订单</h2>
-        <div class="header-avatar" @click="$router.push('/profile')">{{ username.charAt(0).toUpperCase() }}</div>
-      </header>
-      <main class="content">
-        <div v-if="loading" class="empty-state">
-          <span class="material-symbols-outlined empty-icon">hourglass_top</span>
-          <p>加载中...</p>
+  <AppLayout title="我的订单" contentClass="orders-content">
+    <template #topbar-right>
+      <div class="header-avatar" @click="$router.push('/profile')">{{ username.charAt(0).toUpperCase() }}</div>
+    </template>
+    <div v-if="loading" class="empty-state">
+      <span class="material-symbols-outlined empty-icon">hourglass_top</span>
+      <p>加载中...</p>
+    </div>
+    <div v-else-if="orders.length === 0" class="empty-state">
+      <span class="material-symbols-outlined empty-icon">receipt_long</span>
+      <p>暂无订单</p>
+      <button class="create-btn" @click="$router.push('/')">去任务广场发布任务</button>
+    </div>
+    <div v-else class="order-list">
+      <div v-for="order in orders" :key="order.id" class="order-card">
+        <div class="order-header">
+          <span class="order-status" :class="order.status">{{ statusMap[order.status] || order.status }}</span>
+          <span class="order-date">{{ order.createdAt ? order.createdAt.substring(0, 10) : '' }}</span>
         </div>
-        <div v-else-if="orders.length === 0" class="empty-state">
-          <span class="material-symbols-outlined empty-icon">receipt_long</span>
-          <p>暂无订单</p>
-          <button class="create-btn" @click="$router.push('/')">去任务广场发布任务</button>
-        </div>
-        <div v-else class="order-list">
-          <div v-for="order in orders" :key="order.id" class="order-card">
-            <div class="order-header">
-              <span class="order-status" :class="order.status">{{ statusMap[order.status] || order.status }}</span>
-              <span class="order-date">{{ order.createdAt ? order.createdAt.substring(0, 10) : '' }}</span>
-            </div>
-            <h3 class="order-title">{{ order.taskTitle }}</h3>
-            <div class="order-meta">
-              <div class="order-amount" v-if="order.amount">
-                <span class="meta-label">报酬</span>
-                <span class="meta-value">¥{{ order.amount }}</span>
-              </div>
-              <div class="order-coach" v-if="order.coachName">
-                <span class="meta-label">教练</span>
-                <span class="meta-value coach-name">{{ order.coachName }}</span>
-              </div>
-            </div>
-
-            <div v-if="order.status === 'COMPLETED'" class="review-section">
-              <div v-if="!order.reviewed" class="review-form">
-                <div class="review-form-title">评价教练</div>
-                <div class="stars">
-                  <span v-for="n in 5" :key="n"
-                    class="star" :class="{ active: n <= reviewForms[order.id].rating }"
-                    @click="reviewForms[order.id].rating = n">★</span>
-                </div>
-                <textarea
-                  v-model="reviewForms[order.id].comment"
-                  placeholder="写下你的评价（选填）"
-                  rows="3"
-                  maxlength="500"
-                  class="review-textarea"
-                ></textarea>
-                <button
-                  class="review-submit-btn"
-                  :disabled="reviewSubmitting[order.id]"
-                  @click="submitReview(order.id)"
-                >
-                  {{ reviewSubmitting[order.id] ? '提交中...' : '提交评价' }}
-                </button>
-                <p v-if="reviewMessage[order.id]" class="review-msg" :class="{ ok: reviewMsgOk[order.id], err: !reviewMsgOk[order.id] }">
-                  {{ reviewMessage[order.id] }}
-                </p>
-              </div>
-              <div v-else class="reviewed-badge">
-                <span class="reviewed-icon">✓</span>
-                <span>已评价</span>
-              </div>
-            </div>
-
-            <div v-if="order.status === 'COMPLETED'" class="order-action-row">
-              <a class="view-reviews-link" href="#" @click.prevent="$router.push('/reviews')">查看我的评价</a>
-            </div>
+        <h3 class="order-title">{{ order.taskTitle }}</h3>
+        <div class="order-meta">
+          <div class="order-amount" v-if="order.amount">
+            <span class="meta-label">报酬</span>
+            <span class="meta-value">¥{{ order.amount }}</span>
+          </div>
+          <div class="order-coach" v-if="order.coachName">
+            <span class="meta-label">教练</span>
+            <span class="meta-value coach-name">{{ order.coachName }}</span>
           </div>
         </div>
-      </main>
+
+        <div v-if="order.status === 'COMPLETED'" class="review-section">
+          <div v-if="!order.reviewed" class="review-form">
+            <div class="review-form-title">评价教练</div>
+            <div class="stars">
+              <span v-for="n in 5" :key="n"
+                class="star" :class="{ active: n <= reviewForms[order.id].rating }"
+                @click="reviewForms[order.id].rating = n">★</span>
+            </div>
+            <textarea
+              v-model="reviewForms[order.id].comment"
+              placeholder="写下你的评价（选填）"
+              rows="3"
+              maxlength="500"
+              class="review-textarea"
+            ></textarea>
+            <button
+              class="review-submit-btn"
+              :disabled="reviewSubmitting[order.id]"
+              @click="submitReview(order.id)"
+            >
+              {{ reviewSubmitting[order.id] ? '提交中...' : '提交评价' }}
+            </button>
+            <p v-if="reviewMessage[order.id]" class="review-msg" :class="{ ok: reviewMsgOk[order.id], err: !reviewMsgOk[order.id] }">
+              {{ reviewMessage[order.id] }}
+            </p>
+          </div>
+          <div v-else class="reviewed-badge">
+            <span class="reviewed-icon">✓</span>
+            <span>已评价</span>
+          </div>
+        </div>
+
+        <div v-if="order.status === 'COMPLETED'" class="order-action-row">
+          <a class="view-reviews-link" href="#" @click.prevent="$router.push('/reviews')">查看我的评价</a>
+        </div>
+      </div>
     </div>
-  </div>
+  </AppLayout>
 </template>
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
 import { getPublishedOrders, createReview } from '../api/index'
-import AppSidebar from '../components/AppSidebar.vue'
+import AppLayout from '../components/AppLayout.vue'
 
 const orders = ref([])
 const loading = ref(true)
@@ -148,53 +142,54 @@ async function submitReview(orderId) {
 </script>
 
 <style scoped>
-.layout { display: flex; min-height: 100vh; }
-.main-area { margin-left: 260px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
-.topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: #f8f9fa; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 40; }
-.topbar-title { font-size: 22px; font-weight: 700; }
+.orders-content { max-width: 800px; }
 .header-avatar {
-  width: 40px; height: 40px; border-radius: 50%; background: #1e40af;
-  color: #fff; display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%; background: var(--gradient-primary);
+  color: var(--color-surface); display: flex; align-items: center; justify-content: center;
   font-size: 18px; font-weight: 700; cursor: pointer;
 }
-.content { flex: 1; padding: 40px; max-width: 800px; }
 .empty-state { text-align: center; padding: 60px 20px; }
-.empty-icon { font-size: 48px; color: #ccc; display: block; margin-bottom: 12px; }
-.empty-state p { color: #727787; font-size: 16px; margin-bottom: 16px; }
-.create-btn { padding: 10px 24px; background: #1e40af; color: #fff; border: none; border-radius: 10px; font-size: 14px; cursor: pointer; }
+.empty-icon { font-size: 48px; color: var(--color-border); display: block; margin-bottom: 12px; }
+.empty-state p { color: var(--color-ink-muted); font-size: 16px; margin-bottom: 16px; }
+.create-btn {
+  padding: 10px 24px; background: var(--gradient-primary); color: var(--color-surface);
+  border: none; border-radius: var(--radius-sm); font-size: 14px; cursor: pointer;
+  font-family: var(--font-family); transition: opacity var(--transition-fast);
+}
+.create-btn:hover { opacity: 0.85; }
 .order-list { display: flex; flex-direction: column; gap: 16px; }
-.order-card { background: #fff; border-radius: 10px; padding: 24px; }
+.order-card { background: var(--color-surface); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); }
 .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.order-status { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-.order-status.UNPAID { background: #fef3c7; color: #d97706; }
-.order-status.PAID { background: #dbeafe; color: #2563eb; }
-.order-status.COMPLETED { background: #d1fae5; color: #059669; }
-.order-status.CANCELLED { background: #fee2e2; color: #dc2626; }
-.order-date { font-size: 13px; color: #727787; }
-.order-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+.order-status { padding: 4px 12px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; }
+.order-status.UNPAID { background: var(--color-warning-bg); color: var(--color-warning); }
+.order-status.PAID { background: var(--color-info-bg); color: var(--color-info); }
+.order-status.COMPLETED { background: var(--color-success-bg); color: var(--color-success); }
+.order-status.CANCELLED { background: var(--color-error-bg); color: var(--color-error); }
+.order-date { font-size: 13px; color: var(--color-ink-muted); }
+.order-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: var(--color-ink); }
 .order-meta { display: flex; gap: 24px; margin-bottom: 12px; }
-.meta-label { font-size: 11px; color: #727787; text-transform: uppercase; font-weight: 700; display: block; }
-.meta-value { font-size: 18px; font-weight: 700; color: #1e40af; }
-.coach-name { font-size: 16px; color: #333; }
+.meta-label { font-size: 11px; color: var(--color-ink-muted); text-transform: uppercase; font-weight: 700; display: block; }
+.meta-value { font-size: 18px; font-weight: 700; color: var(--color-primary); }
+.coach-name { font-size: 16px; color: var(--color-ink); }
 
-.review-section { margin-top: 16px; padding-top: 16px; border-top: 1px solid #eee; }
-.review-form-title { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 10px; }
+.review-section { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-border-light); }
+.review-form-title { font-size: 14px; font-weight: 600; color: var(--color-ink); margin-bottom: 10px; }
 .stars { display: flex; gap: 4px; margin-bottom: 10px; }
-.star { font-size: 28px; cursor: pointer; color: #ddd; transition: color 0.15s; user-select: none; }
-.star.active { color: #f59e0b; }
-.star:hover { color: #f59e0b; }
-.review-textarea { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; resize: vertical; box-sizing: border-box; font-family: inherit; }
-.review-submit-btn { margin-top: 10px; padding: 8px 24px; background: #059669; color: #fff; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
+.star { font-size: 28px; cursor: pointer; color: var(--color-border); transition: color var(--transition-fast); user-select: none; }
+.star.active { color: var(--color-star); }
+.star:hover { color: var(--color-star); }
+.review-textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 14px; resize: vertical; box-sizing: border-box; font-family: inherit; }
+.review-submit-btn { margin-top: 10px; padding: 8px 24px; background: var(--color-success); color: var(--color-surface); border: none; border-radius: var(--radius-sm); font-size: 14px; cursor: pointer; transition: background var(--transition-fast); }
 .review-submit-btn:hover { background: #047857; }
-.review-submit-btn:disabled { background: #a7f3d0; cursor: not-allowed; }
+.review-submit-btn:disabled { background: var(--color-success-bg); cursor: not-allowed; }
 .review-msg { margin-top: 8px; font-size: 13px; }
-.review-msg.ok { color: #059669; }
-.review-msg.err { color: #dc2626; }
+.review-msg.ok { color: var(--color-success); }
+.review-msg.err { color: var(--color-error); }
 
-.reviewed-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: #d1fae5; color: #059669; border-radius: 20px; font-size: 13px; font-weight: 600; }
+.reviewed-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: var(--color-success-bg); color: var(--color-success); border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; }
 .reviewed-icon { font-size: 16px; }
 
 .order-action-row { margin-top: 12px; }
-.view-reviews-link { font-size: 13px; color: #2563eb; text-decoration: none; }
+.view-reviews-link { font-size: 13px; color: var(--color-info); text-decoration: none; }
 .view-reviews-link:hover { text-decoration: underline; }
 </style>
